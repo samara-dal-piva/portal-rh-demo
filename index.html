@@ -159,6 +159,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="menu-grupo">Início</div>
 <button class="ativo" onclick="mostrar('painel',this)">🏠 Início</button>
 <button onclick="abrirPrimeiroAcesso(this)">🌱 Primeiro acesso — Novo colaborador</button>
+<button onclick="mostrar('fichaInteresse',this)">📝 Quero me candidatar — Ficha de interesse</button>
 <div class="menu-grupo">Meu Portal</div>
 <button onclick="mostrar('funcionarios',this)">👤 Meu Perfil</button>
 <button onclick="mostrar('assinaturas',this)">📄 Meus Documentos</button>
@@ -339,6 +340,12 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <section id="primeiroAcesso">
 <h2>🌱 Primeiro acesso — Novo colaborador</h2>
 <p class="sub">Você acabou de ser contratado? Faça o seu cadastro aqui, do zero. São 4 passos rápidos — e o DISC é feito antes de entrar no portal. ✨</p>
+<div class="painel"><h3>✅ Já foi aprovado? Continue por nome e CPF</h3>
+<p>Você fez a ficha de interesse e o RH aprovou você? Digite o nome da ficha de interesse e o seu CPF — aí você faz o seu cadastro completo aqui no primeiro acesso (dados, selfie, DISC, revisão e envio).</p>
+<label>Nome completo (igual ao da ficha de interesse)</label><input id="paBuscaNome" placeholder="Ex.: João da Silva">
+<label>CPF (só números)</label><input id="paBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
+<p id="paBuscaErro" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="paBuscarCandidato('pa')">🔎 Buscar e continuar meu cadastro</button></div>
 <div class="painel" style="margin-top:0">
 <div class="pa-progresso"><div id="paBarra"></div></div>
 <div class="pa-etapas" id="paEtapas">
@@ -377,7 +384,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <!-- PASSO 2 — FOTO/SELFIE -->
 <div class="pa-passo-div" id="paPasso2" style="display:none">
 <div class="painel"><h3>🤳 Passo 2 — Sua foto / selfie</h3>
-<p>Essa foto vai para o seu perfil no portal — é a foto que aparece no seu cadastro e no seu painel. Tire uma selfie ou escolha uma foto do aparelho.</p>
+<p>Essa foto vai para o seu perfil no portal — é a foto que aparece no seu cadastro e no seu painel. Depois, essa mesma selfie serve também para <b>assinar documentos</b> no portal. Tire uma selfie ou escolha uma foto do aparelho.</p>
 <label>Escolha uma foto (imagem)</label><input id="paFoto" type="file" accept="image/*" onchange="paPreverFoto(event)">
 <div id="paFotoPrevia" style="margin:10px 0"></div>
 <p style="font-size:13px;color:#666">Sem foto agora? Sem problema — dá para continuar e enviar a foto depois, no seu perfil. A foto não sai do seu navegador nesta demo.</p>
@@ -411,12 +418,62 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="pa-passo-div" id="paAguardando" style="display:none">
 <div class="painel"><h3>⏳ Cadastro enviado — aguardando o RH</h3>
 <div id="paStatusEnvio"></div>
-<p>Enquanto o RH não liberar, você <b>não entra no portal</b> — só vê esta tela. Assim que o RH conferir os seus dados e confirmar a contratação, o seu acesso é liberado e o seu <b>Meu Painel</b> aparece com os seus dados. 🎉</p>
+<p>Enquanto o RH não liberar, você <b>não entra no portal</b> — só vê esta tela. Assim que o RH conferir os seus dados e confirmar a contratação, você cria o seu login e senha e o seu <b>Meu Painel</b> aparece com os seus dados. 🎉</p>
 <p style="font-size:13px;color:#666">Status preparados para ligar depois (demo): cadastro aguardando análise • DISC feito • liberação pelo RH. As telas do RH e do gestor ainda não existem — este é só o lado do colaborador.</p>
-<button class="acao" onclick="paLiberarAcesso()">✅ Simular liberação pelo RH (contratado)</button>
+<button class="acao" onclick="paMostrarLogin()">✅ Simular conferência do RH e criar meu login (demo)</button>
 <button class="acao" style="background:#8a6d5c;margin-left:8px" onclick="paRecomecar()">🔄 Recomeçar teste do zero</button>
 <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="mostrar('painel')">Voltar ao início</button>
 </div></div>
+
+<!-- ETAPA 2 — CRIAR LOGIN E SENHA (só depois de aprovado) -->
+<div class="pa-passo-div" id="paLogin" style="display:none">
+<div class="painel"><h3>🔐 Etapa 2 — Crie o seu login e senha</h3>
+<p id="paLoginSub">Você foi aprovado! Agora crie o seu login para entrar no portal.</p>
+<label>Como você quer entrar?</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<label class="pa-opcao" style="flex:1;min-width:180px"><input type="radio" name="paLoginTipo" value="email" checked onchange="paAtualizarLoginTipo()"> 📧 Pelo meu e-mail</label>
+<label class="pa-opcao" style="flex:1;min-width:180px"><input type="radio" name="paLoginTipo" value="cpf" onchange="paAtualizarLoginTipo()"> 🪪 Pelo meu CPF</label>
+</div>
+<label>Seu login</label><input id="paLoginValor" readonly style="background:#f6efe6">
+<label>Crie a sua senha *</label><input id="paSenha" type="password" placeholder="Pelo menos 6 letras ou números" autocomplete="new-password">
+<label>Confirme a sua senha *</label><input id="paSenhaConf" type="password" placeholder="Digite a senha de novo, igualzinha" autocomplete="new-password">
+<p style="font-size:13px;color:#666">Dica: use uma senha que só você saiba. Não compartilhe com ninguém — nem com o RH.</p>
+<p id="paLoginErro" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="paCriarLogin()">✅ Criar meu login e entrar</button>
+<button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="paEntrarLogin()">🔑 Já tenho login — entrar com minha senha</button>
+<p style="font-size:13px;color:#666;margin-top:10px">Na demonstração, o login fica guardado só neste navegador, para você conseguir entrar depois com a senha que criou.</p>
+</div></div>
+
+<!-- PARABÉNS — só depois de criar o login e entrar -->
+<div class="pa-passo-div" id="paParabens" style="display:none">
+<div class="painel" style="text-align:center;padding:28px 20px"><div style="font-size:52px">🎉</div>
+<h3 style="font-size:26px">Parabéns, <span id="paParabensNome"></span> — você foi selecionado(a)! 🥳</h3>
+<p style="font-size:17px">Seja muito bem-vindo(a) à <b id="paParabensEmpresa"></b>! Estamos muito felizes com você aqui. 💛</p>
+<p>Você agora faz parte do nosso time, no cargo de <b id="paParabensCargo"></b>. O seu portal já está liberado — lá dentro você encontra o seu perfil, a sua trilha, as suas férias, os seus holerites e tudo o que você precisa. Qualquer dúvida, é só falar com o RH. 😊</p>
+<button class="acao" style="font-size:17px;padding:14px 22px" onclick="paEntrarPortalNovo()">✨ Entrar no meu portal</button>
+</div></div>
+</section>
+
+<!-- FICHA DE INTERESSE — CANDIDATO (só o básico, SEM DISC, SEM todos os dados) -->
+<section id="fichaInteresse">
+<h2>📝 Ficha de interesse — quero me candidatar</h2>
+<p class="sub">Quer concorrer a uma vaga? Deixe só o básico aqui — <b>nome, telefone, e-mail, vaga/área de interesse e o seu currículo/resumo</b>, se já tiver. Nada de todos os dados e <b>nada de DISC aqui</b>: o DISC só é feito depois, no primeiro acesso, quando você já foi aprovado. ✨</p>
+<div class="painel"><h3>📝 Minha ficha de interesse</h3>
+<label>Nome completo *</label><input id="fiNome" placeholder="Ex.: João da Silva">
+<label>Telefone / WhatsApp *</label><input id="fiFone" placeholder="Ex.: (49) 98811-2233">
+<label>E-mail *</label><input id="fiEmail" type="email" placeholder="Ex.: joao@email.com">
+<label>Vaga / área de interesse *</label><select id="fiVaga"><option value="">Selecione a vaga...</option><option>Banco de talentos (qualquer vaga)</option><option>Analista de DP</option><option>Operador de Produção</option><option>Auxiliar de Produção</option><option>Vendedor</option><option>Técnico de Segurança</option><option>Analista de RH</option><option>Motorista</option></select>
+<label>Currículo / resumo (se já tiver — escreva ou cole aqui)</label><textarea id="fiResumo" rows="3" placeholder="Ex.: 3 anos em produção, ensino médio completo..."></textarea>
+<label>Anexar currículo (opcional — demo, o arquivo não sai do seu navegador)</label><input id="fiArquivo" type="file" accept=".pdf,.doc,.docx">
+<p id="fiErro" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="fiEnviarFicha()">📨 Enviar minha ficha de interesse</button></div>
+<div class="painel" id="fiStatus" style="display:none"></div>
+<div class="painel"><h3>✅ Já foi aprovado? Continue por nome e CPF</h3>
+<p>Fez a ficha de interesse e o RH aprovou você? Digite o nome da ficha e o seu CPF para fazer o cadastro completo no primeiro acesso.</p>
+<label>Nome completo (igual ao da ficha de interesse)</label><input id="fiBuscaNome" placeholder="Ex.: João da Silva">
+<label>CPF (só números)</label><input id="fiBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
+<p id="fiBuscaErro" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="paBuscarCandidato('fi')">🔎 Buscar e continuar meu cadastro</button></div>
 </section>
 
 <!-- COMUNICADOS DA EMPRESA (só leitura para o colaborador) -->
@@ -836,7 +893,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 const SETORES=["Administrativo","RH","Financeiro","Operações/Produção","Comercial/Vendas","Marketing","Logística","Qualidade"];
 const EMPRESAS={
 sol:{
- nome:"Sol & Cia",emoji:"🌈",total:87,folha:412000,contrat:12,desl:4,
+ nome:"Sol & Cia",emoji:"🌈",total:87,folha:412000,contrat:12,deslTotal:4,
  custos:[{setor:"Operações/Produção",pct:36,valor:148,cor:"#a98a7d"},{setor:"Comercial/Vendas",pct:23,valor:96,cor:"#8fa98a"},{setor:"Administrativo",pct:18,valor:74,cor:"#c99a86"},{setor:"Logística",pct:15,valor:61,cor:"#d9a679"},{setor:"RH",pct:8,valor:33,cor:"#e0a98f"}],
  horas:[{setor:"Operações/Produção",he:142,abs:3.1},{setor:"Comercial/Vendas",he:88,abs:2.4},{setor:"Logística",he:97,abs:4.2},{setor:"Administrativo",he:46,abs:1.8}],
  rot:[2.4,2.1,1.9,1.8],folhaMes:[398,402,405,409,412],funil:[120,64,28,9,5],clima:[72,19,9],
@@ -949,7 +1006,7 @@ itens:[
  orgSecao:[{nome:"Direção",desc:"Diretora Geral (demo)",area:"Direção"},{nome:"RH",desc:"Gerente de RH • Analista de DP • Analista de RH",area:"RH"},{nome:"Operações/Produção",desc:"Gestor • 32 funcionários",area:"Operações/Produção"},{nome:"Comercial/Vendas",desc:"Gestora • 18 funcionários",area:"Comercial/Vendas"},{nome:"Administrativo",desc:"Coordenadora • 14 funcionários",area:"Administrativo"},{nome:"Logística",desc:"Gestor • 20 funcionários",area:"Logística"}]
 },
 horizonte:{
- nome:"Grupo Horizonte",emoji:"🌅",total:54,folha:268000,contrat:8,desl:3,
+ nome:"Grupo Horizonte",emoji:"🌅",total:54,folha:268000,contrat:8,deslTotal:3,
  custos:[{setor:"Operações/Produção",pct:36,valor:96,cor:"#a98a7d"},{setor:"Comercial/Vendas",pct:23,valor:62,cor:"#8fa98a"},{setor:"Administrativo",pct:18,valor:48,cor:"#c99a86"},{setor:"Logística",pct:14,valor:38,cor:"#d9a679"},{setor:"RH",pct:9,valor:24,cor:"#e0a98f"}],
  horas:[{setor:"Operações/Produção",he:98,abs:2.8},{setor:"Comercial/Vendas",he:54,abs:2.1},{setor:"Logística",he:61,abs:3.6},{setor:"Administrativo",he:32,abs:1.5}],
  rot:[2.1,1.9,1.7,1.5],folhaMes:[258,261,264,266,268],funil:[86,44,19,7,4],clima:[68,22,10],
@@ -1075,12 +1132,12 @@ function atualizarGraficos(){const E=EMP();const set=(id,labels,dados)=>{const c
 
 let perfil="admin";
 let desligamentoAna=false;
-const BLOQ_FUNC=["organograma","admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios"];
+const BLOQ_FUNC=["organograma","admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios","fichaInteresse"];
 const BLOQ_GESTOR=["configuracoes","controle-acesso"];
 const BLOQ_RH=["consultoria"];
 function bloqueado(id){if(perfil==="funcionario")return BLOQ_FUNC.includes(id);if(perfil==="gestor")return BLOQ_GESTOR.includes(id);if(perfil==="rh")return BLOQ_RH.includes(id);return false;}
 const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aniversariantes","tempo","trilha","aso","beneficios","comunicados"];
-const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso"];
+const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso","Ficha de interesse"];
 function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
 function mostrar(id,btn){if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
@@ -1180,7 +1237,7 @@ toggle("painelVencimentos",!ehGestor&&!ehFunc);
 toggle("resumoGestor",ehGestor);
 // KPIs do gestor: só números da equipe dele
 if(ehGestor){const eq=EMP().equipe;document.getElementById("kpiColabRotulo").textContent="Colaboradores da equipe";document.getElementById("kpiColab").textContent=eq.total;document.getElementById("kpiFolhaRotulo").textContent="Custo da folha";document.getElementById("kpiFolhaValor").textContent="🔒 Sigilo";document.getElementById("kpiContratRotulo").textContent="Novas contratações (equipe)";document.getElementById("kpiContrat").textContent=eq.contrat;document.getElementById("kpiDeslRotulo").textContent="Desligamentos (equipe)";document.getElementById("kpiDesl").textContent=eq.desl;}
-else{document.getElementById("kpiColabRotulo").textContent="Total de Colaboradores";document.getElementById("kpiColab").textContent=EMP().total;document.getElementById("kpiContratRotulo").textContent="Novas Contratações";document.getElementById("kpiContrat").textContent=EMP().contrat;document.getElementById("kpiDeslRotulo").textContent="Desligamentos";document.getElementById("kpiDesl").textContent=EMP().desl;}
+else{document.getElementById("kpiColabRotulo").textContent="Total de Colaboradores";document.getElementById("kpiColab").textContent=EMP().total;document.getElementById("kpiContratRotulo").textContent="Novas Contratações";document.getElementById("kpiContrat").textContent=EMP().contrat;document.getElementById("kpiDeslRotulo").textContent="Desligamentos";document.getElementById("kpiDesl").textContent=DESL.length;}
 // Meu Portal mostra a pessoa do perfil escolhido
 const eu=EMP().eu;
 const portalDados={admin:["Samara Dal Piva","Dona / Gestão","Matrícula: Admin","👩‍💼"],rh:[P.rh,"Analista de DP","Matrícula: 2048","👩"],gestor:[P.gestor,"Gestor de Operações","Matrícula: 1022","👨‍💼"],direcao:[P.direcao,"Direção","Matrícula: 1001","👩‍💼"],funcionario:[eu.nome,eu.cargo,"Matrícula: "+eu.matricula,"👩"]};
@@ -1253,7 +1310,8 @@ if(ehGestor){cartoes.length=0;cartoes.push(
 {emoji:"💬",t:"Feedback da equipe",n:"8,1 / 10",d:"Clima de Operações",c:"#c98f7a",m:"feedback"},
 {emoji:"🎂",t:"Aniversariantes da equipe",n:"3",d:"Em dezembro",c:"#c98f7a",m:"aniversariantes"});}
 if(ehGestor){const eqC=EMP().equipe;cartoes[0].n=eqC.total;cartoes[1].n=eqC.he;cartoes[2].n=eqC.abs;cartoes[3].n=eqC.rot;cartoes[4].n=eqC.desl;cartoes[6].n=VAGAS.filter(v=>v.area===SETOR_GESTOR()).length;cartoes[7].n=EPI.filter(e=>e.area===SETOR_GESTOR()).length;cartoes[10].n=eqC.clima;cartoes[11].n=ANIV.filter(a=>a.area===SETOR_GESTOR()).length;}
-if(!ehFunc&&!ehGestor){const E2=EMP();cartoes[0].n=E2.total;cartoes[0].d=E2.total+" ativos • 200 é o limite do plano";cartoes[1].n="R$ "+Math.round(E2.folha/1000)+" mil";cartoes[2].n=E2.horas.reduce((a,b)=>a+b.he,0)+"h";cartoes[3].n=(E2.horas.reduce((a,b)=>a+b.abs,0)/E2.horas.length).toFixed(1).replace(".",",")+"%";cartoes[4].n=E2.rot[3].toString().replace(".",",")+"%";cartoes[6].n=E2.feedbacks;cartoes[6].d="Clima geral "+E2.climaGeral;cartoes[7].n=E2.treinamentos.length;cartoes[9].n=SOLIC_RH.length;cartoes[10].n=E2.desl;cartoes[12].n=SOLIC_RH.length;cartoes[13].n=VAGAS.length;cartoes[14].n=CURRICULOS.length;cartoes[15].n=ANIV.length;cartoes[16].n=TEMPO.filter(x=>x.anos>=5).length;cartoes[17].n=EPI.length;cartoes[18].n=TRILHAS.length+" trilhas";}
+if(!ehFunc&&!ehGestor){const E2=EMP();cartoes[0].n=E2.total;cartoes[0].d=E2.total+" ativos • 200 é o limite do plano";cartoes[1].n="R$ "+Math.round(E2.folha/1000)+" mil";cartoes[2].n=E2.horas.reduce((a,b)=>a+b.he,0)+"h";cartoes[3].n=(E2.horas.reduce((a,b)=>a+b.abs,0)/E2.horas.length).toFixed(1).replace(".",",")+"%";cartoes[4].n=E2.rot[3].toString().replace(".",",")+"%";cartoes[6].n=E2.feedbacks;cartoes[6].d="Clima geral "+E2.climaGeral;cartoes[7].n=E2.treinamentos.length;cartoes[9].n=SOLIC_RH.length;cartoes[10].n=DESL.length;cartoes[12].n=SOLIC_RH.length;cartoes[13].n=VAGAS.length;cartoes[14].n=CURRICULOS.length;cartoes[15].n=ANIV.length;cartoes[16].n=TEMPO.filter(x=>x.anos>=5).length;cartoes[17].n=EPI.length;cartoes[18].n=TRILHAS.length+" trilhas";}
+cartoes.forEach(c=>{if(Array.isArray(c.n))c.n=c.n.length;else if(c.n&&typeof c.n==="object")c.n="—";});
 document.getElementById("cartoes").innerHTML=cartoes.map(c=>`<div class="cartao" style="border-top-color:${c.c}" onclick="ir('${c.m}')"><div class="emoji">${c.emoji}</div><h3>${c.t}</h3><div class="numero" style="color:${c.c}">${c.n}</div><p>${c.d}</p></div>`).join("");
 // funcionários filtrados
 let lista=FUNC;
@@ -1340,7 +1398,7 @@ document.getElementById("listaVencimentos").innerHTML=E.vencimentos.map(v=>`<li>
 document.getElementById("tabCustos").innerHTML=(ehGestor?E.custos.filter(c=>c.setor===SETOR_GESTOR()):E.custos).map(c=>`<tr><td>${c.setor}</td><td>${c.pct}%</td><td>R$ ${c.valor} mil</td></tr>`).join("");
 document.getElementById("custoTotal2").textContent="💰 Total: R$ "+(ehGestor?E.custos.find(c=>c.setor===SETOR_GESTOR()).valor:(E.folha/1000))+" mil / mês"+(ehGestor?" — só a sua área":"");
 // indicadores, custos, relatórios, configurações e benefícios por empresa e por perfil
-const ind=ehGestor?{adm:EMP().equipe.contrat,desl:EMP().equipe.desl,abs:EMP().equipe.abs,turn:EMP().equipe.rot}:{adm:EMP().contrat,desl:EMP().desl,abs:(EMP().horas.reduce((a,b)=>a+b.abs,0)/EMP().horas.length).toFixed(1).replace(".",",")+"%",turn:EMP().rot[3].toString().replace(".",",")+"%"};
+const ind=ehGestor?{adm:EMP().equipe.contrat,desl:EMP().equipe.desl,abs:EMP().equipe.abs,turn:EMP().equipe.rot}:{adm:EMP().contrat,desl:DESL.length,abs:(EMP().horas.reduce((a,b)=>a+b.abs,0)/EMP().horas.length).toFixed(1).replace(".",",")+"%",turn:EMP().rot[3].toString().replace(".",",")+"%"};
 document.getElementById("indAdm").textContent=ind.adm;document.getElementById("indDesl").textContent=ind.desl;document.getElementById("indAbs").textContent=ind.abs;document.getElementById("indTurn").textContent=ind.turn;
 document.getElementById("indSub").textContent=ehGestor?"Indicadores da sua equipe ("+SETOR_GESTOR()+") — só a sua área.":"Indicadores da empresa "+EMP().nome+" (demo).";
 document.getElementById("custosSub").textContent=ehGestor?"Custos da sua área ("+SETOR_GESTOR()+") — você não vê os custos das outras áreas.":"Custos por área da empresa "+EMP().nome+" (demo).";
@@ -1401,8 +1459,13 @@ function renderComunicados(){const E=EMP();const el=document.getElementById("lis
 function renderTrilha(){const eu=EMP().eu;const el=document.getElementById("minhaTrilha");if(!el||!eu.trilha)return;const t=eu.trilha;const concl=t.itens.filter(i=>i.status==="Concluído").length;const obrPend=t.itens.filter(i=>i.obrigatorio&&i.status!=="Concluído").length;const tagSt=s=>s==="Concluído"?'<span class="tag verde">✅ Concluído</span>':s==="Em andamento"?'<span class="tag amarelo">🔵 Em andamento</span>':'<span class="tag rosa">⏳ Pendente</span>';el.innerHTML=`<h3>🛤️ Minha trilha — ${t.cargo}</h3><p><b>${concl} de ${t.itens.length} treinamentos concluídos</b>${obrPend?` • ⚠️ ${obrPend} obrigatório(s) ainda pendente(s)`:" • 🎉 Todos os obrigatórios em dia!"}</p><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><b>🤝 Integração — ${t.integracao.status}</b><p>${t.integracao.oQue}</p><p><b>Quando fazer:</b> ${t.integracao.quando}</p></div><table><thead><tr><th>Treinamento</th><th>Tipo</th><th>Prazo</th><th>Status</th></tr></thead><tbody>${t.itens.map(i=>`<tr><td>${i.nome}${i.obrigatorio?" <span class='tag rosa'>Obrigatório</span>":""}</td><td>${i.tipo}</td><td>${i.prazo}${i.progresso?`<br><div class="barra"><div style="width:${i.progresso}%"></div></div><small>${i.progresso}%</small>`:""}</td><td>${tagSt(i.status)}</td></tr>`).join("")}</tbody></table><p style="margin-top:8px">Os treinamentos com a marca <b>Obrigatório</b> precisam ser feitos até o prazo — o RH é avisado quando vence. Os da função e os básicos completam a sua trilha.</p>`;const mr=document.getElementById("mpTrilhaResumo");if(mr)mr.textContent=`🛤️ Minha trilha: ${t.cargo} — ${concl} de ${t.itens.length} treinamentos concluídos${obrPend?` • ${obrPend} obrigatório(s) pendente(s)`:""}`;}
 
 /* ===== PRIMEIRO ACESSO — cadastro do zero do colaborador (demo) =====
-   Fluxo: 1 Cadastro -> 2 Foto/selfie -> 3 DISC -> 4 Revisão e envio ->
-   Aguardando liberação do RH -> (RH libera = contratado) -> Meu Painel.
+   DOIS FLUXOS SEPARADOS (não misturar):
+   (1) Ficha de interesse (candidato): só o básico — nome, telefone, e-mail,
+       vaga/área, currículo/resumo. SEM DISC, SEM todos os dados.
+   (2) Primeiro acesso (aprovado/contratado): cadastro completo — todos os
+       dados, selfie, DISC antes de entrar no portal, revisão e envio ao RH.
+       Depois: volta por nome+CPF -> cria login e senha -> Parabéns, você foi
+       selecionado(a)! -> Meu Painel.
    Os dados do teste vivem em NOVO (e no localStorage, só neste navegador).
    Na liberação, o colaborador novo vira o "eu" do portal (EMP().eu) e a Ana
    é guardada em NOVO_ORIGINAL — "Recomeçar teste do zero" restaura tudo.
@@ -1410,6 +1473,17 @@ function renderTrilha(){const eu=EMP().eu;const el=document.getElementById("minh
    "cadastro aguardando análise" (NOVO.status === "aguardando", com
    NOVO.disc pronto) e liberar o acesso nas telas de gestão. */
 const PA_CHAVE="rhDemoPrimeiroAcesso";
+const CAND_CHAVE="rhDemoFichasCandidatos";
+const LOGIN_CHAVE="rhDemoLogins";
+function normNome(n){return (n||"").trim().toLowerCase().replace(/\s+/g," ");}
+function soDigitos(v){return (v||"").replace(/\D/g,"");}
+let FICHA=null;
+function paBancoFichas(){try{return JSON.parse(localStorage.getItem(CAND_CHAVE))||[];}catch(e){return [];}}
+function paSalvarFichaInteresse(f){if(!f||!f.nome)return;const b=paBancoFichas();const i=b.findIndex(x=>normNome(x.nome)===normNome(f.nome));if(i>=0)b[i]=f;else b.push(f);try{localStorage.setItem(CAND_CHAVE,JSON.stringify(b));}catch(e){}}
+function paBuscarFichaInteresse(nome){return paBancoFichas().find(f=>normNome(f.nome)===normNome(nome))||null;}
+function paBancoLogins(){try{return JSON.parse(localStorage.getItem(LOGIN_CHAVE))||{};}catch(e){return {};}}
+function paSalvarLoginBanco(cpf,loginObj){const b=paBancoLogins();b[soDigitos(cpf)]=loginObj;try{localStorage.setItem(LOGIN_CHAVE,JSON.stringify(b));}catch(e){}}
+function paLoginGuardado(cpf){return paBancoLogins()[soDigitos(cpf)]||null;}
 let NOVO=null;
 let NOVO_ORIGINAL=null;
 let MP_DESENV_ORIG=null;
@@ -1433,12 +1507,28 @@ function paLimparStorage(){try{localStorage.removeItem(PA_CHAVE);}catch(e){}}
 function paCarregar(){try{const s=localStorage.getItem(PA_CHAVE);if(!s)return;const d=JSON.parse(s);if(d&&d.nome){NOVO=d;if(NOVO.status==="liberado")paAplicarNovo(true);}}catch(e){NOVO=null;}}
 function abrirPrimeiroAcesso(btn){
 if(NOVO&&NOVO.status==="aguardando"){mostrar("primeiroAcesso",btn||null);paMostrarAguardando();return;}
-if(NOVO&&NOVO.status==="liberado"){paEntrarComoNovo();return;}
+if(NOVO&&(NOVO.status==="aprovado"||NOVO.status==="liberado")){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
 mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);
+}
+function paBuscarCandidato(prefix){
+const nome=document.getElementById(prefix+"BuscaNome").value.trim();
+const cpf=document.getElementById(prefix+"BuscaCpf").value.trim();
+const err=document.getElementById(prefix+"BuscaErro");
+if(!nome||soDigitos(cpf).length!==11){err.textContent="Digite o nome completo e o CPF com 11 números.";return;}
+const f=paBuscarFichaInteresse(nome);
+if(!f){err.textContent="Não achei uma ficha de interesse com esse nome. Confira se escreveu igualzinho — ou faça a ficha de interesse primeiro (Quero me candidatar).";return;}
+f.cpf=soDigitos(cpf);paSalvarFichaInteresse(f);
+if(f.status!=="aprovado"){err.textContent="Sua ficha de interesse ainda está em análise pelo RH. Quando você for aprovado, volte aqui com o nome e o CPF.";return;}
+err.textContent="";FICHA=f;
+NOVO={nome:f.nome,fone:f.fone,email:f.email,cpf:soDigitos(cpf),status:"aprovado",empresa:empresa,foto:"",disc:null};
+paPreencherForm();paMostrarPasso(1);
+alert("Você foi aprovado(a), "+f.nome+"! Agora faça o seu cadastro completo: dados, selfie, DISC, revisão e envio para o RH.");
 }
 function paMostrarPasso(n){
 [1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display=i===n?"block":"none";});
 const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
+const lg=document.getElementById("paLogin");if(lg)lg.style.display="none";
+const pb=document.getElementById("paParabens");if(pb)pb.style.display="none";
 const barra=document.getElementById("paBarra");if(barra)barra.style.width=(n/4*100)+"%";
 document.querySelectorAll("#paEtapas span").forEach(s=>{const p=+s.dataset.passo;s.classList.toggle("ativo",p===n);s.classList.toggle("feito",p<n);});
 if(n===4)paMontarResumo();
@@ -1514,6 +1604,8 @@ NOVO.status="aguardando";NOVO.enviadoEm="04/12/2026";paSalvar();paMostrarAguarda
 }
 function paMostrarAguardando(){
 [1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display="none";});
+const lg0=document.getElementById("paLogin");if(lg0)lg0.style.display="none";
+const pb0=document.getElementById("paParabens");if(pb0)pb0.style.display="none";
 const ag=document.getElementById("paAguardando");if(ag)ag.style.display="block";
 const barra=document.getElementById("paBarra");if(barra)barra.style.width="100%";
 document.querySelectorAll("#paEtapas span").forEach(s=>{s.classList.remove("ativo");s.classList.add("feito");});
@@ -1526,9 +1618,88 @@ if(st&&NOVO)st.innerHTML="<p><b>"+(NOVO.nome||"")+"</b> — "+(NOVO.cargo||"")+"
 const sec=document.getElementById("primeiroAcesso");if(sec)sec.scrollIntoView({behavior:"smooth"});
 }
 function paMatriculaNova(emp){return (emp||empresa)==="horizonte"?"2042":"1025";}
+function fiEnviarFicha(){
+const g=id=>{const el=document.getElementById(id);return el?el.value.trim():"";};
+const nome=g("fiNome"),fone=g("fiFone"),email=g("fiEmail"),vaga=g("fiVaga"),resumo=g("fiResumo");
+const err=document.getElementById("fiErro");
+const faltam=[];if(!nome)faltam.push("Nome completo");if(!fone)faltam.push("Telefone / WhatsApp");if(!email)faltam.push("E-mail");if(!vaga)faltam.push("Vaga / área de interesse");
+if(faltam.length){err.textContent="Falta preencher: "+faltam.join(", ")+".";return;}
+if(email.indexOf("@")<1||email.indexOf(".")<0){err.textContent="Confira o e-mail — parece estar incompleto (falta o @ ou o .com).";return;}
+err.textContent="";
+const arq=document.getElementById("fiArquivo");
+FICHA={nome:nome,fone:fone,email:email,vaga:vaga,resumo:resumo,cvNome:(arq&&arq.files&&arq.files[0])?arq.files[0].name:"",status:"interesse",enviadoEm:"04/12/2026"};
+paSalvarFichaInteresse(FICHA);fiMostrarStatus();
+}
+function fiMostrarStatus(){
+const el=document.getElementById("fiStatus");if(!el||!FICHA)return;el.style.display="block";
+if(FICHA.status==="aprovado"){
+el.innerHTML='<h3>🎉 Você foi aprovado(a), '+FICHA.nome+'!</h3><p>O RH aprovou a sua ficha de interesse para a vaga <b>'+FICHA.vaga+'</b>. Agora faça o seu <b>cadastro completo no primeiro acesso</b>: todos os dados, selfie, DISC, revisão e envio para o RH.</p><button class="acao" onclick="mostrar(\'primeiroAcesso\')">🌱 Fazer meu cadastro completo (primeiro acesso)</button><p style="font-size:13px;color:#666;margin-top:8px">Lá, use a caixa "Já foi aprovado? Continue por nome e CPF" com o seu nome e CPF.</p>';
+}else{
+el.innerHTML='<h3>⏳ Ficha de interesse enviada — aguardando o RH</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p><p>O RH vai analisar a sua ficha. Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>nome e CPF</b> e faz o cadastro completo no primeiro acesso.</p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button>';
+}
+}
+function fiSimularAprovacao(){
+if(!FICHA)return;FICHA.status="aprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();
+alert("Demo: o RH aprovou "+FICHA.nome+" para a vaga "+FICHA.vaga+". Agora ele faz o cadastro completo no primeiro acesso.");
+}
+function paMostrarLogin(){
+[1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display="none";});
+const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
+const pb=document.getElementById("paParabens");if(pb)pb.style.display="none";
+const lg=document.getElementById("paLogin");if(lg)lg.style.display="block";
+const barra=document.getElementById("paBarra");if(barra)barra.style.width="100%";
+const sub=document.getElementById("paLoginSub");
+const guardado=NOVO?paLoginGuardado(NOVO.cpf):null;
+if(sub)sub.textContent=guardado?"Você já criou um login, "+(NOVO.nome||"")+"! Digite a sua senha para entrar no portal. 🔑":"Você foi aprovado, "+(NOVO.nome||"")+"! Agora crie o seu login para entrar no portal. É simples: escolha como quer entrar, crie uma senha e confirme ela. Guarde a senha — é com ela que você vai entrar depois. 🔒";
+paAtualizarLoginTipo();
+const sec=document.getElementById("primeiroAcesso");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
+function paTipoLogin(){const m=document.querySelector('input[name="paLoginTipo"]:checked');return m?m.value:"email";}
+function paAtualizarLoginTipo(){
+const el=document.getElementById("paLoginValor");if(!el||!NOVO)return;
+el.value=paTipoLogin()==="cpf"?soDigitos(NOVO.cpf):(NOVO.email||"");
+}
+function paCriarLogin(){
+if(!NOVO)return;
+const err=document.getElementById("paLoginErro");
+const senha=document.getElementById("paSenha").value;
+const conf=document.getElementById("paSenhaConf").value;
+if(!senha||senha.length<6){err.textContent="Crie uma senha com pelo menos 6 letras ou números.";return;}
+if(senha!==conf){err.textContent="As duas senhas não estão iguais — digite de novo, igualzinha, nos dois campos.";return;}
+err.textContent="";
+const login=paTipoLogin()==="cpf"?soDigitos(NOVO.cpf):(NOVO.email||"");
+paSalvarLoginBanco(NOVO.cpf,{tipo:paTipoLogin(),login:login,senha:senha});
+NOVO.login=login;paSalvar();
+paMostrarParabens();
+}
+function paEntrarLogin(){
+if(!NOVO)return;
+const err=document.getElementById("paLoginErro");
+const guardado=paLoginGuardado(NOVO.cpf);
+if(!guardado){err.textContent="Você ainda não criou um login — clique em Criar meu login primeiro.";return;}
+const senha=document.getElementById("paSenha").value;
+if(senha!==guardado.senha){err.textContent="Senha errada — tente de novo. Se esqueceu, na versão real dá para recuperar pelo e-mail.";return;}
+err.textContent="";NOVO.login=guardado.login;paSalvar();
+paMostrarParabens();
+}
+function paMostrarParabens(){
+const lg=document.getElementById("paLogin");if(lg)lg.style.display="none";
+const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
+const pb=document.getElementById("paParabens");if(pb)pb.style.display="block";
+const n=document.getElementById("paParabensNome");if(n)n.textContent=(NOVO&&NOVO.nome)||"";
+const e=document.getElementById("paParabensEmpresa");if(e)e.textContent=(EMPRESAS[NOVO.empresa||empresa]||EMP()).nome;
+const c=document.getElementById("paParabensCargo");if(c)c.textContent=(NOVO&&NOVO.cargo)||"";
+const sec=document.getElementById("primeiroAcesso");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
+function paEntrarPortalNovo(){
+const pb=document.getElementById("paParabens");if(pb)pb.style.display="none";
+paLiberarAcesso();
+}
 function paLiberarAcesso(){
 if(!NOVO)return;
 NOVO.status="liberado";NOVO.matricula=paMatriculaNova(NOVO.empresa);NOVO.adm="04/12/2026";paSalvar();
+const lg2=document.getElementById("paLogin");if(lg2)lg2.style.display="none";
+const pb2=document.getElementById("paParabens");if(pb2)pb2.style.display="none";
 paAplicarNovo(false);
 alert("Demo: RH liberou o acesso de "+NOVO.nome+" (contratado). Agora ele entra no Meu Painel dele, com os dados que cadastrou.");
 }
@@ -1571,6 +1742,11 @@ if(E){E.eu=NOVO_ORIGINAL.eu;E.pessoas.func=NOVO_ORIGINAL.pessoas.func;E.pessoas.
 if(NOVO_ORIGINAL.empresa===empresa){FUNC=E.func;ASO=E.aso;TEMPO=E.tempo;ANIV=E.aniv;}}
 }
 NOVO=null;NOVO_ORIGINAL=null;paLimparStorage();
+const lg3=document.getElementById("paLogin");if(lg3)lg3.style.display="none";
+const pb3=document.getElementById("paParabens");if(pb3)pb3.style.display="none";
+["paSenha","paSenhaConf","paBuscaNome","paBuscaCpf"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+const be=document.getElementById("paBuscaErro");if(be)be.textContent="";
+const le=document.getElementById("paLoginErro");if(le)le.textContent="";
 ["paNome","paCpf","paNasc","paEndereco","paFone","paEmail","paEmergNome","paEmergFone","paMae","paLocalNasc","paNacionalidade","paCargo"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=id==="paNacionalidade"?"Brasileira":"";});
 ["paEscolaridade","paCor","paSexo","paSetor"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
 const f=document.getElementById("paFoto");if(f)f.value="";
@@ -1588,12 +1764,14 @@ const btn=document.getElementById("paCtaBtn");
 const txt=document.getElementById("paCtaTxt");
 if(cta)cta.style.display=perfil==="funcionario"?"none":"";
 if(btn){
-if(NOVO&&NOVO.status==="aguardando")btn.textContent="⏳ Ver status do cadastro";
+if(NOVO&&NOVO.status==="aguardando")btn.textContent="⏳ Ver status da minha ficha";
+else if(NOVO&&NOVO.status==="aprovado")btn.textContent="🔐 Criar meu login — fui aprovado(a)";
 else if(NOVO&&NOVO.status==="liberado")btn.textContent="👤 Entrar como novo colaborador";
 else btn.textContent="🌱 Começar meu cadastro";
 }
 if(txt){
 if(NOVO&&NOVO.status==="aguardando")txt.textContent="Cadastro de "+NOVO.nome+" enviado — aguardando análise/liberação do RH.";
+else if(NOVO&&NOVO.status==="aprovado")txt.textContent=NOVO.nome+" foi aprovado(a) — agora é só criar o login e entrar no portal.";
 else if(NOVO&&NOVO.status==="liberado")txt.textContent="Acesso de "+NOVO.nome+" liberado (contratado) — entre no Meu Painel dele.";
 else txt.textContent="Acabou de ser contratado? Faça o cadastro do zero: dados, foto, DISC e envio para o RH — em 4 passos.";
 }
