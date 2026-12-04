@@ -471,7 +471,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <p class="sub">Quer concorrer a uma vaga? Deixe o básico aqui — <b>nome, telefone, e-mail, vaga/área de interesse e o seu currículo/resumo</b>, se já tiver. No final da ficha, anexe o seu currículo, tire uma foto e faça o <b>DISC</b>, um questionário rápido sobre o seu jeito de trabalhar. ✨</p>
 <div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
 <div class="painel" id="fiStatus" style="display:none"></div>
-<div class="painel"><h3>📝 Minha Ficha de Interesse</h3>
+<div class="painel" id="fiFormPainel"><h3>📝 Minha Ficha de Interesse</h3>
 <label>Nome completo *</label><input id="fiNome" placeholder="Ex.: João da Silva">
 <label>Telefone / WhatsApp *</label><input id="fiFone" placeholder="Ex.: (49) 98811-2233">
 <label>E-mail *</label><input id="fiEmail" type="email" placeholder="Ex.: joao@email.com">
@@ -489,7 +489,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <button class="acao" onclick="fiCalcularDisc()">Ver meu resultado do DISC</button></div>
 <p id="fiErro" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="fiEnviarFicha()">📨 Enviar minha ficha de interesse</button></div>
-<div class="painel"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
+<div class="painel" id="fiBuscaPainel"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
 <p><b>Digite o seu CPF para ver o resultado da sua ficha:</b></p>
 <label>CPF (só números)</label><input id="fiBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <p id="fiBuscaErro" style="color:#b5654a;font-weight:700"></p>
@@ -1658,6 +1658,7 @@ if(soDigitos(cpf).length!==11){err.textContent="Digite o seu CPF com 11 números
 const f=paBancoFichas().find(x=>soDigitos(x.cpf)===soDigitos(cpf));
 if(!f){err.textContent="Não achei uma ficha de interesse com esse CPF. Confira os números — ou faça a ficha de interesse primeiro (Quero me candidatar).";return;}
 err.textContent="";FICHA=f;
+if(prefix==="fi"){const secFi2=document.getElementById("fichaInteresse");if(secFi2)secFi2.scrollIntoView({behavior:"smooth"});}
 if(f.status==="aprovado"){
 if(NOVO&&soDigitos(NOVO.cpf||"")!==soDigitos(cpf))NOVO=null;
 NOVO={nome:f.nome,fone:f.fone,email:f.email,cpf:soDigitos(cpf),status:"aprovado",empresa:empresa,foto:f.foto||"",disc:f.disc||null};
@@ -1822,9 +1823,14 @@ err.textContent="";
 const arq=document.getElementById("fiArquivo");
 FICHA={nome:nome,fone:fone,email:email,cpf:soDigitos(cpf),vaga:vaga,resumo:resumo,cvNome:(arq&&arq.files&&arq.files[0])?arq.files[0].name:"",foto:FI_FOTO,disc:FI_DISC,status:"interesse",enviadoEm:"04/12/2026"};
 paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
+const secFi=document.getElementById("fichaInteresse");if(secFi)secFi.scrollIntoView({behavior:"smooth"});
 }
 function fiMostrarStatus(){
 const el=document.getElementById("fiStatus");if(!el||!FICHA)return;el.style.display="block";
+// Depois que a ficha foi enviada, o formulário some: só ficam o painel "Acompanhe a sua ficha",
+// a busca de status pelo CPF e o banner de resultado. O formulário só volta com "Corrigir /
+// fazer uma nova ficha" ou com "Recomeçar teste do zero".
+const form=document.getElementById("fiFormPainel");if(form)form.style.display="none";
 const cab='<h3>👀 Acompanhe a sua ficha</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p>'+acompanhamentoPassos(FICHA.status);
 if(FICHA.status==="aprovado"){
 el.innerHTML=cab+bannerResultado("aprovado",FICHA.nome)+'<p style="margin-top:10px">Agora crie o seu <b>login e senha</b> e depois faça o seu <b>cadastro completo no primeiro acesso</b>: todos os dados, selfie, revisão e envio para o RH. O DISC que você fez na ficha já vai junto.</p>';
@@ -1833,6 +1839,12 @@ el.innerHTML=cab+bannerResultado("reprovado",FICHA.nome);
 }else{
 el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p><p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>';
 }
+el.innerHTML+='<p style="margin-top:12px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">✏️ Corrigir / fazer uma nova ficha</button></p>';
+}
+function fiMostrarFormulario(){
+const form=document.getElementById("fiFormPainel");if(form)form.style.display="block";
+const st=document.getElementById("fiStatus");if(st)st.style.display="none";
+const sec=document.getElementById("fichaInteresse");if(sec)sec.scrollIntoView({behavior:"smooth"});
 }
 function fiSimularAprovacao(){
 if(!FICHA)return;FICHA.status="aprovado";paSalvarFichaInteresse(FICHA);
@@ -1959,6 +1971,7 @@ const fdr=document.getElementById("fiDiscResultado");if(fdr)fdr.innerHTML="";
 const fde=document.getElementById("fiDiscErro");if(fde)fde.textContent="";
 const fe=document.getElementById("fiErro");if(fe)fe.textContent="";
 const fs=document.getElementById("fiStatus");if(fs)fs.style.display="none";
+const ff=document.getElementById("fiFormPainel");if(ff)ff.style.display="block";
 document.querySelectorAll('input[name^="fiDiscQ"]').forEach(r=>{r.checked=false;});
 document.querySelectorAll("#fiDiscPerguntas .pa-opcao").forEach(o=>o.classList.remove("sel"));
 const be=document.getElementById("paBuscaErro");if(be)be.textContent="";
