@@ -130,6 +130,13 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 .badge{background:var(--grad);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:13px;display:inline-block}
 
 /* ===== PRIMEIRO ACESSO — cadastro do zero do colaborador ===== */
+#barraCandidato{display:none;background:linear-gradient(135deg,#a98a7d,#c99a86,#d9a679);color:#fff;padding:12px 18px;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+#barraCandidato button{background:#fff;color:#8a6d5c;border:none;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px}
+body.modo-candidato aside,body.modo-candidato .perfil,body.modo-candidato #paCta,body.modo-candidato #linkCandidatoBox{display:none!important}
+body.modo-candidato .layout{display:block}
+body.modo-candidato .main{max-width:880px;margin:0 auto}
+body.modo-candidato #barraCandidato{display:flex}
+body.modo-candidato .topo-direita{display:none}
 .pa-cta{background:linear-gradient(135deg,#a98a7d,#c99a86,#d9a679);color:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 16px rgba(160,110,80,.35);margin:14px 0 4px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .pa-cta b{font-size:17px}
 .pa-cta p{font-size:14px;opacity:.95}
@@ -159,6 +166,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 </style>
 </head>
 <body>
+<div id="barraCandidato"><div><b>👋 Portal do Candidato</b><span> — 1 Ficha de interesse → 2 Status → 3 Login e senha → 4 Primeiro acesso → 5 Área do colaborador</span></div><button onclick="sairModoCandidato()">Voltar ao modo demonstração (Admin)</button></div>
 <div class="layout">
 <aside>
 <div class="logo"><div class="icone-logo">👥</div><h1 id="logoNome">🌈 Sol &amp; Cia</h1><p>Gestão de Pessoas</p></div>
@@ -471,6 +479,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
 <div class="painel" id="fiStatus" style="display:none"></div>
 <div class="painel" id="fiVoltarPainel"><h3>👀 Já fiz minha ficha — Acompanhar o status da minha candidatura</h3><p>Fez a ficha de interesse e quer voltar depois para acompanhar o status dela no portal? Clique abaixo e digite o seu CPF — aí você vê se está Aguardando, Aprovado ou Reprovado.</p><button class="acao" onclick="fiMostrarAcompanhamento()">👀 Acompanhar o status da minha candidatura</button></div>
+<div class="painel" id="linkCandidatoBox"><h3>🔗 Link de teste para candidatos</h3><p>Envie este link para outras pessoas testarem como se fosse real: elas veem só o fluxo do candidato (ficha, status, login, primeiro acesso e área do colaborador), sem o Painel Geral nem o menu de Admin/RH/Gestor. Depois que enviarem a ficha, elas ficam <b>Aguardando</b> — e você aprova no modo normal, aqui mesmo, com o botão “Simular aprovação do RH (demo)”.</p><p><b id="linkCandidatoTxt"></b></p><button class="acao" onclick="copiarLinkCandidato()">📋 Copiar link do candidato</button> <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="abrirModoCandidato()">👀 Abrir modo candidato</button><p id="linkCandidatoMsg" style="font-weight:700"></p><p style="font-size:13px;color:#666">Atenção (demo): os dados ficam só no navegador de quem preencheu (não há servidor nesta versão). Para o teste funcionar de ponta a ponta, a aprovação precisa ser feita no mesmo aparelho e navegador em que a ficha foi enviada: abra o link normal, vá em “Já fiz minha ficha”, digite o CPF e clique em “Simular aprovação do RH (demo)”. Depois o candidato consulta o status pelo CPF e segue para criar o login e a senha.</p></div>
 <div class="painel" id="fiFormPainel"><h3>📝 Minha Ficha de Interesse</h3>
 <label>Nome completo *</label><input id="fiNome" placeholder="Ex.: João da Silva">
 <label>Telefone / WhatsApp *</label><input id="fiFone" placeholder="Ex.: (49) 98811-2233">
@@ -1177,6 +1186,25 @@ function trocarEmpresa(){desligamentoAna=false;empresa=document.getElementById("
 function atualizarGraficos(){const E=EMP();const set=(id,labels,dados)=>{const c=CHARTS[id];if(!c)return;c.data.labels=labels;c.data.datasets[0].data=dados;c.update();};set("grafCustoDonut",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafCusto",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafHoras",E.horas.map(x=>x.setor),E.horas.map(x=>x.he));set("grafRot",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafFolha",["Jul","Ago","Set","Out","Nov"],E.folhaMes);set("grafFunil",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],E.funil);set("grafClima",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);set("grafRot2",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafClima2",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);}
 
 let perfil="admin";
+// Modo candidato (?candidato=1 ou #candidato): abre direto no fluxo do
+// candidato, sem Painel Geral, menu de Admin/RH/Gestor, troca de empresa
+// e de perfil, nem dados da empresa. Sem o parâmetro, abre como antes.
+const PARAMS_CAND=new URLSearchParams(location.search);
+const MODO_CANDIDATO=PARAMS_CAND.get("candidato")!==null||PARAMS_CAND.get("modo")==="candidato"||(location.hash||"").toLowerCase().indexOf("candidato")>=0;
+const CANDIDATO_PERMITIDO=["fichaInteresse","primeiroAcesso","meuPainel","funcionarios","assinaturas","ponto","treinamentos","beneficios","solicitacoes","comunicados","atestados","folha","feedback","tempo","trilha","aso"];
+function linkCandidatoURL(){return location.origin+location.pathname+"?candidato=1";}
+function sairModoCandidato(){location.href=location.origin+location.pathname;}
+function abrirModoCandidato(){location.href=linkCandidatoURL();}
+function copiarLinkCandidato(){const u=linkCandidatoURL();const m=document.getElementById("linkCandidatoMsg");const ok=function(){if(m)m.textContent="Link copiado! É só colar e enviar. 🙂";};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok).catch(function(){if(m)m.textContent="Não consegui copiar sozinho — copie o link acima.";});}else if(m){m.textContent="Copie o link acima.";}}
+function aplicarModoCandidato(){
+const t=document.getElementById("linkCandidatoTxt");if(t)t.textContent=linkCandidatoURL();
+if(!MODO_CANDIDATO)return;
+document.body.classList.add("modo-candidato");
+const sa=document.getElementById("saudacao");if(sa)sa.textContent="Olá! 👋";
+const sub=document.querySelector(".topbar .sub");if(sub)sub.textContent="Portal do Candidato — faça a sua ficha de interesse. ✨";
+if(NOVO&&(NOVO.loginCriado||NOVO.status==="aprovado"||NOVO.status==="liberado")){abrirPrimeiroAcesso();return;}
+mostrar("fichaInteresse");
+}
 let desligamentoAna=false;
 const BLOQ_FUNC=["organograma","admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios","fichaInteresse"];
 const BLOQ_GESTOR=["configuracoes","controle-acesso"];
@@ -1186,7 +1214,7 @@ const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","f
 const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso","Ficha de interesse"];
 function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
-function mostrar(id,btn){if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
+function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
 if(perfil==="funcionario"&&id==="entrevista"&&!temDesligamento()){alert("🔒 A entrevista de desligamento só aparece quando um desligamento for gerado para você.");return;}document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
 function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
@@ -1886,7 +1914,7 @@ el.innerHTML=cab+bannerResultado("aprovado",FICHA.nome)+'<p style="margin-top:10
 }else if(FICHA.status==="reprovado"){
 el.innerHTML=cab+bannerResultado("reprovado",FICHA.nome);
 }else{
-el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p><p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>';
+el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p>'+(MODO_CANDIDATO?'<p>⏳ Aguarde: o RH vai analisar a sua ficha. Quando for aprovado, volte aqui com o seu CPF para ver o resultado.</p>':'<p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>');
 }
 el.innerHTML+='<p style="margin-top:12px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarAcompanhamento()">🔎 Consultar com outro CPF</button> <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">✏️ Corrigir / fazer uma nova ficha</button></p>';
 }
@@ -2131,7 +2159,7 @@ grafico("grafFunil","bar",["Candidatos","Triagem","Entrevista","Oferta","Admitid
 grafico("grafClima","doughnut",["Satisfeitos","Neutros","Insatisfeitos"],[72,19,9],"#8fa98a");
 grafico("grafRot2","line",["1º tri","2º tri","3º tri","4º tri"],[2.4,2.1,1.9,1.8],"#8fa98a");
 grafico("grafClima2","doughnut",["Satisfeitos","Neutros","Insatisfeitos"],[72,19,9],"#8fa98a");
-paRenderDisc();fiRenderDisc();atualizarFluxo();paCarregar();
+paRenderDisc();fiRenderDisc();atualizarFluxo();paCarregar();aplicarModoCandidato();
 </script>
 </body>
 </html>
