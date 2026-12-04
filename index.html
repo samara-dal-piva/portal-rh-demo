@@ -148,6 +148,13 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 .pa-foto-prev{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .pa-status-linha{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
 .pa-status-linha .ic{font-size:20px}
+.banner-resultado{border-radius:20px;padding:28px 22px;margin:14px 0;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.10)}
+.banner-resultado h2{font-size:34px;margin:8px 0}
+.banner-resultado p{font-size:17px;margin:8px 0}
+.banner-resultado .acao{font-size:18px;padding:14px 26px;margin-top:12px}
+.banner-aprovado{background:#e6efe0;border:3px solid #8fa98a}
+.banner-aguardando{background:#fdf3e3;border:3px dashed #d9a679}
+.banner-reprovado{background:#fbf3e8;border:3px solid #e2d3c0}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.dash,.dash3,.horas-grid{grid-template-columns:1fr}.layout{flex-direction:column}aside{width:100%;position:static;height:auto}}
 </style>
 </head>
@@ -340,15 +347,15 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <section id="primeiroAcesso">
 <h2>🌱 Primeiro Acesso — Novo Colaborador</h2>
 <p class="sub">Você acabou de ser contratado? Faça o seu cadastro aqui, do zero. São 4 passos rápidos — o DISC que você fez na ficha de interesse já vem junto com o seu cadastro. ✨</p>
-<div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse (com DISC)</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Aguardando o RH</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Aprovado ou Reprovado</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Liberado</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="6" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">6 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois Aguardando o RH analisar, depois o resultado — Aprovado ou Reprovado —, a liberação, o primeiro acesso e, por fim, a área do colaborador.</p>
-<div class="painel"><h3>🔎 Qual É o Resultado da Sua Ficha? Continue por Nome e CPF</h3>
-<p><b>Digite o seu nome e o seu CPF:</b></p>
-<label>Nome completo (igual ao da ficha de interesse)</label><input id="paBuscaNome" placeholder="Ex.: João da Silva">
+<div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
+<div id="paAcompanhamento"></div>
+<div class="painel"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
+<p><b>Digite o seu CPF para ver o resultado da sua ficha:</b></p>
 <label>CPF (só números)</label><input id="paBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <p id="paBuscaErro" style="color:#b5654a;font-weight:700"></p>
-<button class="acao" onclick="paBuscarCandidato('pa')">🔎 Buscar e continuar meu cadastro</button>
+<button class="acao" onclick="paBuscarCandidato('pa')">🔎 Ver o resultado da minha ficha</button>
 <p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p><div id="paBuscaResultado" style="margin-top:12px"></div>
-<p style="font-size:13px;color:#666;margin-top:10px">Você fez a ficha de interesse? Com o nome e o CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo aqui (dados, selfie, revisão e envio). O DISC que você fez na ficha já vem junto.</p></div>
+<p style="font-size:13px;color:#666;margin-top:10px">Você fez a ficha de interesse? Com o seu CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo aqui (dados, selfie, revisão e envio). O DISC que você fez na ficha já vem junto.</p></div>
 <div class="painel" style="margin-top:0">
 <div class="pa-progresso"><div id="paBarra"></div></div>
 <div class="pa-etapas" id="paEtapas">
@@ -422,16 +429,16 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="pa-passo-div" id="paAguardando" style="display:none">
 <div class="painel"><h3>⏳ Cadastro Enviado — Aguardando o RH</h3>
 <div id="paStatusEnvio"></div>
-<p>Enquanto o RH não liberar, você <b>não entra no portal</b> — só vê esta tela. Assim que o RH conferir os seus dados e confirmar a contratação, você cria o seu login e senha e o seu <b>Meu Painel</b> aparece com os seus dados. 🎉</p>
+<p>Enquanto o RH não liberar, você <b>não entra no portal</b> — só vê esta tela. Assim que o RH conferir os seus dados e confirmar a contratação, o seu <b>Meu Painel</b> aparece com os seus dados. 🎉</p>
 <p style="font-size:13px;color:#666">Status preparados para ligar depois (demo): cadastro aguardando análise • DISC feito • liberação pelo RH. As telas do RH e do gestor ainda não existem — este é só o lado do colaborador.</p>
-<button class="acao" onclick="paMostrarLogin()">✅ Simular conferência do RH e criar meu login (demo)</button>
+<button class="acao" onclick="paMostrarParabens()">✅ Simular liberação do RH (demo)</button>
 <button class="acao" style="background:#8a6d5c;margin-left:8px" onclick="paRecomecar()">🔄 Recomeçar teste do zero</button>
 <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="mostrar('painel')">Voltar ao início</button>
 </div></div>
 
 <!-- CRIAR LOGIN E SENHA (só depois de aprovado e liberado) -->
 <div class="pa-passo-div" id="paLogin" style="display:none">
-<div class="painel"><h3>🔐 Crie o Seu Login e Senha</h3>
+<div class="painel"><h3>🔐 Cadastro de Senha e Login</h3>
 <p id="paLoginSub">Você foi aprovado! Agora crie o seu login para entrar no portal.</p>
 <label>Como você quer entrar?</label>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -462,11 +469,13 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <section id="fichaInteresse">
 <h2>📝 Ficha de Interesse — Quero Me Candidatar</h2>
 <p class="sub">Quer concorrer a uma vaga? Deixe o básico aqui — <b>nome, telefone, e-mail, vaga/área de interesse e o seu currículo/resumo</b>, se já tiver. No final da ficha, anexe o seu currículo, tire uma foto e faça o <b>DISC</b>, um questionário rápido sobre o seu jeito de trabalhar. ✨</p>
-<div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse (com DISC)</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Aguardando o RH</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Aprovado ou Reprovado</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Liberado</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="6" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">6 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois Aguardando o RH analisar, depois o resultado — Aprovado ou Reprovado —, a liberação, o primeiro acesso e, por fim, a área do colaborador.</p>
+<div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
+<div class="painel" id="fiStatus" style="display:none"></div>
 <div class="painel"><h3>📝 Minha Ficha de Interesse</h3>
 <label>Nome completo *</label><input id="fiNome" placeholder="Ex.: João da Silva">
 <label>Telefone / WhatsApp *</label><input id="fiFone" placeholder="Ex.: (49) 98811-2233">
 <label>E-mail *</label><input id="fiEmail" type="email" placeholder="Ex.: joao@email.com">
+<label>CPF (só números) *</label><input id="fiCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <label>Vaga / área de interesse *</label><select id="fiVaga"><option value="">Selecione a vaga...</option><option>Banco de talentos (qualquer vaga)</option><option>Analista de DP</option><option>Operador de Produção</option><option>Auxiliar de Produção</option><option>Vendedor</option><option>Técnico de Segurança</option><option>Analista de RH</option><option>Motorista</option></select>
 <label>Currículo / resumo (se já tiver — escreva ou cole aqui)</label><textarea id="fiResumo" rows="3" placeholder="Ex.: 3 anos em produção, ensino médio completo..."></textarea>
 <label>Anexar currículo (opcional — demo, o arquivo não sai do seu navegador)</label><input id="fiArquivo" type="file" accept=".pdf,.doc,.docx">
@@ -480,15 +489,13 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <button class="acao" onclick="fiCalcularDisc()">Ver meu resultado do DISC</button></div>
 <p id="fiErro" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="fiEnviarFicha()">📨 Enviar minha ficha de interesse</button></div>
-<div class="painel" id="fiStatus" style="display:none"></div>
-<div class="painel"><h3>🔎 Qual É o Resultado da Sua Ficha? Continue por Nome e CPF</h3>
-<p><b>Digite o seu nome e o seu CPF:</b></p>
-<label>Nome completo (igual ao da ficha de interesse)</label><input id="fiBuscaNome" placeholder="Ex.: João da Silva">
+<div class="painel"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
+<p><b>Digite o seu CPF para ver o resultado da sua ficha:</b></p>
 <label>CPF (só números)</label><input id="fiBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <p id="fiBuscaErro" style="color:#b5654a;font-weight:700"></p>
-<button class="acao" onclick="paBuscarCandidato('fi')">🔎 Buscar e continuar meu cadastro</button>
+<button class="acao" onclick="paBuscarCandidato('fi')">🔎 Ver o resultado da minha ficha</button>
 <p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p><div id="fiBuscaResultado" style="margin-top:12px"></div>
-<p style="font-size:13px;color:#666;margin-top:10px">Fez a ficha de interesse? Com o nome e o CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo.</p></div>
+<p style="font-size:13px;color:#666;margin-top:10px">Fez a ficha de interesse? Com o seu CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo.</p></div>
 </section>
 
 <!-- COMUNICADOS DA EMPRESA (só leitura para o colaborador) -->
@@ -1595,14 +1602,18 @@ function paLimparStorage(){try{localStorage.removeItem(PA_CHAVE);}catch(e){}}
 function paCarregar(){try{const s=localStorage.getItem(PA_CHAVE);if(!s)return;const d=JSON.parse(s);if(d&&d.nome){NOVO=d;if(NOVO.status==="liberado")paAplicarNovo(true);}}catch(e){NOVO=null;}}
 function abrirPrimeiroAcesso(btn){
 if(NOVO&&NOVO.status==="aguardando"){mostrar("primeiroAcesso",btn||null);paMostrarAguardando();return;}
-if(NOVO&&(NOVO.status==="aprovado"||NOVO.status==="liberado")){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
+if(NOVO&&NOVO.status==="liberado"){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
+if(NOVO&&NOVO.status==="aprovado"&&!NOVO.loginCriado){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
+if(NOVO&&NOVO.status==="aprovado"&&NOVO.loginCriado){mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);return;}
 mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);
 }
 function atualizarFluxo(){
 let etapa=1;
-if(NOVO&&NOVO.status==="liberado")etapa=6;
-else if(NOVO&&(NOVO.status==="rascunho"||NOVO.status==="aguardando"))etapa=5;
-else if(NOVO&&NOVO.status==="aprovado")etapa=4;
+if(NOVO&&NOVO.status==="liberado")etapa=5;
+else if(NOVO&&(NOVO.status==="aguardando"))etapa=4;
+else if(NOVO&&NOVO.status==="rascunho")etapa=4;
+else if(NOVO&&NOVO.loginCriado)etapa=4;
+else if(NOVO&&NOVO.status==="aprovado")etapa=3;
 else if(FICHA&&(FICHA.status==="aprovado"||FICHA.status==="reprovado"))etapa=3;
 else if(FICHA&&FICHA.status==="interesse")etapa=2;
 document.querySelectorAll(".fluxo-passo").forEach(el=>{
@@ -1616,32 +1627,50 @@ el.textContent=el.textContent.replace(/^(✅ |👉 )/,"");
 if(feito&&!ativo)el.textContent="✅ "+el.textContent;
 if(ativo)el.textContent="👉 "+el.textContent;
 });
+paMostrarAcompanhamento();
+}
+function bannerResultado(status,nome){
+const n=nome?(", "+nome):"";
+if(status==="aprovado")return '<div class="banner-resultado banner-aprovado"><div style="font-size:56px">✅</div><h2>Aprovado</h2><p style="font-size:20px">Parabéns'+n+'! Você foi aprovado(a).</p><p>Depois de aguardar, o RH aprovou você. Agora vá para o próximo passo: crie o seu login e senha.</p><button class="acao" onclick="paIrLogin()">Criar meu login e senha →</button></div>';
+if(status==="reprovado")return '<div class="banner-resultado banner-reprovado"><div style="font-size:56px">🙏</div><h2>Obrigado por participar!</h2><p style="font-size:20px">Depois de aguardar, o RH analisou a sua ficha. Você fica no nosso banco de dados para as próximas vagas.</p></div>';
+return '<div class="banner-resultado banner-aguardando"><div style="font-size:56px">⏳</div><h2>Aguardando</h2><p style="font-size:20px">Você está em Aguardando — a primeira etapa depois da ficha. O RH ainda está analisando a sua ficha. Ainda não foi aprovado nem liberado. Aguarde, por favor.</p></div>';
+}
+function acompanhamentoPassos(status){
+const etapa=(status==="aprovado"||status==="reprovado")?3:2;
+const chip=(txt,ativo,feito)=>'<span style="display:inline-block;background:'+(ativo?"#8a6d5c":feito?"#e6efe0":"#fbf3e8")+';color:'+(ativo?"#fff":"#3d2f28")+';border:2px solid '+(ativo?"#8a6d5c":feito?"#8fa98a":"#e2d3c0")+';border-radius:999px;padding:5px 10px;font-weight:700;margin:2px">'+(feito&&!ativo?"✅ ":"")+txt+'</span>';
+return '<div style="margin:10px 0">'+chip("1 • Aguardando o RH",etapa===2,etapa>2)+' → '+chip("2 • Aprovado",status==="aprovado",false)+' ou '+chip("2 • Reprovado",status==="reprovado",false)+'</div><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p>';
+}
+function paMostrarAcompanhamento(){
+const el=document.getElementById("paAcompanhamento");if(!el)return;
+const st=FICHA?FICHA.status:(NOVO?NOVO.status:null);
+if(!st){el.innerHTML="";return;}
+const nome=FICHA?FICHA.nome:(NOVO?NOVO.nome:"");
+const vaga=FICHA?FICHA.vaga:"";
+const stNorm=st==="interesse"?"aguardando":st;
+el.innerHTML='<div class="painel"><h3>👀 Acompanhe a sua ficha</h3>'+(vaga?'<p><b>'+nome+'</b> — vaga: <b>'+vaga+'</b></p>':'<p><b>'+nome+'</b></p>')+acompanhamentoPassos(stNorm)+bannerResultado(stNorm,nome)+'</div>';
 }
 function paBuscarCandidato(prefix){
-const nome=document.getElementById(prefix+"BuscaNome").value.trim();
 const cpf=document.getElementById(prefix+"BuscaCpf").value.trim();
 const err=document.getElementById(prefix+"BuscaErro");
 const resPa=document.getElementById("paBuscaResultado");if(resPa)resPa.innerHTML="";
 const resFi=document.getElementById("fiBuscaResultado");if(resFi)resFi.innerHTML="";
-if(!nome||soDigitos(cpf).length!==11){err.textContent="Digite o nome completo e o CPF com 11 números.";return;}
-const f=paBuscarFichaInteresse(nome);
-if(!f){err.textContent="Não achei uma ficha de interesse com esse nome. Confira se escreveu igualzinho — ou faça a ficha de interesse primeiro (Quero me candidatar).";return;}
-f.cpf=soDigitos(cpf);paSalvarFichaInteresse(f);
+if(soDigitos(cpf).length!==11){err.textContent="Digite o seu CPF com 11 números para ver o resultado da sua ficha.";return;}
+const f=paBancoFichas().find(x=>soDigitos(x.cpf)===soDigitos(cpf));
+if(!f){err.textContent="Não achei uma ficha de interesse com esse CPF. Confira os números — ou faça a ficha de interesse primeiro (Quero me candidatar).";return;}
 err.textContent="";FICHA=f;
-const res=document.getElementById(prefix+"BuscaResultado");if(!res)return;
 if(f.status==="aprovado"){
-if(NOVO&&normNome(NOVO.nome)!==normNome(f.nome))NOVO=null;
+if(NOVO&&soDigitos(NOVO.cpf||"")!==soDigitos(cpf))NOVO=null;
 NOVO={nome:f.nome,fone:f.fone,email:f.email,cpf:soDigitos(cpf),status:"aprovado",empresa:empresa,foto:f.foto||"",disc:f.disc||null};
-res.innerHTML='<div style="background:#e6efe0;border:2px solid #8fa98a;border-radius:12px;padding:16px;text-align:center"><div style="font-size:28px">✅</div><h3 style="margin:6px 0">Aprovado</h3><p>Depois de aguardar, o RH aprovou você. Parabéns! Você foi aprovado(a).</p><button class="acao" onclick="paIrPrimeiroAcesso()">Ir para o Primeiro Acesso →</button></div>';
-atualizarFluxo();return;
+}else{
+if(NOVO&&soDigitos(NOVO.cpf||"")===soDigitos(cpf))NOVO=null;
 }
-if(NOVO&&normNome(NOVO.nome)===normNome(f.nome))NOVO=null;
-if(f.status==="reprovado"){
-res.innerHTML='<div style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:12px;padding:16px;text-align:center"><div style="font-size:28px">🙏</div><h3 style="margin:6px 0">Obrigado por participar!</h3><p>Depois de aguardar, o RH analisou a sua ficha. Você fica no nosso banco de dados para as próximas vagas.</p></div>';
-atualizarFluxo();return;
+const res=document.getElementById(prefix+"BuscaResultado");if(res)res.innerHTML=bannerResultado(f.status,f.nome);
+fiMostrarStatus();paMostrarAcompanhamento();atualizarFluxo();
 }
-res.innerHTML='<div style="background:#fdf3e3;border:2px dashed #d9a679;border-radius:12px;padding:16px;text-align:center"><div style="font-size:28px">⏳</div><h3 style="margin:6px 0">Aguardando</h3><p>Você está em Aguardando — a primeira etapa depois da ficha. O RH ainda está analisando a sua ficha. Ainda não foi aprovado nem liberado. Aguarde, por favor.</p></div>';
-atualizarFluxo();
+function paIrLogin(){
+if(!NOVO&&!FICHA)return;
+if(!NOVO&&FICHA)NOVO={nome:FICHA.nome,fone:FICHA.fone,email:FICHA.email,cpf:FICHA.cpf||"",status:"aprovado",empresa:empresa,foto:FICHA.foto||"",disc:FICHA.disc||null};
+mostrar("primeiroAcesso");paMostrarLogin();atualizarFluxo();
 }
 function paIrPrimeiroAcesso(){
 if(!FICHA)return;
@@ -1782,35 +1811,40 @@ document.getElementById("fiDiscResultado").innerHTML=paFichaDiscHtml(FI_DISC);
 }
 function fiEnviarFicha(){
 const g=id=>{const el=document.getElementById(id);return el?el.value.trim():"";};
-const nome=g("fiNome"),fone=g("fiFone"),email=g("fiEmail"),vaga=g("fiVaga"),resumo=g("fiResumo");
+const nome=g("fiNome"),fone=g("fiFone"),email=g("fiEmail"),vaga=g("fiVaga"),resumo=g("fiResumo"),cpf=g("fiCpf");
 const err=document.getElementById("fiErro");
-const faltam=[];if(!nome)faltam.push("Nome completo");if(!fone)faltam.push("Telefone / WhatsApp");if(!email)faltam.push("E-mail");if(!vaga)faltam.push("Vaga / área de interesse");
+const faltam=[];if(!nome)faltam.push("Nome completo");if(!fone)faltam.push("Telefone / WhatsApp");if(!email)faltam.push("E-mail");if(!cpf)faltam.push("CPF");if(!vaga)faltam.push("Vaga / área de interesse");
 if(faltam.length){err.textContent="Falta preencher: "+faltam.join(", ")+".";return;}
 if(email.indexOf("@")<1||email.indexOf(".")<0){err.textContent="Confira o e-mail — parece estar incompleto (falta o @ ou o .com).";return;}
+if(soDigitos(cpf).length!==11){err.textContent="O CPF precisa ter 11 números (só números, sem ponto nem traço).";return;}
 if(!FI_DISC){err.textContent="Faça o DISC no final da ficha antes de enviar.";return;}
 err.textContent="";
 const arq=document.getElementById("fiArquivo");
-FICHA={nome:nome,fone:fone,email:email,vaga:vaga,resumo:resumo,cvNome:(arq&&arq.files&&arq.files[0])?arq.files[0].name:"",foto:FI_FOTO,disc:FI_DISC,status:"interesse",enviadoEm:"04/12/2026"};
+FICHA={nome:nome,fone:fone,email:email,cpf:soDigitos(cpf),vaga:vaga,resumo:resumo,cvNome:(arq&&arq.files&&arq.files[0])?arq.files[0].name:"",foto:FI_FOTO,disc:FI_DISC,status:"interesse",enviadoEm:"04/12/2026"};
 paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
 }
 function fiMostrarStatus(){
 const el=document.getElementById("fiStatus");if(!el||!FICHA)return;el.style.display="block";
+const cab='<h3>👀 Acompanhe a sua ficha</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p>'+acompanhamentoPassos(FICHA.status);
 if(FICHA.status==="aprovado"){
-el.innerHTML='<h3>🎉 Você foi aprovado(a), '+FICHA.nome+'!</h3><p>Depois de aguardar, o RH aprovou a sua ficha de interesse para a vaga <b>'+FICHA.vaga+'</b>. Agora faça o seu <b>cadastro completo no primeiro acesso</b>: todos os dados, selfie, revisão e envio para o RH. O DISC que você fez na ficha já vai junto.</p><button class="acao" onclick="mostrar(\'primeiroAcesso\')">🌱 Fazer meu cadastro completo (primeiro acesso)</button><p style="font-size:13px;color:#666;margin-top:8px">Lá, use a caixa "Qual é o resultado da sua ficha? Continue por nome e CPF" com o seu nome e CPF.</p>';
+el.innerHTML=cab+bannerResultado("aprovado",FICHA.nome)+'<p style="margin-top:10px">Agora crie o seu <b>login e senha</b> e depois faça o seu <b>cadastro completo no primeiro acesso</b>: todos os dados, selfie, revisão e envio para o RH. O DISC que você fez na ficha já vai junto.</p>';
 }else if(FICHA.status==="reprovado"){
-el.innerHTML='<h3>🙏 Obrigado por participar!</h3><p>Depois de aguardar, o RH analisou a sua ficha. Você fica no nosso banco de dados para as próximas vagas.</p>';
+el.innerHTML=cab+bannerResultado("reprovado",FICHA.nome);
 }else{
-el.innerHTML='<h3>⏳ Ficha de Interesse Enviada — Aguardando o RH</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p><p>O RH vai analisar a sua ficha. Você está em Aguardando — primeiro vem Aguardando, depois Aprovado ou Reprovado. Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>nome e CPF</b> e faz o cadastro completo no primeiro acesso.</p><p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>';
+el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p><p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>';
 }
 }
 function fiSimularAprovacao(){
-if(!FICHA)return;FICHA.status="aprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
+if(!FICHA)return;FICHA.status="aprovado";paSalvarFichaInteresse(FICHA);
+NOVO={nome:FICHA.nome,fone:FICHA.fone,email:FICHA.email,cpf:FICHA.cpf||"",status:"aprovado",empresa:empresa,foto:FICHA.foto||"",disc:FICHA.disc||null};
+fiMostrarStatus();atualizarFluxo();
 alert("Demo: o RH aprovou "+FICHA.nome+" para a vaga "+FICHA.vaga+". Agora ele faz o cadastro completo no primeiro acesso.");
 }
 function fiSimularReprovacao(){
 if(!FICHA)return;FICHA.status="reprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
 }
 function paMostrarLogin(){
+mostrar("primeiroAcesso");
 [1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display="none";});
 const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
 const pb=document.getElementById("paParabens");if(pb)pb.style.display="none";
@@ -1837,8 +1871,9 @@ if(senha!==conf){err.textContent="As duas senhas não estão iguais — digite d
 err.textContent="";
 const login=paTipoLogin()==="cpf"?soDigitos(NOVO.cpf):(NOVO.email||"");
 paSalvarLoginBanco(NOVO.cpf,{tipo:paTipoLogin(),login:login,senha:senha});
-NOVO.login=login;paSalvar();
-paMostrarParabens();
+NOVO.login=login;NOVO.loginCriado=true;paSalvar();
+alert("Login criado! Agora faça o seu cadastro completo no primeiro acesso.");
+mostrar("primeiroAcesso");paPreencherForm();paMostrarPasso(1);atualizarFluxo();
 }
 function paEntrarLogin(){
 if(!NOVO)return;
@@ -1847,8 +1882,11 @@ const guardado=paLoginGuardado(NOVO.cpf);
 if(!guardado){err.textContent="Você ainda não criou um login — clique em Criar meu login primeiro.";return;}
 const senha=document.getElementById("paSenha").value;
 if(senha!==guardado.senha){err.textContent="Senha errada — tente de novo. Se esqueceu, na versão real dá para recuperar pelo e-mail.";return;}
-err.textContent="";NOVO.login=guardado.login;paSalvar();
-paMostrarParabens();
+err.textContent="";NOVO.login=guardado.login;NOVO.loginCriado=true;paSalvar();
+if(NOVO.status==="aguardando"){paMostrarAguardando();}
+else if(NOVO.status==="liberado"){paMostrarParabens();}
+else{mostrar("primeiroAcesso");paPreencherForm();paMostrarPasso(1);}
+atualizarFluxo();
 }
 function paMostrarParabens(){
 const lg=document.getElementById("paLogin");if(lg)lg.style.display="none";
@@ -1912,9 +1950,9 @@ if(NOVO_ORIGINAL.empresa===empresa){FUNC=E.func;ASO=E.aso;TEMPO=E.tempo;ANIV=E.a
 NOVO=null;NOVO_ORIGINAL=null;paLimparStorage();
 const lg3=document.getElementById("paLogin");if(lg3)lg3.style.display="none";
 const pb3=document.getElementById("paParabens");if(pb3)pb3.style.display="none";
-["paSenha","paSenhaConf","paBuscaNome","paBuscaCpf"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+["paSenha","paSenhaConf","paBuscaCpf"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
 FI_DISC=null;FI_FOTO="";FICHA=null;
-["fiNome","fiFone","fiEmail","fiResumo"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+["fiNome","fiFone","fiEmail","fiCpf","fiResumo"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
 ["fiVaga","fiArquivo","fiFoto"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
 const fpv=document.getElementById("fiFotoPrevia");if(fpv)fpv.innerHTML="";
 const fdr=document.getElementById("fiDiscResultado");if(fdr)fdr.innerHTML="";
