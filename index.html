@@ -347,6 +347,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <label>CPF (só números)</label><input id="paBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <p id="paBuscaErro" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="paBuscarCandidato('pa')">🔎 Buscar e continuar meu cadastro</button>
+<div id="paBuscaResultado" style="margin-top:12px"></div>
 <p style="font-size:13px;color:#666;margin-top:10px">Você fez a ficha de interesse e o RH aprovou você? Com o nome e o CPF, você vai para o primeiro acesso e faz o cadastro completo aqui (dados, selfie, revisão e envio). O DISC que você fez na ficha já vem junto.</p></div>
 <div class="painel" style="margin-top:0">
 <div class="pa-progresso"><div id="paBarra"></div></div>
@@ -486,6 +487,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <label>CPF (só números)</label><input id="fiBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <p id="fiBuscaErro" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="paBuscarCandidato('fi')">🔎 Buscar e continuar meu cadastro</button>
+<div id="fiBuscaResultado" style="margin-top:12px"></div>
 <p style="font-size:13px;color:#666;margin-top:10px">Fez a ficha de interesse e o RH aprovou você? Com o nome e o CPF, você vai para o primeiro acesso e faz o cadastro completo.</p></div>
 </section>
 
@@ -1617,15 +1619,31 @@ function paBuscarCandidato(prefix){
 const nome=document.getElementById(prefix+"BuscaNome").value.trim();
 const cpf=document.getElementById(prefix+"BuscaCpf").value.trim();
 const err=document.getElementById(prefix+"BuscaErro");
+const resPa=document.getElementById("paBuscaResultado");if(resPa)resPa.innerHTML="";
+const resFi=document.getElementById("fiBuscaResultado");if(resFi)resFi.innerHTML="";
 if(!nome||soDigitos(cpf).length!==11){err.textContent="Digite o nome completo e o CPF com 11 números.";return;}
 const f=paBuscarFichaInteresse(nome);
 if(!f){err.textContent="Não achei uma ficha de interesse com esse nome. Confira se escreveu igualzinho — ou faça a ficha de interesse primeiro (Quero me candidatar).";return;}
 f.cpf=soDigitos(cpf);paSalvarFichaInteresse(f);
-if(f.status!=="aprovado"){err.textContent="Sua ficha de interesse ainda está em análise pelo RH. Quando você for aprovado, volte aqui com o nome e o CPF.";return;}
 err.textContent="";FICHA=f;
+const res=document.getElementById(prefix+"BuscaResultado");if(!res)return;
+if(f.status==="aprovado"){
+if(NOVO&&normNome(NOVO.nome)!==normNome(f.nome))NOVO=null;
 NOVO={nome:f.nome,fone:f.fone,email:f.email,cpf:soDigitos(cpf),status:"aprovado",empresa:empresa,foto:f.foto||"",disc:f.disc||null};
+res.innerHTML='<div style="background:#e6efe0;border:2px solid #8fa98a;border-radius:12px;padding:16px;text-align:center"><div style="font-size:28px">✅</div><h3 style="margin:6px 0">Aprovado</h3><p>Parabéns! Você foi aprovado(a).</p><button class="acao" onclick="paIrPrimeiroAcesso()">Ir para o Primeiro Acesso →</button></div>';
+atualizarFluxo();return;
+}
+if(NOVO&&normNome(NOVO.nome)===normNome(f.nome))NOVO=null;
+if(f.status==="reprovado"){
+res.innerHTML='<div style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:12px;padding:16px;text-align:center"><div style="font-size:28px">🙏</div><h3 style="margin:6px 0">Obrigado por participar!</h3><p>Você fica no nosso banco de dados para as próximas vagas.</p></div>';
+atualizarFluxo();return;
+}
+res.innerHTML='<div style="background:#fdf3e3;border:2px dashed #d9a679;border-radius:12px;padding:16px;text-align:center"><div style="font-size:28px">⏳</div><h3 style="margin:6px 0">Aguardando</h3><p>O RH ainda está analisando a sua ficha. Ainda não foi aprovado nem liberado. Aguarde, por favor.</p></div>';
+atualizarFluxo();
+}
+function paIrPrimeiroAcesso(){
+if(!FICHA)return;
 mostrar("primeiroAcesso");paPreencherForm();paMostrarPasso(1);atualizarFluxo();
-alert("Você foi aprovado(a), "+f.nome+"! Agora faça o seu cadastro completo: dados, selfie, revisão e envio para o RH. O DISC que você fez na ficha já vai junto.");
 }
 function paAtualizarPassoDisc(){
 const tem=!!(NOVO&&NOVO.disc);
@@ -1777,13 +1795,18 @@ function fiMostrarStatus(){
 const el=document.getElementById("fiStatus");if(!el||!FICHA)return;el.style.display="block";
 if(FICHA.status==="aprovado"){
 el.innerHTML='<h3>🎉 Você foi aprovado(a), '+FICHA.nome+'!</h3><p>O RH aprovou a sua ficha de interesse para a vaga <b>'+FICHA.vaga+'</b>. Agora faça o seu <b>cadastro completo no primeiro acesso</b>: todos os dados, selfie, revisão e envio para o RH. O DISC que você fez na ficha já vai junto.</p><button class="acao" onclick="mostrar(\'primeiroAcesso\')">🌱 Fazer meu cadastro completo (primeiro acesso)</button><p style="font-size:13px;color:#666;margin-top:8px">Lá, use a caixa "Já foi aprovado? Continue por nome e CPF" com o seu nome e CPF.</p>';
+}else if(FICHA.status==="reprovado"){
+el.innerHTML='<h3>🙏 Obrigado por participar!</h3><p>Você fica no nosso banco de dados para as próximas vagas.</p>';
 }else{
-el.innerHTML='<h3>⏳ Ficha de Interesse Enviada — Aguardando o RH</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p><p>O RH vai analisar a sua ficha. Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>nome e CPF</b> e faz o cadastro completo no primeiro acesso.</p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button>';
+el.innerHTML='<h3>⏳ Ficha de Interesse Enviada — Aguardando o RH</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p><p>O RH vai analisar a sua ficha. Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>nome e CPF</b> e faz o cadastro completo no primeiro acesso.</p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>';
 }
 }
 function fiSimularAprovacao(){
 if(!FICHA)return;FICHA.status="aprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
 alert("Demo: o RH aprovou "+FICHA.nome+" para a vaga "+FICHA.vaga+". Agora ele faz o cadastro completo no primeiro acesso.");
+}
+function fiSimularReprovacao(){
+if(!FICHA)return;FICHA.status="reprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
 }
 function paMostrarLogin(){
 [1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display="none";});
@@ -1899,6 +1922,8 @@ const fs=document.getElementById("fiStatus");if(fs)fs.style.display="none";
 document.querySelectorAll('input[name^="fiDiscQ"]').forEach(r=>{r.checked=false;});
 document.querySelectorAll("#fiDiscPerguntas .pa-opcao").forEach(o=>o.classList.remove("sel"));
 const be=document.getElementById("paBuscaErro");if(be)be.textContent="";
+const fe2=document.getElementById("fiBuscaErro");if(fe2)fe2.textContent="";
+["paBuscaResultado","fiBuscaResultado"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML="";});
 const le=document.getElementById("paLoginErro");if(le)le.textContent="";
 ["paNome","paCpf","paNasc","paEndereco","paFone","paEmail","paEmergNome","paEmergFone","paMae","paLocalNasc","paNacionalidade","paCargo"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=id==="paNacionalidade"?"Brasileira":"";});
 ["paEscolaridade","paCor","paSexo","paSetor"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
