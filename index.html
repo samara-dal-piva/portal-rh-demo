@@ -471,7 +471,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <p class="sub">Quer concorrer a uma vaga? Deixe o básico aqui — <b>nome, telefone, e-mail, vaga/área de interesse e o seu currículo/resumo</b>, se já tiver. No final da ficha, anexe o seu currículo, tire uma foto e faça o <b>DISC</b>, um questionário rápido sobre o seu jeito de trabalhar. ✨</p>
 <div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
 <div class="painel" id="fiStatus" style="display:none"></div>
-<div class="painel" id="fiVoltarPainel"><h3>👀 Já fiz minha ficha — Acompanhar o status da minha candidatura</h3><p>Fez a ficha de interesse e quer voltar para acompanhar o status dela no portal? Clique abaixo e digite só o seu CPF para ver se está Aguardando, Aprovado ou Reprovado.</p><button class="acao" onclick="fiMostrarBusca()">👀 Acompanhar o status da minha candidatura</button></div>
+<div class="painel" id="fiVoltarPainel"><h3>👀 Já fiz minha ficha — Acompanhar o status da minha candidatura</h3><p>Fez a ficha de interesse e quer voltar para acompanhar o status dela no portal? Clique abaixo — o campo do CPF fica dentro do "Acompanhe a sua ficha", para ver se está Aguardando, Aprovado ou Reprovado.</p><button class="acao" onclick="fiMostrarAcompanhamento()">👀 Acompanhar o status da minha candidatura</button></div>
 <div class="painel" id="fiFormPainel"><h3>📝 Minha Ficha de Interesse</h3>
 <label>Nome completo *</label><input id="fiNome" placeholder="Ex.: João da Silva">
 <label>Telefone / WhatsApp *</label><input id="fiFone" placeholder="Ex.: (49) 98811-2233">
@@ -490,13 +490,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <button class="acao" onclick="fiCalcularDisc()">Ver meu resultado do DISC</button></div>
 <p id="fiErro" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="fiEnviarFicha()">📨 Enviar minha ficha de interesse</button></div>
-<div class="painel" id="fiBuscaPainel" style="display:none"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
-<p><b>Digite o seu CPF para ver o resultado da sua ficha:</b></p>
-<label>CPF (só números)</label><input id="fiBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
-<p id="fiBuscaErro" style="color:#b5654a;font-weight:700"></p>
-<button class="acao" onclick="paBuscarCandidato('fi')">🔎 Ver o resultado da minha ficha</button>
-<p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p><div id="fiBuscaResultado" style="margin-top:12px"></div>
-<p style="font-size:13px;color:#666;margin-top:10px">Fez a ficha de interesse? Com o seu CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo.</p><p style="margin-top:10px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">← Voltar para a ficha de interesse</button></p></div>
+<!-- A busca por CPF agora fica dentro do painel "Acompanhe a sua ficha" (#fiStatus), não mais numa caixa separada. -->
 </section>
 
 <!-- COMUNICADOS DA EMPRESA (só leitura para o colaborador) -->
@@ -1643,16 +1637,36 @@ return '<div style="margin:10px 0">'+chip("1 • Aguardando o RH",etapa===2,etap
 }
 function paMostrarAcompanhamento(){
 const el=document.getElementById("paAcompanhamento");if(!el)return;
-const paBusca=document.getElementById("paBuscaPainel");
+const paBusca=document.getElementById("paBuscaPainel");if(paBusca)paBusca.style.display="none";
 const st=FICHA?FICHA.status:(NOVO?NOVO.status:null);
-if(paBusca)paBusca.style.display=st?"":"none";
 if(!st){el.innerHTML="";return;}
 const nome=FICHA?FICHA.nome:(NOVO?NOVO.nome:"");
 const vaga=FICHA?FICHA.vaga:"";
+const cpfVal=FICHA?FICHA.cpf:(NOVO?NOVO.cpf:"");
 const stNorm=st==="interesse"?"aguardando":st;
-el.innerHTML='<div class="painel"><h3>👀 Acompanhe a sua ficha</h3>'+(vaga?'<p><b>'+nome+'</b> — vaga: <b>'+vaga+'</b></p>':'<p><b>'+nome+'</b></p>')+acompanhamentoPassos(stNorm)+bannerResultado(stNorm,nome)+'</div>';
+const cpfForm='<div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><label><b>Seu CPF (só números)</b></label><input id="paAcompanhaCpf" placeholder="Ex.: 12345678900" inputmode="numeric" value="'+(cpfVal||"")+'"><p id="paAcompanhaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="paBuscarStatusPorCpf()">🔎 Ver o resultado da minha ficha</button><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p></div>';
+el.innerHTML='<div class="painel"><h3>👀 Acompanhe a sua ficha</h3>'+cpfForm+(vaga?'<p><b>'+nome+'</b> — vaga: <b>'+vaga+'</b></p>':'<p><b>'+nome+'</b></p>')+acompanhamentoPassos(stNorm)+bannerResultado(stNorm,nome)+'</div>';
+}
+function paBuscarStatusPorCpf(){
+const inp=document.getElementById("paAcompanhaCpf")||document.getElementById("paBuscaCpf");
+const cpf=inp?inp.value.trim():"";
+const err=document.getElementById("paAcompanhaErro")||document.getElementById("paBuscaErro");
+if(soDigitos(cpf).length!==11){if(err)err.textContent="Digite o seu CPF com 11 números para ver o resultado da sua ficha.";return;}
+const f=paBancoFichas().find(x=>soDigitos(x.cpf)===soDigitos(cpf));
+if(!f){if(err)err.textContent="Não achei uma ficha de interesse com esse CPF. Confira os números — ou faça a ficha de interesse primeiro (Quero me candidatar).";return;}
+if(err)err.textContent="";FICHA=f;
+if(f.status==="aprovado"){
+if(NOVO&&soDigitos(NOVO.cpf||"")!==soDigitos(cpf))NOVO=null;
+NOVO={nome:f.nome,fone:f.fone,email:f.email,cpf:soDigitos(cpf),status:"aprovado",empresa:empresa,foto:f.foto||"",disc:f.disc||null};
+}else{
+if(NOVO&&soDigitos(NOVO.cpf||"")===soDigitos(cpf))NOVO=null;
+}
+paMostrarAcompanhamento();fiMostrarStatus();atualizarFluxo();
+const sec=document.getElementById("paAcompanhamento");if(sec)sec.scrollIntoView({behavior:"smooth"});
 }
 function paBuscarCandidato(prefix){
+if(prefix==="fi")return fiBuscarStatusPorCpf();
+if(prefix==="pa")return paBuscarStatusPorCpf();
 const cpf=document.getElementById(prefix+"BuscaCpf").value.trim();
 const err=document.getElementById(prefix+"BuscaErro");
 const resPa=document.getElementById("paBuscaResultado");if(resPa)resPa.innerHTML="";
@@ -1830,13 +1844,14 @@ const secFi=document.getElementById("fichaInteresse");if(secFi)secFi.scrollIntoV
 }
 function fiMostrarStatus(){
 const el=document.getElementById("fiStatus");if(!el||!FICHA)return;el.style.display="block";
-// Depois que a ficha foi enviada, o formulário some: só ficam o painel "Acompanhe a sua ficha",
-// a busca de status pelo CPF e o banner de resultado. O formulário só volta com "Corrigir /
-// fazer uma nova ficha" ou com "Recomeçar teste do zero".
+// Depois que a ficha foi enviada, o formulário some: só ficam o painel "Acompanhe a sua ficha"
+// (com o campo do CPF dentro dele), e o banner de resultado. O formulário só volta com
+// "Corrigir / fazer uma nova ficha" ou com "Recomeçar teste do zero".
 const form=document.getElementById("fiFormPainel");if(form)form.style.display="none";
-const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.display="block";
+const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.display="none";
 const voltar=document.getElementById("fiVoltarPainel");if(voltar)voltar.style.display="none";
-const cab='<h3>👀 Acompanhe a sua ficha</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p>'+acompanhamentoPassos(FICHA.status);
+const cpfForm='<div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><label><b>Seu CPF (só números)</b></label><input id="fiAcompanhaCpf" placeholder="Ex.: 12345678900" inputmode="numeric" value="'+(FICHA.cpf||"")+'"><p id="fiAcompanhaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="fiBuscarStatusPorCpf()">🔎 Ver o resultado da minha ficha</button><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p></div><div id="fiAcompanhaResultado"></div>';
+const cab='<h3>👀 Acompanhe a sua ficha</h3>'+cpfForm+'<p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p>'+acompanhamentoPassos(FICHA.status);
 if(FICHA.status==="aprovado"){
 el.innerHTML=cab+bannerResultado("aprovado",FICHA.nome)+'<p style="margin-top:10px">Agora crie o seu <b>login e senha</b> e depois faça o seu <b>cadastro completo no primeiro acesso</b>: todos os dados, selfie, revisão e envio para o RH. O DISC que você fez na ficha já vai junto.</p>';
 }else if(FICHA.status==="reprovado"){
@@ -1846,13 +1861,32 @@ el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você nã
 }
 el.innerHTML+='<p style="margin-top:12px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">✏️ Corrigir / fazer uma nova ficha</button></p>';
 }
-function fiMostrarBusca(){
+function fiMostrarAcompanhamento(){
 const form=document.getElementById("fiFormPainel");if(form)form.style.display="none";
-const st=document.getElementById("fiStatus");if(st)st.style.display="none";
 const voltar=document.getElementById("fiVoltarPainel");if(voltar)voltar.style.display="none";
-const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.display="block";
+const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.display="none";
+const el=document.getElementById("fiStatus");if(!el)return;el.style.display="block";
+el.innerHTML='<h3>👀 Acompanhe a sua ficha</h3><p>Fez a ficha de interesse e quer voltar para acompanhar o status dela? Digite só o seu CPF aqui dentro para ver se está Aguardando, Aprovado ou Reprovado.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><label><b>Seu CPF (só números)</b></label><input id="fiAcompanhaCpf" placeholder="Ex.: 12345678900" inputmode="numeric"><p id="fiAcompanhaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="fiBuscarStatusPorCpf()">🔎 Ver o resultado da minha ficha</button><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p></div><div id="fiAcompanhaResultado"></div><p style="margin-top:10px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">← Voltar para a ficha de interesse</button></p>';
 const sec=document.getElementById("fichaInteresse");if(sec)sec.scrollIntoView({behavior:"smooth"});
 }
+function fiBuscarStatusPorCpf(){
+const inp=document.getElementById("fiAcompanhaCpf")||document.getElementById("fiBuscaCpf");
+const cpf=inp?inp.value.trim():"";
+const err=document.getElementById("fiAcompanhaErro")||document.getElementById("fiBuscaErro");
+if(soDigitos(cpf).length!==11){if(err)err.textContent="Digite o seu CPF com 11 números para ver o resultado da sua ficha.";return;}
+const f=paBancoFichas().find(x=>soDigitos(x.cpf)===soDigitos(cpf));
+if(!f){if(err)err.textContent="Não achei uma ficha de interesse com esse CPF. Confira os números — ou faça a ficha de interesse primeiro (Quero me candidatar).";return;}
+if(err)err.textContent="";FICHA=f;
+if(f.status==="aprovado"){
+if(NOVO&&soDigitos(NOVO.cpf||"")!==soDigitos(cpf))NOVO=null;
+NOVO={nome:f.nome,fone:f.fone,email:f.email,cpf:soDigitos(cpf),status:"aprovado",empresa:empresa,foto:f.foto||"",disc:f.disc||null};
+}else{
+if(NOVO&&soDigitos(NOVO.cpf||"")===soDigitos(cpf))NOVO=null;
+}
+fiMostrarStatus();paMostrarAcompanhamento();atualizarFluxo();
+const sec=document.getElementById("fiStatus");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
+function fiMostrarBusca(){fiMostrarAcompanhamento();}
 function fiMostrarFormulario(){
 const form=document.getElementById("fiFormPainel");if(form)form.style.display="block";
 const st=document.getElementById("fiStatus");if(st)st.style.display="none";
