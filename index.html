@@ -1187,7 +1187,7 @@ const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrut
 function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
 function mostrar(id,btn){if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
-if(perfil==="funcionario"&&id==="entrevista"&&!temDesligamento()){alert("🔒 A entrevista de desligamento só aparece quando um desligamento for gerado para você.");return;}document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});}
+if(perfil==="funcionario"&&id==="entrevista"&&!temDesligamento()){alert("🔒 A entrevista de desligamento só aparece quando um desligamento for gerado para você.");return;}document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
 function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
@@ -1599,6 +1599,7 @@ function paSalvar(){try{localStorage.setItem(PA_CHAVE,JSON.stringify(NOVO));}cat
 function paLimparStorage(){try{localStorage.removeItem(PA_CHAVE);}catch(e){}}
 function paCarregar(){try{const s=localStorage.getItem(PA_CHAVE);if(!s)return;const d=JSON.parse(s);if(d&&d.nome){NOVO=d;/* Não entra sozinho ao voltar depois: a sessão caiu, então ele entra com o login e a senha que criou (tela de login). */}}catch(e){NOVO=null;}}
 function abrirPrimeiroAcesso(btn){
+if(paLogado()){mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);return;}
 if(NOVO&&NOVO.status==="aguardando"){mostrar("primeiroAcesso",btn||null);paMostrarAguardando();return;}
 if(NOVO&&NOVO.status==="liberado"){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
 if(NOVO&&NOVO.status==="aprovado"&&!NOVO.loginCriado){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
@@ -1648,6 +1649,7 @@ return '<div style="margin:10px 0">'+chip("1 • Aguardando o RH",etapa===2,etap
 function paMostrarAcompanhamento(){
 const el=document.getElementById("paAcompanhamento");if(!el)return;
 if(paLogado()){el.innerHTML="";return;}
+const _lg=document.getElementById("paLogin");if(_lg&&_lg.style.display==="block"){el.innerHTML="";return;}
 const paBusca=document.getElementById("paBuscaPainel");if(paBusca)paBusca.style.display="none";
 const st=FICHA?FICHA.status:(NOVO?NOVO.status:null);
 if(!st){el.innerHTML="";return;}
@@ -1729,6 +1731,7 @@ const a=document.getElementById("paAcompanhamento");if(a)a.innerHTML="";
 const b=document.getElementById("paBuscaPainel");if(b)b.style.display="none";
 const f=document.getElementById("fiStatus");if(f)f.style.display="none";
 const v=document.getElementById("fiVoltarPainel");if(v)v.style.display="none";
+if(typeof atualizarPaCta==="function")atualizarPaCta();
 }
 function paMostrarPasso(n){
 paEsconderStatusAposLogin();
@@ -1932,6 +1935,8 @@ function fiSimularReprovacao(){
 if(!FICHA)return;FICHA.status="reprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
 }
 function paMostrarLogin(){
+const _ac=document.getElementById("paAcompanhamento");if(_ac)_ac.innerHTML="";
+const _pb=document.getElementById("paBuscaPainel");if(_pb)_pb.style.display="none";
 mostrar("primeiroAcesso");
 [1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display="none";});
 const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
@@ -2074,15 +2079,23 @@ function atualizarPaCta(){
 const cta=document.getElementById("paCta");
 const btn=document.getElementById("paCtaBtn");
 const txt=document.getElementById("paCtaTxt");
+// Depois de criar o login e entrar, o banner de login e senha some de cima:
+// ele já está dentro do fluxo. O login só volta se sair e voltar depois.
+// O banner também nunca aparece na tela da ficha de interesse: o Primeiro
+// Acesso é uma seção separada, só no menu e na sua própria tela.
+const _fi=document.getElementById("fichaInteresse");
+if(paLogado()||(_fi&&_fi.classList.contains("ativa"))){if(cta)cta.style.display="none";return;}
 if(cta)cta.style.display=perfil==="funcionario"?"none":"";
 if(btn){
 if(NOVO&&NOVO.status==="aguardando")btn.textContent="⏳ Ver status da minha ficha";
+else if(NOVO&&NOVO.loginCriado)btn.textContent="Continuar meu cadastro →";
 else if(NOVO&&NOVO.status==="aprovado")btn.textContent="🔐 Criar meu login — fui aprovado(a)";
 else if(NOVO&&NOVO.status==="liberado")btn.textContent="👤 Entrar como novo colaborador";
 else btn.textContent="🌱 Começar meu cadastro";
 }
 if(txt){
 if(NOVO&&NOVO.status==="aguardando")txt.textContent="Cadastro de "+NOVO.nome+" enviado — aguardando análise/liberação do RH.";
+else if(NOVO&&NOVO.loginCriado)txt.textContent="Você já está dentro — continue o seu cadastro no primeiro acesso.";
 else if(NOVO&&NOVO.status==="aprovado")txt.textContent=NOVO.nome+" foi aprovado(a) — agora é só criar o login e entrar no portal.";
 else if(NOVO&&NOVO.status==="liberado")txt.textContent="Acesso de "+NOVO.nome+" liberado (contratado) — entre no Meu Painel dele.";
 else txt.textContent="Acabou de ser contratado? Faça o cadastro do zero: dados, foto, DISC e envio para o RH — em 4 passos.";
