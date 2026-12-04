@@ -165,8 +165,8 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <nav id="menu">
 <div class="menu-grupo">Início</div>
 <button class="ativo" onclick="mostrar('painel',this)">🏠 Início</button>
-<button onclick="abrirPrimeiroAcesso(this)">🌱 Primeiro acesso — Novo colaborador</button>
 <button onclick="mostrar('fichaInteresse',this)">📝 Quero me candidatar — Ficha de interesse</button>
+<button onclick="abrirPrimeiroAcesso(this)">🌱 Primeiro acesso — Novo colaborador</button>
 <div class="menu-grupo">Meu Portal</div>
 <button onclick="mostrar('funcionarios',this)">👤 Meu Perfil</button>
 <button onclick="mostrar('assinaturas',this)">📄 Meus Documentos</button>
@@ -182,26 +182,26 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <button onclick="mostrar('custos',this)">💸 Custos por Área</button>
 <button onclick="mostrar('relatorios',this)">📑 Relatórios</button>
 <div class="menu-grupo">RH</div>
+<button onclick="mostrar('vagas',this)">📢 Abertura de Vagas</button>
 <button onclick="mostrar('admissoes',this)">🧲 Recrutamento e Seleção</button>
 <button onclick="mostrar('curriculos',this)">📄 Cadastro de Currículos</button>
+<button onclick="mostrar('disc',this)">🎯 DISC</button>
 <button onclick="mostrar('desenvolvimento',this)">🚀 Desenvolvimento</button>
 <button onclick="mostrar('feedback',this)">✅ Avaliações</button>
 <button onclick="mostrar('controle-acesso',this)">🔐 Controle de Acesso</button>
 <button onclick="mostrar('configuracoes',this)">⚙️ Configurações</button>
 <div class="menu-grupo">Módulos</div>
-<button onclick="mostrar('folha',this)">💰 Folha de Pagamento</button>
-<button onclick="mostrar('contratos',this)">📄 Contratos PJ</button>
-<button onclick="mostrar('desligamentos',this)">🚪 Desligamentos</button>
-<button onclick="mostrar('entrevista',this)">🎤 Entrevista de Desligamento</button>
-<button onclick="mostrar('solic-rh',this)">📨 Solicitações ao RH</button>
-<button onclick="mostrar('vagas',this)">📢 Abertura de Vagas</button>
-<button onclick="mostrar('aniversariantes',this)">🎂 Aniversariantes</button>
-<button onclick="mostrar('tempo',this)">🏅 Tempo de Empresa</button>
 <button onclick="mostrar('epi',this)">🦺 Ficha de EPI</button>
 <button onclick="mostrar('aso',this)">🏥 ASO — Saúde Ocupacional</button>
+<button onclick="mostrar('folha',this)">💰 Folha de Pagamento</button>
+<button onclick="mostrar('contratos',this)">📄 Contratos PJ</button>
 <button onclick="mostrar('trilha',this)">🛤️ Trilha de Treinamentos</button>
+<button onclick="mostrar('tempo',this)">🏅 Tempo de Empresa</button>
+<button onclick="mostrar('aniversariantes',this)">🎂 Aniversariantes</button>
+<button onclick="mostrar('solic-rh',this)">📨 Solicitações ao RH</button>
+<button onclick="mostrar('desligamentos',this)">🚪 Desligamentos</button>
+<button onclick="mostrar('entrevista',this)">🎤 Entrevista de Desligamento</button>
 <button onclick="mostrar('consultoria',this)">🤝 Consultoria</button>
-<button onclick="mostrar('disc',this)">🎯 DISC</button>
 <button class="sair" onclick="sairDemo()">🚪 Sair</button>
 </nav>
 </aside>
@@ -349,7 +349,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <p class="sub">Você acabou de ser contratado? Faça o seu cadastro aqui, do zero. São 4 passos rápidos — o DISC que você fez na ficha de interesse já vem junto com o seu cadastro. ✨</p>
 <div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
 <div id="paAcompanhamento"></div>
-<div class="painel"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
+<div class="painel" id="paBuscaPainel" style="display:none"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
 <p><b>Digite o seu CPF para ver o resultado da sua ficha:</b></p>
 <label>CPF (só números)</label><input id="paBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <p id="paBuscaErro" style="color:#b5654a;font-weight:700"></p>
@@ -471,6 +471,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <p class="sub">Quer concorrer a uma vaga? Deixe o básico aqui — <b>nome, telefone, e-mail, vaga/área de interesse e o seu currículo/resumo</b>, se já tiver. No final da ficha, anexe o seu currículo, tire uma foto e faça o <b>DISC</b>, um questionário rápido sobre o seu jeito de trabalhar. ✨</p>
 <div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
 <div class="painel" id="fiStatus" style="display:none"></div>
+<div class="painel" id="fiVoltarPainel"><h3>👀 Já fiz minha ficha — Acompanhar o status da minha candidatura</h3><p>Fez a ficha de interesse e quer voltar para acompanhar o status dela no portal? Clique abaixo e digite só o seu CPF para ver se está Aguardando, Aprovado ou Reprovado.</p><button class="acao" onclick="fiMostrarBusca()">👀 Acompanhar o status da minha candidatura</button></div>
 <div class="painel" id="fiFormPainel"><h3>📝 Minha Ficha de Interesse</h3>
 <label>Nome completo *</label><input id="fiNome" placeholder="Ex.: João da Silva">
 <label>Telefone / WhatsApp *</label><input id="fiFone" placeholder="Ex.: (49) 98811-2233">
@@ -489,13 +490,13 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <button class="acao" onclick="fiCalcularDisc()">Ver meu resultado do DISC</button></div>
 <p id="fiErro" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="fiEnviarFicha()">📨 Enviar minha ficha de interesse</button></div>
-<div class="painel" id="fiBuscaPainel"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
+<div class="painel" id="fiBuscaPainel" style="display:none"><h3>🔎 Qual É o Resultado da Sua Ficha? Digite o Seu CPF</h3>
 <p><b>Digite o seu CPF para ver o resultado da sua ficha:</b></p>
 <label>CPF (só números)</label><input id="fiBuscaCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
 <p id="fiBuscaErro" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="paBuscarCandidato('fi')">🔎 Ver o resultado da minha ficha</button>
 <p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p><div id="fiBuscaResultado" style="margin-top:12px"></div>
-<p style="font-size:13px;color:#666;margin-top:10px">Fez a ficha de interesse? Com o seu CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo.</p></div>
+<p style="font-size:13px;color:#666;margin-top:10px">Fez a ficha de interesse? Com o seu CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo.</p><p style="margin-top:10px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">← Voltar para a ficha de interesse</button></p></div>
 </section>
 
 <!-- COMUNICADOS DA EMPRESA (só leitura para o colaborador) -->
@@ -1642,7 +1643,9 @@ return '<div style="margin:10px 0">'+chip("1 • Aguardando o RH",etapa===2,etap
 }
 function paMostrarAcompanhamento(){
 const el=document.getElementById("paAcompanhamento");if(!el)return;
+const paBusca=document.getElementById("paBuscaPainel");
 const st=FICHA?FICHA.status:(NOVO?NOVO.status:null);
+if(paBusca)paBusca.style.display=st?"":"none";
 if(!st){el.innerHTML="";return;}
 const nome=FICHA?FICHA.nome:(NOVO?NOVO.nome:"");
 const vaga=FICHA?FICHA.vaga:"";
@@ -1831,6 +1834,8 @@ const el=document.getElementById("fiStatus");if(!el||!FICHA)return;el.style.disp
 // a busca de status pelo CPF e o banner de resultado. O formulário só volta com "Corrigir /
 // fazer uma nova ficha" ou com "Recomeçar teste do zero".
 const form=document.getElementById("fiFormPainel");if(form)form.style.display="none";
+const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.display="block";
+const voltar=document.getElementById("fiVoltarPainel");if(voltar)voltar.style.display="none";
 const cab='<h3>👀 Acompanhe a sua ficha</h3><p><b>'+FICHA.nome+'</b> — vaga: <b>'+FICHA.vaga+'</b> • enviado em '+FICHA.enviadoEm+'</p>'+acompanhamentoPassos(FICHA.status);
 if(FICHA.status==="aprovado"){
 el.innerHTML=cab+bannerResultado("aprovado",FICHA.nome)+'<p style="margin-top:10px">Agora crie o seu <b>login e senha</b> e depois faça o seu <b>cadastro completo no primeiro acesso</b>: todos os dados, selfie, revisão e envio para o RH. O DISC que você fez na ficha já vai junto.</p>';
@@ -1841,9 +1846,18 @@ el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você nã
 }
 el.innerHTML+='<p style="margin-top:12px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">✏️ Corrigir / fazer uma nova ficha</button></p>';
 }
+function fiMostrarBusca(){
+const form=document.getElementById("fiFormPainel");if(form)form.style.display="none";
+const st=document.getElementById("fiStatus");if(st)st.style.display="none";
+const voltar=document.getElementById("fiVoltarPainel");if(voltar)voltar.style.display="none";
+const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.display="block";
+const sec=document.getElementById("fichaInteresse");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
 function fiMostrarFormulario(){
 const form=document.getElementById("fiFormPainel");if(form)form.style.display="block";
 const st=document.getElementById("fiStatus");if(st)st.style.display="none";
+const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.display="none";
+const voltar=document.getElementById("fiVoltarPainel");if(voltar)voltar.style.display="";
 const sec=document.getElementById("fichaInteresse");if(sec)sec.scrollIntoView({behavior:"smooth"});
 }
 function fiSimularAprovacao(){
@@ -1972,6 +1986,10 @@ const fde=document.getElementById("fiDiscErro");if(fde)fde.textContent="";
 const fe=document.getElementById("fiErro");if(fe)fe.textContent="";
 const fs=document.getElementById("fiStatus");if(fs)fs.style.display="none";
 const ff=document.getElementById("fiFormPainel");if(ff)ff.style.display="block";
+const fb=document.getElementById("fiBuscaPainel");if(fb)fb.style.display="none";
+const fv=document.getElementById("fiVoltarPainel");if(fv)fv.style.display="";
+const pb2=document.getElementById("paBuscaPainel");if(pb2)pb2.style.display="none";
+const paA=document.getElementById("paAcompanhamento");if(paA)paA.innerHTML="";
 document.querySelectorAll('input[name^="fiDiscQ"]').forEach(r=>{r.checked=false;});
 document.querySelectorAll("#fiDiscPerguntas .pa-opcao").forEach(o=>o.classList.remove("sel"));
 const be=document.getElementById("paBuscaErro");if(be)be.textContent="";
