@@ -112,41 +112,73 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 .feliz{background:var(--grad2);color:#fff;border-radius:20px;padding:18px;margin:16px 0;font-size:17px;font-weight:700}
 .barra{height:12px;background:#efe4d3;border-radius:999px;overflow:hidden;margin:6px 0}
 .barra div{height:100%;background:var(--grad2)}
+.horas-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.horas-grid .card h3{font-size:17px}
+.chip{display:inline-block;background:#f3e8d8;border:2px solid #e2d3c0;border-radius:999px;padding:7px 13px;margin:4px 4px 4px 0;font-size:13px;font-weight:700;cursor:pointer}
+.chip.sel{background:var(--grad2);color:#fff;border-color:#c98f7a}
+.etapa{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.etapa span{background:#efe4d3;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+.etapa span.ok{background:#e6efe0;color:#4a6b45}
+.etapa span.pend{background:#fdf3dd;color:#7a5a2e}
+.comunicado{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 12px rgba(0,0,0,.07);margin:12px 0;border-left:6px solid #c98f7a}
+.comunicado h3{font-size:17px}
+.comunicado .meta{font-size:13px;color:#8a6d5c;font-weight:700;margin:4px 0}
 .fluxo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;font-weight:700}
 .fluxo span{background:#efe4d3;border-radius:999px;padding:8px 12px;font-size:13px}
 .fluxo span.ativo{background:var(--ig-roxo);color:#fff}
 .trilha{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin:10px 0}
 .badge{background:var(--grad);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:13px;display:inline-block}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.dash,.dash3{grid-template-columns:1fr}.layout{flex-direction:column}aside{width:100%;position:static;height:auto}}
+
+/* ===== PRIMEIRO ACESSO — cadastro do zero do colaborador ===== */
+.pa-cta{background:linear-gradient(135deg,#a98a7d,#c99a86,#d9a679);color:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 16px rgba(160,110,80,.35);margin:14px 0 4px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pa-cta b{font-size:17px}
+.pa-cta p{font-size:14px;opacity:.95}
+.pa-cta button{background:#fff;color:#8a5a33;border:none;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;font-size:15px;font-family:var(--fonte-titulo)}
+.pa-progresso{height:12px;background:#efe4d3;border-radius:999px;overflow:hidden;margin:8px 0}
+.pa-progresso div{height:100%;background:var(--grad2);width:25%;transition:width .3s ease}
+.pa-etapas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pa-etapas span{background:#efe4d3;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.pa-etapas span.ativo{background:var(--ig-roxo);color:#fff}
+.pa-etapas span.feito{background:#e6efe0;color:#4a6b45}
+.pa-opcao{display:block;background:#fffdf9;border:2px solid #e2d3c0;border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;font-size:15px}
+.pa-opcao:hover{border-color:#c98f7a}
+.pa-opcao input{width:auto;margin:0 8px 0 0}
+.pa-opcao.sel{border-color:#c98f7a;background:#fdf6ec}
+.pa-pergunta{font-weight:700;margin:14px 0 4px}
+.pa-foto-prev{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.pa-status-linha{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
+.pa-status-linha .ic{font-size:20px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.dash,.dash3,.horas-grid{grid-template-columns:1fr}.layout{flex-direction:column}aside{width:100%;position:static;height:auto}}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside>
-<div class="logo"><div class="icone-logo">👥</div><h1>🌈 Sol &amp; Cia</h1><p>Gestão de Pessoas</p></div>
+<div class="logo"><div class="icone-logo">👥</div><h1 id="logoNome">🌈 Sol &amp; Cia</h1><p>Gestão de Pessoas</p></div>
 <nav id="menu">
 <div class="menu-grupo">Início</div>
 <button class="ativo" onclick="mostrar('painel',this)">🏠 Início</button>
+<button onclick="abrirPrimeiroAcesso(this)">🌱 Primeiro acesso — Novo colaborador</button>
 <div class="menu-grupo">Meu Portal</div>
 <button onclick="mostrar('funcionarios',this)">👤 Meu Perfil</button>
 <button onclick="mostrar('assinaturas',this)">📄 Meus Documentos</button>
 <button onclick="mostrar('ponto',this)">⏰ Meu Ponto</button>
 <button onclick="mostrar('treinamentos',this)">🎓 Meus Treinamentos</button>
-<button onclick="mostrar('folha',this)">💙 Meus Benefícios</button>
+<button onclick="mostrar('beneficios',this)">💙 Meus Benefícios</button>
 <button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
-<button onclick="mostrar('painel',this)">📣 Comunicados</button>
+<button onclick="mostrar('comunicados',this)">📣 Comunicados</button>
 <div class="menu-grupo">Gestão</div>
 <button onclick="mostrar('organograma',this)">🌳 Organograma</button>
-<button onclick="mostrar('painel',this)">📊 Indicadores</button>
-<button onclick="mostrar('painel',this)">💸 Custos por Área</button>
-<button onclick="mostrar('painel',this)">📑 Relatórios</button>
+<button onclick="mostrar('indicadores',this)">📊 Indicadores</button>
+<button onclick="mostrar('custos',this)">💸 Custos por Área</button>
+<button onclick="mostrar('relatorios',this)">📑 Relatórios</button>
 <div class="menu-grupo">RH</div>
 <button onclick="mostrar('admissoes',this)">🧲 Recrutamento e Seleção</button>
 <button onclick="mostrar('curriculos',this)">📄 Cadastro de Currículos</button>
 <button onclick="mostrar('desenvolvimento',this)">🚀 Desenvolvimento</button>
 <button onclick="mostrar('feedback',this)">✅ Avaliações</button>
-<button onclick="mostrar('funcionarios',this)">🔐 Controle de Acesso</button>
-<button onclick="mostrar('consultoria',this)">⚙️ Configurações</button>
+<button onclick="mostrar('controle-acesso',this)">🔐 Controle de Acesso</button>
+<button onclick="mostrar('configuracoes',this)">⚙️ Configurações</button>
 <div class="menu-grupo">Módulos</div>
 <button onclick="mostrar('folha',this)">💰 Folha de Pagamento</button>
 <button onclick="mostrar('contratos',this)">📄 Contratos PJ</button>
@@ -158,10 +190,11 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <button onclick="mostrar('aniversariantes',this)">🎂 Aniversariantes</button>
 <button onclick="mostrar('tempo',this)">🏅 Tempo de Empresa</button>
 <button onclick="mostrar('epi',this)">🦺 Ficha de EPI</button>
+<button onclick="mostrar('aso',this)">🏥 ASO — Saúde Ocupacional</button>
 <button onclick="mostrar('trilha',this)">🛤️ Trilha de Treinamentos</button>
 <button onclick="mostrar('consultoria',this)">🤝 Consultoria</button>
 <button onclick="mostrar('disc',this)">🎯 DISC</button>
-<button class="sair" onclick="alert('Demo: na versão real, isso encerraria a sessão.')">🚪 Sair</button>
+<button class="sair" onclick="sairDemo()">🚪 Sair</button>
 </nav>
 </aside>
 <div class="main">
@@ -175,51 +208,51 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <option value="admin">Admin — Samara, Dona / Gestão</option>
 <option value="rh">RH — Patrícia Rocha</option>
 <option value="gestor">Gestor — Marcos Vieira (Operações)</option>
+<option value="direcao">Direção — Diretora Geral</option>
 <option value="funcionario">Funcionário — Ana Souza</option>
 </select>
+<label for="empresa" style="margin-top:10px">🏢 Empresa:</label>
+<select id="empresa" onchange="trocarEmpresa()">
+<option value="sol">Sol &amp; Cia</option>
+<option value="horizonte">Grupo Horizonte</option>
+</select>
+<div style="margin-top:8px;font-size:13px">🔒 Uma empresa não vê os dados da outra — cada empresa só vê os seus dados.</div>
 <div id="perfilInfo" style="margin-top:8px;font-size:13px">Você vê tudo, com sigilo por perfil.</div>
 </div>
 <main>
 <div class="aviso">⚠️ <b>Versão demonstração:</b> todos os nomes, salários, valores e processos são fictícios, só para mostrar o sistema. Nenhum dado real foi usado. Os dados ficam só neste navegador (não há servidor nesta versão).</div>
-<span class="badge">✨ DADOS DEMONSTRATIVOS — empresa fictícia “Sol &amp; Cia” • 87 funcionários</span>
+<div class="pa-cta" id="paCta"><div style="font-size:34px">🌱</div><div style="flex:1;min-width:220px"><b>Primeiro acesso — Novo colaborador</b><p id="paCtaTxt">Acabou de ser contratado? Faça o cadastro do zero: dados, foto, DISC e envio para o RH — em 4 passos.</p></div><button id="paCtaBtn" onclick="abrirPrimeiroAcesso()">🌱 Começar meu cadastro</button></div>
+<span class="badge" id="badgeEmpresa">✨ DADOS DEMONSTRATIVOS — empresa fictícia “Sol &amp; Cia” • 87 funcionários</span>
 <!-- PAINEL GERAL -->
 <section id="painel" class="ativa">
 <h2>🏠 Painel Geral</h2>
 <p class="sub">Clique em um cartão para abrir o módulo. Os números mudam conforme o perfil escolhido no topo.</p>
-<div class="kpis">
-<div class="kpi"><div class="icone">👥</div><div><div class="rotulo">Total de Colaboradores</div><div class="valor">87</div><div class="var verde-txt">↑ +2%</div></div></div>
-<div class="kpi"><div class="icone">💰</div><div><div class="rotulo">Custo Total da Folha</div><div class="valor" id="kpiFolhaValor">R$ 412.000,00</div><div class="var verde-txt">↑ +3%</div></div></div>
-<div class="kpi"><div class="icone">💼</div><div><div class="rotulo">Novas Contratações</div><div class="valor">12</div><div class="var verde-txt">↑ +20%</div></div></div>
-<div class="kpi"><div class="icone">🚪</div><div><div class="rotulo">Desligamentos</div><div class="valor">4</div><div class="var vermelho-txt">↓ -11%</div></div></div>
+<div class="painel" id="resumoGestor" style="display:none"></div>
+<div class="kpis" id="kpisGerais">
+<div class="kpi"><div class="icone">👥</div><div><div class="rotulo" id="kpiColabRotulo">Total de Colaboradores</div><div class="valor" id="kpiColab">87</div><div class="var verde-txt">↑ +2%</div></div></div>
+<div class="kpi"><div class="icone">💰</div><div><div class="rotulo" id="kpiFolhaRotulo">Custo Total da Folha</div><div class="valor" id="kpiFolhaValor">R$ 412.000,00</div><div class="var verde-txt">↑ +3%</div></div></div>
+<div class="kpi"><div class="icone">💼</div><div><div class="rotulo" id="kpiContratRotulo">Novas Contratações</div><div class="valor" id="kpiContrat">12</div><div class="var verde-txt">↑ +20%</div></div></div>
+<div class="kpi"><div class="icone">🚪</div><div><div class="rotulo" id="kpiDeslRotulo">Desligamentos</div><div class="valor" id="kpiDesl">4</div><div class="var vermelho-txt">↓ -11%</div></div></div>
 </div>
-<div class="dash">
-<div class="card"><h3>🌳 Organograma <span class="link" onclick="ir('organograma')">Visualizar completo →</span></h3>
+<div class="dash" id="dashGeral">
+<div class="card" id="cardOrganograma"><h3>🌳 Organograma <span class="link" onclick="ir('organograma')">Visualizar completo →</span></h3>
 <div class="org-topo">👩‍💼 Diretoria<small>CEO — Direção Geral</small></div>
-<div class="org-cols">
-<div class="org-col"><b>🏢 Administrativo</b><small>RH e Financeiro (14)</small><div class="subarea">RH</div><div class="subarea">Financeiro</div><div class="subarea">Administrativo</div></div>
-<div class="org-col"><b>🏭 Operações</b><small>(32 colaboradores)</small><div class="subarea">Produção 1</div><div class="subarea">Produção 2</div><div class="subarea">Qualidade</div></div>
-<div class="org-col"><b>🛍️ Comercial</b><small>(18 colaboradores)</small><div class="subarea">Vendas</div><div class="subarea">Marketing</div><div class="subarea">Pós-Venda</div></div>
-</div></div>
-<div class="card"><h3>📊 Custos por Área</h3>
+<div class="org-cols" id="orgCols"></div>
+<div class="card" id="cardCustos"><h3>📊 Custos por Área</h3>
 <div class="donut-wrap"><div class="donut-box"><canvas id="grafCustoDonut"></canvas></div>
-<ul class="legenda">
-<li><span class="dot" style="background:#a98a7d"></span><b>Operações 36%</b>R$ 148 mil</li>
-<li><span class="dot" style="background:#8fa98a"></span><b>Comercial 23%</b>R$ 96 mil</li>
-<li><span class="dot" style="background:#c99a86"></span><b>Administrativo 18%</b>R$ 74 mil</li>
-<li><span class="dot" style="background:#d9a679"></span><span class="dot" style="background:#e0a98f"></span><b>Logística + RH 23%</b>R$ 94 mil</li>
-</ul></div>
-<p style="text-align:center;font-weight:800;font-size:18px;margin-top:8px">💰 R$ 412 mil — Total / mês</p>
-<p style="text-align:center;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('painel')">📊 Detalhamento por área →</p></div>
+<ul class="legenda" id="legendaCustos"></ul></div>
+<p id="custoTotalMes" style="text-align:center;font-weight:800;font-size:18px;margin-top:8px">💰 R$ 412 mil — Total / mês</p>
+<p style="text-align:center;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('custos')">📊 Detalhamento por área →</p></div>
 </div>
-<div class="dash3">
-<div class="card"><h3>👤 Meu Portal</h3>
-<div style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:72px;height:72px;font-size:38px">👩</div><div><b>Ana Souza</b><br><small>Auxiliar de Produção</small><br><span class="tag roxo">Matrícula: 1024</span></div></div>
+<div class="dash3" id="dash3Geral">
+<div class="card" id="cardMeuPortal"><h3>👤 Meu Portal</h3>
+<div style="display:flex;gap:14px;align-items:center"><div class="avatar" id="portalAvatar" style="width:72px;height:72px;font-size:38px">👩</div><div><b id="portalNome">Ana Souza</b><br><small id="portalCargo">Auxiliar de Produção</small><br><span class="tag roxo" id="portalMatricula">Matrícula: 1024</span></div></div>
 <ul class="portal-links">
 <li onclick="ir('folha')">📄 Meu Holerite <span>›</span></li>
 <li onclick="ir('solicitacoes')">🗓️ Minhas Férias <span>›</span></li>
 <li onclick="ir('treinamentos')">🎓 Meus Treinamentos <span>›</span></li>
 <li onclick="ir('solicitacoes')">📋 Minhas Solicitações <span>›</span></li>
-<li onclick="ir('folha')">💙 Meus Benefícios <span>›</span></li>
+<li onclick="ir('beneficios')">💙 Meus Benefícios <span>›</span></li>
 </ul>
 <button class="acao" style="margin-top:12px" onclick="alert('Demo: na versão real, abriria a atualização de dados.')">✏️ Atualizar Dados</button></div>
 <div class="card"><h3>🏆 Meu Desenvolvimento <span class="link" onclick="ir('desenvolvimento')">Ver todos →</span></h3>
@@ -231,7 +264,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <li>⬜ Inteligência Emocional</li>
 </ul>
 <button class="acao" style="width:100%;margin-top:12px" onclick="ir('trilha')">Acessar Trilha</button></div>
-<div class="card"><h3>📈 Indicadores</h3>
+<div class="card" id="cardIndicadores"><h3>📈 Indicadores</h3>
 <div class="grid" style="grid-template-columns:1fr 1fr">
 <div class="cartao" style="text-align:center"><div class="emoji">👥</div><h3>Admissões</h3><div class="numero">12</div></div>
 <div class="cartao" style="text-align:center"><div class="emoji">🚪</div><h3>Desligamentos</h3><div class="numero">4</div></div>
@@ -239,14 +272,14 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="cartao" style="text-align:center"><div class="emoji">🔄</div><h3>Turnover</h3><div class="numero">1,8%</div></div>
 </div></div>
 </div>
-<div class="dash" style="grid-template-columns:2fr 1fr">
-<div class="comunicados"><span style="font-size:26px">📣</span><div><b>Comunicados</b> — Novo treinamento obrigatório sobre Segurança do Trabalho. Acesse agora! 🎓</div><span style="margin-left:auto;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('treinamentos')">Ver todos →</span></div>
+<div class="dash" id="dashComunicados" style="grid-template-columns:2fr 1fr">
+<div class="comunicados"><span style="font-size:26px">📣</span><div><b>Comunicados</b> — <span id="comunicadoResumoGeral">Novo treinamento obrigatório sobre Segurança do Trabalho. Acesse agora! 🎓</span></div><span style="margin-left:auto;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('comunicados')">Ver todos →</span></div>
 <div class="fale" onclick="ir('consultoria')"><b>🎧 Fale com o RH</b><br><small>Estamos disponíveis para ajudar! 💬</small></div>
 </div>
 
-<div class="feliz">🎂 Hoje é aniversário de Ana Souza (3 anos de empresa) e de Lucas Mendes! Parabéns! 🎉</div>
+<div class="feliz" id="felizBanner">🎂 Hoje é aniversário de Ana Souza (3 anos de empresa) e de Lucas Mendes! Parabéns! 🎉</div>
 <div class="grid" id="cartoes"></div>
-<div class="graficos">
+<div class="graficos" id="graficosGerais">
 <div class="grafico"><h3>💸 Custo por área (R$ / mês)</h3><canvas id="grafCusto"></canvas></div>
 <div class="grafico"><h3>⏰ Horas extras e absenteísmo por setor</h3><canvas id="grafHoras"></canvas></div>
 <div class="grafico"><h3>🔄 Rotatividade por trimestre (%)</h3><canvas id="grafRot"></canvas></div>
@@ -254,30 +287,158 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="grafico"><h3>🎯 Funil de contratação</h3><canvas id="grafFunil"></canvas></div>
 <div class="grafico"><h3>😊 Clima e feedback</h3><canvas id="grafClima"></canvas></div>
 </div>
-<div class="painel"><h3>📌 Vencimentos e férias próximos</h3>
-<ul>
-<li>Contrato PJ de Fornecedor Demo vence em <b>18/12/2026</b> — renovar ou encerrar.</li>
-<li>Experiência de Beatriz Lima termina em <b>22/12/2026</b>.</li>
-<li>5 funcionários de férias em dezembro; 3 afastamentos ativos.</li>
-<li>PCMSO e PGR da empresa fictícia: revisão anual em janeiro/2027.</li>
-</ul></div>
+<div class="painel" id="painelVencimentos"><h3>📌 Vencimentos e férias próximos</h3>
+<ul id="listaVencimentos"></ul></div>
+</section>
+
+<!-- MEU PAINEL (FUNCIONÁRIO — só 4 blocos, nada da empresa) -->
+<section id="meuPainel">
+<h2>👋 Meu Painel</h2>
+<p class="sub">Só os seus dados — nada da empresa inteira aqui. ✨</p>
+<div class="dash" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3>👤 Meu Portal</h3>
+<div style="display:flex;gap:14px;align-items:center"><div class="avatar" id="mpAvatar" style="width:72px;height:72px;font-size:38px">👩</div><div><b id="mpNome">Ana Souza</b><br><small id="mpCargo">Auxiliar de Produção</small><br><span class="tag roxo" id="mpMatricula">Matrícula: 1024</span><br><small id="mpSetor">Setor: Operações/Produção</small><br><small id="mpAdmissao">Admitida em 12/03/2022 • <b id="mpTempo">4 anos e 8 meses de empresa</b></small></div></div>
+<ul class="portal-links">
+<li onclick="ir('folha')">📄 Meu Holerite <span>›</span></li>
+<li onclick="ir('solicitacoes')">🗓️ Minhas Férias <span>›</span></li>
+<li onclick="ir('treinamentos')">🎓 Meus Treinamentos <span>›</span></li>
+<li onclick="ir('solicitacoes')">📋 Minhas Solicitações <span>›</span></li>
+<li onclick="ir('beneficios')">💙 Meus Benefícios <span>›</span></li>
+<li onclick="ir('aso')">🏥 Meu ASO <span>›</span></li>
+<li onclick="ir('atestados')">🩺 Meus Atestados <span>›</span></li>
+</ul>
+<button class="acao" style="margin-top:12px" onclick="alert('Demo: na versão real, abriria a atualização de dados.')">✏️ Atualizar Dados</button></div>
+<div class="card"><h3>🏆 Meu Desenvolvimento <span class="link" onclick="ir('trilha')">Ver todos →</span></h3>
+<div class="anel"><div><span style="font-size:24px">75%</span><small>Conclusão<br>da Trilha</small></div></div>
+<ul class="check">
+<li>✅ Liderança na Prática</li>
+<li>✅ Gestão de Pessoas</li>
+<li>🔵 Comunicação Assertiva</li>
+<li>⬜ Inteligência Emocional</li>
+</ul>
+<button class="acao" style="width:100%;margin-top:12px" onclick="ir('trilha')">Acessar Trilha</button>
+<div id="mpAvaliacao" style="margin-top:12px;background:#fbf3e8;border-radius:12px;padding:10px 12px;font-size:14px">⭐ <b>Minha avaliação de desempenho:</b> nota <b>8,0 / 10</b> • 2º semestre/2026 • avaliador: Marcos Vieira</div>
+<div id="mpTrilhaResumo" style="margin-top:8px;font-size:14px">🛤️ Minha trilha: Auxiliar de Produção — 3 de 8 treinamentos concluídos</div>
+<div id="mpDiscResumo" style="margin-top:8px;background:#fbf3e8;border-radius:12px;padding:10px 12px;font-size:14px">🎯 <b>Meu perfil DISC:</b> I — Influência</div></div>
+</div>
+<div class="horas-grid" id="horasResumo">
+<div class="card"><h3>⏰ Minhas horas extras</h3><div id="heResumo"></div><div id="heLista"></div><p style="margin-top:8px;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('ponto')">Ver meu ponto →</p></div>
+<div class="card"><h3>🕐 Minhas horas falta</h3><div id="faltaResumo"></div><div id="faltaLista"></div><p style="margin-top:8px;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('ponto')">Ver meu ponto →</p></div>
+</div>
+<p style="font-size:13px;color:#666;margin:-6px 0 12px">Só os seus números — você não vê as horas de nenhum outro funcionário. 🔒</p>
+<div class="dash" style="grid-template-columns:2fr 1fr">
+<div class="comunicados"><span style="font-size:26px">📣</span><div><b>Comunicados</b> — <span id="comunicadoResumo">Novo treinamento obrigatório sobre Segurança do Trabalho. Acesse agora! 🎓</span></div><span style="margin-left:auto;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('comunicados')">Ver todos →</span></div>
+<div class="fale" onclick="ir('feedback')"><b>🎧 Fale com o RH</b><br><small>Estamos disponíveis para ajudar! 💬</small></div>
+</div>
+<div id="novoTesteAviso" style="display:none;background:#fdf6ec;border:2px dashed #d9b98a;border-radius:16px;padding:14px 18px;margin:12px 0;font-size:15px">🧪 <b>Teste do primeiro acesso:</b> este é o painel do novo colaborador cadastrado do zero (demo). Os dados da Ana Souza não foram apagados — estão guardados. <button class="acao" style="margin-left:8px" onclick="paRecomecar()">🔄 Recomeçar teste do zero</button></div>
+<p style="font-size:13px;color:#666">Login automático como <b id="loginAutoNome">Ana Souza</b> — empresa e perfil já definidos, sem troca aqui. Para sair, use <b>Sair</b> no menu (demo).</p>
+</section>
+
+
+<!-- PRIMEIRO ACESSO — CADASTRO DO ZERO DO COLABORADOR (demo) -->
+<section id="primeiroAcesso">
+<h2>🌱 Primeiro acesso — Novo colaborador</h2>
+<p class="sub">Você acabou de ser contratado? Faça o seu cadastro aqui, do zero. São 4 passos rápidos — e o DISC é feito antes de entrar no portal. ✨</p>
+<div class="painel" style="margin-top:0">
+<div class="pa-progresso"><div id="paBarra"></div></div>
+<div class="pa-etapas" id="paEtapas">
+<span data-passo="1" class="ativo">1 • Seus dados</span>
+<span data-passo="2">2 • Sua foto</span>
+<span data-passo="3">3 • DISC</span>
+<span data-passo="4">4 • Revisão e envio</span>
+</div>
+<p style="font-size:13px;color:#666">🔒 Seus dados ficam só neste navegador (demo) e vão para o RH analisar. Você só entra no portal depois que o RH liberar o seu acesso.</p>
+</div>
+
+<!-- PASSO 1 — CADASTRO -->
+<div class="pa-passo-div" id="paPasso1">
+<div class="painel"><h3>📝 Passo 1 — Seus dados</h3>
+<p>Preencha com os seus dados. Os campos com * são obrigatórios.</p>
+<label>Nome completo *</label><input id="paNome" placeholder="Ex.: João da Silva">
+<label>CPF (só números, demo) *</label><input id="paCpf" placeholder="Ex.: 12345678900" inputmode="numeric">
+<label>Data de nascimento *</label><input id="paNasc" type="date">
+<label>Endereço completo *</label><input id="paEndereco" placeholder="Rua, número, bairro, cidade/UF, CEP">
+<label>Telefone / WhatsApp *</label><input id="paFone" placeholder="Ex.: (49) 98811-2233">
+<label>E-mail *</label><input id="paEmail" type="email" placeholder="Ex.: joao@email.com">
+<label>Contato de emergência — nome *</label><input id="paEmergNome" placeholder="Quem avisar em caso de emergência?">
+<label>Contato de emergência — telefone *</label><input id="paEmergFone" placeholder="Ex.: (49) 98811-4455">
+<label>Nome da mãe *</label><input id="paMae" placeholder="Nome completo da sua mãe">
+<label>Local de nascimento (cidade/UF) *</label><input id="paLocalNasc" placeholder="Ex.: São Miguel do Oeste/SC">
+<label>Escolaridade *</label><select id="paEscolaridade"><option value="">Selecione...</option><option>Ensino fundamental incompleto</option><option>Ensino fundamental completo</option><option>Ensino médio incompleto</option><option>Ensino médio completo</option><option>Ensino superior incompleto</option><option>Ensino superior completo</option><option>Pós-graduação</option></select>
+<label>Nacionalidade *</label><input id="paNacionalidade" value="Brasileira">
+<label>Cor</label><select id="paCor"><option value="">Selecione...</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indígena</option><option>Prefiro não informar</option></select>
+<label>Sexo</label><select id="paSexo"><option value="">Selecione...</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não informar</option></select>
+<label>Setor (demo — escolha o setor da vaga) *</label><select id="paSetor"><option value="">Selecione...</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
+<label>Função / cargo (demo) *</label><input id="paCargo" placeholder="Ex.: Auxiliar de Produção">
+<p id="paErro1" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="paValidarPasso1()">Continuar para a foto →</button>
+</div></div>
+
+<!-- PASSO 2 — FOTO/SELFIE -->
+<div class="pa-passo-div" id="paPasso2" style="display:none">
+<div class="painel"><h3>🤳 Passo 2 — Sua foto / selfie</h3>
+<p>Essa foto vai para o seu perfil no portal — é a foto que aparece no seu cadastro e no seu painel. Tire uma selfie ou escolha uma foto do aparelho.</p>
+<label>Escolha uma foto (imagem)</label><input id="paFoto" type="file" accept="image/*" onchange="paPreverFoto(event)">
+<div id="paFotoPrevia" style="margin:10px 0"></div>
+<p style="font-size:13px;color:#666">Sem foto agora? Sem problema — dá para continuar e enviar a foto depois, no seu perfil. A foto não sai do seu navegador nesta demo.</p>
+<button class="acao" onclick="paMostrarPasso(1)">← Voltar</button>
+<button class="acao" onclick="paMostrarPasso(3)">Continuar para o DISC →</button>
+</div></div>
+
+<!-- PASSO 3 — DISC -->
+<div class="pa-passo-div" id="paPasso3" style="display:none">
+<div class="painel"><h3>🎯 Passo 3 — DISC (antes de entrar no portal)</h3>
+<p>O DISC é um questionário rápido sobre o seu jeito de trabalhar. Ele é feito <b>antes</b> de você ter acesso ao portal — o RH usa o resultado na sua admissão. Não tem resposta certa ou errada: marque o que mais combina com você. 😊</p>
+<div id="paDiscPerguntas"></div>
+<div id="paDiscResultado" style="margin-top:12px"></div>
+<p id="paErro3" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="paMostrarPasso(2)">← Voltar</button>
+<button class="acao" onclick="paCalcularDisc()">Ver meu resultado do DISC</button>
+<button class="acao" id="paBtnDiscCont" style="display:none" onclick="paMostrarPasso(4)">Continuar para a revisão →</button>
+</div></div>
+
+<!-- PASSO 4 — REVISÃO E ENVIO -->
+<div class="pa-passo-div" id="paPasso4" style="display:none">
+<div class="painel"><h3>🔎 Passo 4 — Revise e envie para o RH</h3>
+<p>Confira tudo antes de enviar. Se algo estiver errado, volte no passo e corrija. 🙂</p>
+<div id="paResumo"></div>
+<p id="paErro4" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="paMostrarPasso(3)">← Voltar</button>
+<button class="acao" onclick="paEnviarCadastro()">📨 Enviar cadastro para o RH</button>
+</div></div>
+
+<!-- AGUARDANDO LIBERAÇÃO -->
+<div class="pa-passo-div" id="paAguardando" style="display:none">
+<div class="painel"><h3>⏳ Cadastro enviado — aguardando o RH</h3>
+<div id="paStatusEnvio"></div>
+<p>Enquanto o RH não liberar, você <b>não entra no portal</b> — só vê esta tela. Assim que o RH conferir os seus dados e confirmar a contratação, o seu acesso é liberado e o seu <b>Meu Painel</b> aparece com os seus dados. 🎉</p>
+<p style="font-size:13px;color:#666">Status preparados para ligar depois (demo): cadastro aguardando análise • DISC feito • liberação pelo RH. As telas do RH e do gestor ainda não existem — este é só o lado do colaborador.</p>
+<button class="acao" onclick="paLiberarAcesso()">✅ Simular liberação pelo RH (contratado)</button>
+<button class="acao" style="background:#8a6d5c;margin-left:8px" onclick="paRecomecar()">🔄 Recomeçar teste do zero</button>
+<button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="mostrar('painel')">Voltar ao início</button>
+</div></div>
+</section>
+
+<!-- COMUNICADOS DA EMPRESA (só leitura para o colaborador) -->
+<section id="comunicados">
+<h2>📣 Comunicados</h2><p class="sub" id="comSub">Avisos da empresa para você. Você só lê — não precisa responder nem editar nada. ✨</p>
+<div id="listaComunicados"></div>
+<p style="font-size:13px;color:#666">Recebeu algum aviso por outro canal e não está aqui? Fale com o RH. 💬</p>
 </section>
 
 <!-- FUNCIONÁRIOS -->
 <section id="funcionarios">
 <h2>👥 Funcionários</h2><p class="sub" id="funcSub"></p>
+<div class="painel" id="acessoColaborador" style="display:none"></div>
 <table><thead><tr><th>Nome</th><th>Área</th><th>Cargo</th><th>Admissão</th><th class="so-rh">Salário</th></tr></thead><tbody id="tabFunc"></tbody></table>
+<div class="painel" id="meuPerfilDetalhe" style="display:none"></div>
 <div class="painel"><h3>➕ Admitir com foto</h3><p>Na versão real, o novo funcionário preenche os próprios dados e envia a foto na admissão. Aqui é só uma demonstração do fluxo.</p><input placeholder="Nome completo"><input placeholder="Cargo"><button class="acao" onclick="alert('Demo: admissão registrada localmente. Na versão real, isso iria para o RH aprovar.')">Salvar admissão (demo)</button></div>
 </section>
 
 <!-- ADMISSÕES -->
 <section id="admissoes">
 <h2>🎉 Admissões</h2><p class="sub">Candidatos em processo, com DISC na entrevista.</p>
-<table><thead><tr><th>Candidato</th><th>Vaga</th><th>Etapa</th><th>DISC</th></tr></thead><tbody>
-<tr><td>Mariana Costa</td><td>Analista de DP</td><td><span class="tag verde">Entrevista final</span></td><td>Dominância + Influência</td></tr>
-<tr><td>Rafael Torres</td><td>Auxiliar Administrativo</td><td><span class="tag amarelo">Entrevista RH</span></td><td>Estabilidade</td></tr>
-<tr><td>Juliana Prado</td><td>Técnico de Segurança</td><td><span class="tag roxo">Análise de currículo</span></td><td>—</td></tr>
-</tbody></table>
+<table><thead><tr><th>Candidato</th><th>Vaga</th><th>Etapa</th><th>DISC</th></tr></thead><tbody id="tabAdm"></tbody></table>
 </section>
 
 <!-- CADASTRO DE CURRÍCULOS -->
@@ -289,7 +450,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <input id="cvEmail" type="email" placeholder="E-mail">
 <input id="cvFone" placeholder="Telefone / WhatsApp">
 <input id="cvCargo" placeholder="Cargo / área de interesse (ex.: Analista de DP)">
-<select id="cvArea"><option>RH</option><option>Operações</option><option>Comercial</option><option>Administrativo</option><option>Logística</option></select>
+<select id="cvArea"><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
 <input id="cvEscolaridade" placeholder="Escolaridade (ex.: Superior completo em Administração)">
 <textarea id="cvExperiencia" rows="2" placeholder="Resumo da experiência..."></textarea>
 <input id="cvHabilidades" placeholder="Habilidades (ex.: eSocial, Excel, atendimento)">
@@ -301,7 +462,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="painel"><h3>🔎 Buscar no banco de currículos</h3>
 <input id="cvBusca" placeholder="Buscar por nome, cargo ou habilidade..." oninput="renderCV()">
 <div style="display:flex;gap:10px;flex-wrap:wrap">
-<select id="cvFiltroArea" onchange="renderCV()" style="flex:1;min-width:160px"><option value="">Todas as áreas</option><option>RH</option><option>Operações</option><option>Comercial</option><option>Administrativo</option><option>Logística</option></select>
+<select id="cvFiltroArea" onchange="renderCV()" style="flex:1;min-width:160px"><option value="">Todas as áreas</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
 <select id="cvFiltroStatus" onchange="renderCV()" style="flex:1;min-width:160px"><option value="">Todos os status</option><option>Novo</option><option>Em análise</option><option>Entrevista</option><option>Aprovado</option><option>Reprovado</option><option>Banco de talentos</option></select>
 </div></div>
 <div id="cvDetalhe"></div>
@@ -319,32 +480,65 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <!-- PONTO -->
 <section id="ponto">
 <h2>⏰ Ponto, Horas Extras e Absenteísmo</h2><p class="sub">Integração com sistema de ponto (demo com dados fictícios).</p>
-<table><thead><tr><th>Setor</th><th>Horas extras (mês)</th><th>Absenteísmo</th><th>Saldo de horas</th></tr></thead><tbody>
-<tr><td>Operações</td><td>142h</td><td>3,1%</td><td>+38h</td></tr>
-<tr><td>Administrativo</td><td>46h</td><td>1,8%</td><td>+12h</td></tr>
-<tr><td>Comercial</td><td>88h</td><td>2,4%</td><td>+21h</td></tr>
-<tr><td>Logística</td><td>97h</td><td>4,2%</td><td>+9h</td></tr>
-</tbody></table>
+<div class="painel" id="meuPonto" style="display:none"></div>
+<table id="tabelaPonto"><thead><tr><th>Setor</th><th>Horas extras (mês)</th><th>Absenteísmo</th><th>Saldo de horas</th></tr></thead><tbody id="tabPonto"></tbody></table>
 <p style="margin-top:14px">Como funcionário, você vê só as <b>suas</b> horas extras e o seu saldo. Como gestor, você vê os indicadores da sua equipe.</p>
 </section>
 
 <!-- CONTRATOS -->
 <section id="contratos">
 <h2>📄 Contratos PJ</h2><p class="sub">Gestão de contratos de prestadores, com vencimento e experiência.</p>
-<table><thead><tr><th>Prestador</th><th>Serviço</th><th>Vencimento</th><th>Status</th></tr></thead><tbody>
-<tr><td>Fornecedor Demo</td><td>Limpeza</td><td>18/12/2026</td><td><span class="tag amarelo">Vence em breve</span></td></tr>
-<tr><td>Consultoria Exemplo</td><td>Contabilidade</td><td>30/06/2027</td><td><span class="tag verde">Ativo</span></td></tr>
-<tr><td>TI Fictícia</td><td>Suporte</td><td>15/03/2027</td><td><span class="tag verde">Ativo</span></td></tr>
-</tbody></table>
+<table><thead><tr><th>Prestador</th><th>Serviço</th><th>Vencimento</th><th>Status</th></tr></thead><tbody id="tabContratos"></tbody></table>
 </section>
 
 <!-- FEEDBACK -->
 <section id="feedback">
 <h2>💬 Feedback &amp; Clima</h2><p class="sub">Portal de feedback — elogios, sugestões e clima por área.</p>
+<div class="painel" id="faleRhFunc" style="display:none">
+<h3>🎧 Fale com o RH — criar uma solicitação / dúvida</h3>
+<p>Escolha o assunto (ou escreva o seu) e mande a sua dúvida. O RH responde por aqui. 💬</p>
+<div id="faleChips">
+<span class="chip" onclick="escolherDuvida(this,'Férias')">🏖️ Férias</span>
+<span class="chip" onclick="escolherDuvida(this,'Holerite / pagamento')">💰 Holerite / pagamento</span>
+<span class="chip" onclick="escolherDuvida(this,'Ponto / horas')">⏰ Ponto / horas</span>
+<span class="chip" onclick="escolherDuvida(this,'Benefícios')">💙 Benefícios</span>
+<span class="chip" onclick="escolherDuvida(this,'Atestado')">🩺 Atestado</span>
+<span class="chip" onclick="escolherDuvida(this,'Documentos')">📄 Documentos</span>
+<span class="chip" onclick="escolherDuvida(this,'Treinamentos')">🎓 Treinamentos</span>
+<span class="chip" onclick="escolherDuvida(this,'Outro')">✏️ Outro</span>
+</div>
+<label>Assunto</label><select id="faleAssunto"><option>Férias</option><option>Holerite / pagamento</option><option>Ponto / horas</option><option>Benefícios</option><option>Atestado</option><option>Documentos</option><option>Treinamentos</option><option>Outro</option></select>
+<label>Sua dúvida</label><textarea id="faleTexto" rows="3" placeholder="Escreva a sua dúvida aqui..."></textarea>
+<button class="acao" onclick="enviarFaleRh()">Enviar para o RH</button>
+<div id="listaFaleRh" style="margin-top:12px"></div></div>
 <div class="grid">
-<div class="cartao" style="border-top-color:#8fa98a"><div class="emoji">🌟</div><h3>Clima geral</h3><div class="numero">8,4 / 10</div><p>Pesquisa de novembro/2026 (demo)</p></div>
-<div class="cartao" style="border-top-color:#c98f7a"><div class="emoji">💬</div><h3>Feedbacks no mês</h3><div class="numero">32</div><p>18 elogios • 14 sugestões</p></div>
-<div class="cartao" style="border-top-color:#d9a679"><div class="emoji">🎯</div><h3>Melhor área</h3><div class="numero">Comercial</div><p>Clima 9,1 / 10</p></div>
+<div class="cartao" style="border-top-color:#8fa98a"><div class="emoji">🌟</div><h3>Clima geral</h3><div class="numero" id="fbClima">8,4 / 10</div><p>Pesquisa de novembro/2026 (demo)</p></div>
+<div class="cartao" style="border-top-color:#c98f7a"><div class="emoji">💬</div><h3>Feedbacks no mês</h3><div class="numero" id="fbQtd">32</div><p>18 elogios • 14 sugestões</p></div>
+<div class="cartao" style="border-top-color:#d9a679"><div class="emoji">🎯</div><h3>Melhor área</h3><div class="numero" id="fbMelhorArea">Comercial</div><p>Clima 9,1 / 10</p></div>
+</div>
+<div class="painel" id="avaliacaoGestor">
+<h3>⭐ Avaliação do gestor sobre você</h3>
+<div id="avaliacaoRecebida">
+<p id="avGestorTxt">O seu gestor avalia você nestes pontos:</p>
+<ul>
+<li>👔 <b>Gestão direta:</b> nota <b>8 / 10</b> ⭐</li>
+<li>🎁 <b>Benefícios:</b> nota <b>7 / 10</b></li>
+<li>🏢 <b>Espaço da empresa:</b> nota <b>8 / 10</b></li>
+<li>🎓 <b>Treinamentos:</b> nota <b>9 / 10</b></li>
+<li>😊 <b>Clima:</b> nota <b>8 / 10</b></li>
+</ul>
+<p id="avGestorQuote"><i>—</i></p>
+</div>
+<div id="avaliacaoForm">
+<p><b>Gestor:</b> avalie o colaborador nestes pontos (demo). Dê uma nota de 0 a 10 em cada item:</p>
+<label>👔 Gestão direta — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>🎁 Benefícios — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>🏢 Espaço da empresa — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>🎓 Treinamentos — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>😊 Clima — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<textarea rows="2" placeholder="Comentário do gestor..."></textarea>
+<button class="acao" onclick="alert('Demo: avaliação do gestor enviada. O colaborador vê a avaliação no portal dele.')">Enviar avaliação do gestor</button>
+</div>
 </div>
 <div class="painel"><h3>✍️ Deixar um feedback (demo)</h3><textarea rows="3" placeholder="Escreva um elogio ou sugestão..."></textarea><button class="acao" onclick="alert('Demo: feedback registrado localmente.')">Enviar feedback</button></div>
 </section>
@@ -358,37 +552,95 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <!-- TREINAMENTOS -->
 <section id="treinamentos">
 <h2>🎓 Treinamentos</h2><p class="sub">Canal de treinamentos, com certificados.</p>
-<table><thead><tr><th>Treinamento</th><th>Quem</th><th>Status</th></tr></thead><tbody>
-<tr><td>NR-35 Trabalho em Altura</td><td>Operações</td><td><span class="tag verde">Concluído</span></td></tr>
-<tr><td>LGPD na prática</td><td>Todos</td><td><span class="tag amarelo">Em andamento</span></td></tr>
-<tr><td>Liderança humanizada</td><td>Gestores</td><td><span class="tag roxo">Inscrições abertas</span></td></tr>
-</tbody></table>
+<div class="painel" id="minhaTrilha" style="display:none"></div>
+<div class="painel" id="treinamentosDisponiveis" style="display:none">
+<h3>🎓 Treinamentos disponíveis para você</h3>
+<ul>
+<li>🛡️ <b>NR-06 EPI</b> — obrigatório — validade 1 ano — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: inscrição feita!')">Quero me inscrever</button></li>
+<li>🚑 <b>Primeiros socorros</b> — recomendado — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: inscrição feita!')">Quero me inscrever</button></li>
+<li>🛡️ <b>LGPD na prática</b> — obrigatório — em andamento (60%)</li>
+<li>💬 <b>Comunicação assertiva</b> — disponível — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: inscrição feita!')">Quero me inscrever</button></li>
+</ul>
+<p id="treinConcluidos">Seus treinamentos concluídos: NR-35 Trabalho em Altura ✅ • NR-06 EPI ✅ (renovar em 2027)</p>
+</div>
+<table><thead><tr><th>Treinamento</th><th>Quem</th><th>Status</th></tr></thead><tbody id="tabTrein"></tbody></table>
 </section>
 
 <!-- ASSINATURAS -->
 <section id="assinaturas">
 <h2>✍️ Assinatura Digital</h2><p class="sub">Contratos, documentação e termos de rescisão na nuvem, no perfil da pessoa — nada físico.</p>
-<div class="painel"><h3>Documentos aguardando assinatura (demo)</h3><ul><li>Contrato de trabalho — Beatriz Lima <span class="tag amarelo">Pendente</span></li><li>Termo de férias — Ana Souza <span class="tag verde">Assinado via Gov.br</span></li><li>Aditivo salarial — Carlos Silva <span class="tag amarelo">Pendente</span></li></ul><p>Opções: assinar via Gov.br / outra conta, ou imprimir, assinar, fotografar e anexar.</p><button class="acao" onclick="alert('Demo: na versão real, abriria o assinador.')">Assinar documento (demo)</button></div>
+<div class="painel" id="docsFunc" style="display:none">
+<h3>📄 Meus Documentos — enviar / atualizar</h3>
+<p>Preencha ou atualize os seus dados. Abaixo você vê o que já está preenchido ✅ e o que ainda falta ⏳.</p>
+<div id="docsChecklist"></div>
+<label>Data de nascimento</label><input type="date" id="docNasc">
+<label>Endereço completo</label><input id="docEndereco">
+<label>Telefone / WhatsApp</label><input id="docFone">
+<label>E-mail</label><input id="docEmail" type="email">
+<label>Selfie (foto — demo, o arquivo não sai do seu navegador)</label><input id="docSelfie" type="file" accept="image/*">
+<label>Contato de emergência — nome</label><input id="docEmergNome">
+<label>Contato de emergência — telefone</label><input id="docEmergFone">
+<label>Nome da mãe</label><input id="docMae">
+<label>Local de nascimento (cidade/UF)</label><input id="docLocalNasc">
+<label>Escolaridade</label><select id="docEscolaridade"><option>Ensino fundamental incompleto</option><option>Ensino fundamental completo</option><option>Ensino médio incompleto</option><option>Ensino médio completo</option><option>Ensino superior incompleto</option><option>Ensino superior completo</option><option>Pós-graduação</option></select>
+<label>Nacionalidade</label><input id="docNacionalidade">
+<label>Cor</label><select id="docCor"><option value="">Selecione...</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indígena</option><option>Prefiro não informar</option></select>
+<label>Sexo</label><select id="docSexo"><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não informar</option></select>
+<button class="acao" onclick="salvarDocs()">Salvar meus documentos</button></div>
+<div class="painel" id="enviarContrato" style="display:none">
+<h3>✍️ Enviar contrato assinado</h3>
+<p>Anexe aqui o seu contrato assinado (foto ou PDF). Ele vai direto para o RH e fica guardado no seu perfil (demo — o arquivo não sai do seu navegador).</p>
+<label>Foto ou PDF do contrato assinado</label><input type="file" accept="image/*,.pdf">
+<button class="acao" onclick="alert('Demo: contrato assinado enviado ao RH.')">Enviar contrato assinado</button>
+<ul style="margin-top:10px">
+<li>📄 Contrato de trabalho — <span class="tag verde">Assinado e arquivado</span></li>
+<li>📄 Termo de férias — <span class="tag verde">Assinado via Gov.br</span></li>
+</ul>
+</div>
+<div class="painel"><h3>Documentos aguardando assinatura (demo)</h3><ul id="listaAssin"><li>Contrato de trabalho — Beatriz Lima <span class="tag amarelo">Pendente</span></li><li>Termo de férias — Ana Souza <span class="tag verde">Assinado via Gov.br</span></li><li>Aditivo salarial — Carlos Silva <span class="tag amarelo">Pendente</span></li></ul><p>Opções: assinar via Gov.br / outra conta, ou imprimir, assinar, fotografar e anexar.</p><button class="acao" onclick="alert('Demo: na versão real, abriria o assinador.')">Assinar documento (demo)</button></div>
 </section>
 
 <!-- ATESTADOS -->
 <section id="atestados">
 <h2>🩺 Atestados Médicos</h2><p class="sub">Envio por foto no portal, com aprovação do RH.</p>
-<div class="painel"><label>Enviar foto do atestado (demo — o arquivo não sai do seu navegador)</label><input type="file" accept="image/*"><button class="acao" onclick="alert('Demo: atestado enviado para aprovação do RH.')">Enviar atestado</button><p style="margin-top:10px">Status dos últimos: Ana Souza — <span class="tag verde">Aprovado</span> • Lucas Mendes — <span class="tag amarelo">Em análise</span></p></div>
+<div class="painel"><h3>📤 Enviar atestado</h3>
+<label>Foto do atestado (demo — o arquivo não sai do seu navegador)</label><input type="file" id="atestArquivo" accept="image/*,.pdf">
+<label>Data do atestado</label><input type="date" id="atestData">
+<label>Quantidade de dias de afastamento</label><input type="number" id="atestDias" min="1" value="1">
+<button class="acao" onclick="enviarAtestado()">Enviar atestado</button>
+<p style="margin-top:8px;font-size:13px;color:#666">Depois de enviar, acompanhe o status abaixo: <b>Recebido → Aguardando lançamento → Finalizado</b>.</p></div>
+<div class="painel"><h3>📋 Meus atestados — status</h3><div id="listaAtestados"></div></div>
+<p style="margin-top:10px" id="atestStatus">Status dos últimos: —</p>
 </section>
 
 <!-- SOLICITAÇÕES -->
 <section id="solicitacoes">
 <h2>📅 Solicitações</h2><p class="sub">Folga, férias e hora extra — fluxo: Líder → Gerente / Diretor → RH (ok final).</p>
+<div id="feriasFunc" style="display:none">
+<div class="painel"><h3>🏖️ Minhas Férias — solicitar</h3>
+<p id="ferInfo">Período aquisitivo: 12/03/2025 a 11/03/2026 • Direito: 30 dias • Saldo: 30 dias</p>
+<p>📜 <b>Regras do Brasil, em linguagem simples:</b> você pode dividir as férias em até <b>3 períodos</b>. Cada período tem que ter no mínimo <b>5 dias</b>, e um deles tem que ter no mínimo <b>14 dias</b>. Você também pode <b>vender até 10 dias</b> (1/3 das férias) e descansar o restante.</p>
+<label>1º período — início</label><input type="date" id="ferP1i">
+<label>1º período — fim</label><input type="date" id="ferP1f">
+<label>2º período — início (opcional)</label><input type="date" id="ferP2i">
+<label>2º período — fim (opcional)</label><input type="date" id="ferP2f">
+<label>3º período — início (opcional)</label><input type="date" id="ferP3i">
+<label>3º período — fim (opcional)</label><input type="date" id="ferP3f">
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="ferVender" style="width:auto;margin-top:4px" onchange="calcularFerias()"> Quero vender 10 dias das férias (abono de 1/3) e descansar o restante.</label>
+<div id="ferCalc" style="background:#fbf3e8;border-radius:12px;padding:10px 12px;margin:6px 0">Preencha as datas para ver o cálculo: dias de descanso e dias vendidos.</div>
+<p id="ferMsg" style="color:#b5654a;font-weight:700"></p>
+<button class="acao" onclick="solicitarFerias()">Enviar pedido de férias</button></div>
+<div class="painel"><h3>📋 Meus pedidos de férias — status da aprovação</h3>
+<p>Para aprovar, precisam validar os três: <b>Coordenador → Gerente/Diretor → RH</b>. Você só vê o status de cada etapa — não vê as telas internas de aprovação.</p>
+<div id="ferStatusList"></div></div>
+</div>
+<div id="solicGeral">
 <div class="painel"><h3>Nova solicitação (demo)</h3>
 <select><option>Férias</option><option>Folga</option><option>Hora extra</option></select>
 <input type="date"><textarea rows="2" placeholder="Motivo..."></textarea>
 <button class="acao" onclick="alert('Demo: solicitação enviada ao líder. Fluxo: Líder → Gerente → RH.')">Enviar solicitação</button></div>
-<table><thead><tr><th>Tipo</th><th>Quem</th><th>Status</th></tr></thead><tbody>
-<tr><td>Férias</td><td>Ana Souza</td><td><span class="tag verde">Aprovado pelo RH</span></td></tr>
-<tr><td>Folga</td><td>Lucas Mendes</td><td><span class="tag amarelo">Aguardando gerente</span></td></tr>
-<tr><td>Hora extra</td><td>Carlos Silva</td><td><span class="tag rosa">Aguardando líder</span></td></tr>
-</tbody></table>
+</div>
+<table><thead><tr><th>Tipo</th><th>Quem</th><th>Status</th></tr></thead><tbody id="tabSolic"></tbody></table>
 </section>
 
 <!-- CONSULTORIA -->
@@ -437,15 +689,15 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <!-- ANIVERSARIANTES -->
 <section id="aniversariantes">
 <h2>🎂 Aniversariantes do Mês — Dezembro</h2><p class="sub">Quem faz aniversário neste mês. O portal comemora no dia! 🎉</p>
-<div class="feliz">🎂 Hoje: Lucas Mendes faz aniversário hoje! Deixe um recado pra ele no portal! 🎉</div>
+<div class="feliz" id="anivBanner">🎂 Hoje: —</div>
 <table><thead><tr><th>Dia</th><th>Funcionário</th><th>Área</th><th>Comemoração</th></tr></thead><tbody id="tabAniv"></tbody></table>
-<div class="painel"><h3>📅 Próximos aniversários</h3><ul><li>02/01 — Patrícia Rocha (RH) — 🎂</li><li>09/01 — João Pedro (Logística) — 🎂</li><li>15/01 — Fernanda Alves (Comercial) — 🎂</li></ul></div>
+<div class="painel"><h3>📅 Próximos aniversários</h3><ul id="proxAniv"></ul></div>
 </section>
 
 <!-- TEMPO DE EMPRESA -->
 <section id="tempo">
 <h2>🏅 Tempo de Empresa</h2><p class="sub">Aniversários de empresa: 1, 5, 10 anos e mais. O portal avisa e comemora! 🎉</p>
-<div class="feliz">🏅 Ana Souza completa 3 anos de empresa em 12/03/2027 — e Lucas Mendes completa 3 anos em 11/09/2026! Parabéns! 🎉</div>
+<div class="feliz" id="tempoBanner">🏅 —</div>
 <table><thead><tr><th>Funcionário</th><th>Área</th><th>Admissão</th><th>Tempo de empresa</th><th>Marco</th></tr></thead><tbody id="tabTempo"></tbody></table>
 <div class="painel"><h3>🔔 Notificação no portal do funcionário</h3><p>Na data do aniversário de empresa, o funcionário recebe uma mensagem de parabéns no portal dele, e o gestor é avisado para comemorar com a equipe (demo).</p></div>
 </section>
@@ -453,9 +705,34 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <!-- FICHA DE EPI -->
 <section id="epi">
 <h2>🦺 Ficha de EPI</h2><p class="sub" id="epiSub"></p>
-<div class="painel" style="background:#fef3c7"><b>⚠️ Alertas de vencimento / troca:</b> o protetor auricular de Carlos Silva vence em 20/12/2026; a bota de João Pedro precisa de troca (desgaste). O RH é avisado automaticamente (demo).</div>
+<div class="painel" style="background:#fef3c7" id="epiAlerta"></div>
 <table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th></tr></thead><tbody id="tabEpi"></tbody></table>
 <div class="painel"><h3>➕ Registrar entrega de EPI (demo)</h3><input placeholder="Funcionário"><input placeholder="EPI (ex.: capacete, luva, bota)"><input placeholder="Nº do CA"><input type="date"><button class="acao" onclick="alert('Demo: entrega de EPI registrada. O funcionário assina a ficha no portal.')">Registrar entrega</button></div>
+</section>
+
+<!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
+<section id="aso">
+<h2>🏥 ASO — Atestado de Saúde Ocupacional</h2><p class="sub" id="asoSub"></p>
+<div class="painel" style="background:#fdf6ec"><b>📜 Regra do ASO, em linguagem simples:</b> o ASO tem uma data de validade. Se faltar mais de 30 dias, está <b>Em dia</b>. Se faltar 30 dias ou menos, aparece <b>Vence em X dias</b>. Depois da data de vencimento, você tem <b>30 dias para regularizar</b> (fazer o novo exame) — nesse período aparece <b>Em período de regularização</b>. Só depois desses 30 dias o ASO fica <b>Vencido</b>. Quando chega um ASO novo, a validade atualiza aqui.</div>
+<div id="asoMeu"></div>
+<div class="painel" id="asoAlertasPainel" style="background:#fef3c7"><b>⚠️ Alertas de vencimento:</b> <span id="asoAlertas"></span></div>
+<div class="painel" id="asoRegistro"><h3>➕ Registrar novo ASO (demo)</h3>
+<input id="asoFunc" placeholder="Funcionário">
+<select id="asoTipoForm"><option>Admissional</option><option>Periódico</option><option>Demissional</option><option>Retorno ao trabalho</option><option>Mudança de função</option></select>
+<label>Data do exame</label><input id="asoExame" type="date">
+<label>Validade do ASO</label><input id="asoValidade" type="date">
+<input id="asoMedico" placeholder="Médico do trabalho (ex.: Dra. Helena Costa)">
+<select id="asoStatusForm"><option>Em dia</option><option>A vencer</option><option>Vencido</option><option>Feito</option></select>
+<button class="acao" onclick="adicionarASO()">Registrar ASO</button>
+<p style="margin-top:8px">💡 O ASO demissional não tem validade — ele comprova a saúde do funcionário na saída. O ASO admissional é feito antes de começar; o periódico é renovado todo ano; o de retorno ao trabalho é feito depois de afastamento; o de mudança de função, quando o cargo muda.</p></div>
+<div class="painel" id="asoFiltros"><h3>🔎 Filtrar ASOs</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<select id="asoFiltroTipo" onchange="renderASO()" style="flex:1;min-width:160px"><option value="">Todos os tipos</option><option>Admissional</option><option>Periódico</option><option>Demissional</option><option>Retorno ao trabalho</option><option>Mudança de função</option></select>
+<select id="asoFiltroStatus" onchange="renderASO()" style="flex:1;min-width:160px"><option value="">Todos os status</option><option>Em dia</option><option>A vencer</option><option>Vencido</option><option>Feito</option></select>
+<select id="asoFiltroArea" onchange="renderASO()" style="flex:1;min-width:160px"><option value="">Todas as áreas</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
+</div></div>
+<table id="asoTabela"><thead><tr><th>Funcionário</th><th>Área</th><th>Tipo de ASO</th><th>Exame</th><th>Validade</th><th>Médico</th><th>Status</th></tr></thead><tbody id="tabAso"></tbody></table>
+<p style="margin-top:12px">📋 O ASO faz parte do PCMSO (Programa de Controle Médico de Saúde Ocupacional). Sem ASO em dia, o funcionário não pode ser admitido, nem continuar em função de risco (demo).</p>
 </section>
 
 <!-- TRILHA DE TREINAMENTOS -->
@@ -468,14 +745,7 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <!-- ORGANOGRAMA -->
 <section id="organograma">
 <h2>🌳 Organograma</h2><p class="sub">Quem responde a quem — e quem vê o quê, por perfil.</p>
-<div class="org">
-<div><b>Direção</b><br>Diretora Geral (demo)</div>
-<div><b>RH</b><br>Gerente de RH • Analista de DP • Analista de RH</div>
-<div><b>Operações</b><br>Gestor • 32 funcionários</div>
-<div><b>Comercial</b><br>Gestora • 18 funcionários</div>
-<div><b>Administrativo</b><br>Coordenadora • 14 funcionários</div>
-<div><b>Logística</b><br>Gestor • 20 funcionários</div>
-</div>
+<div class="org" id="orgLista"></div>
 </section>
 
 <!-- DISC -->
@@ -488,77 +758,341 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 <div class="cartao" style="border-top-color:#b09a7a"><div class="emoji">🔵</div><h3>Conformidade (C)</h3><p>Detalhe, qualidade, regras.</p></div>
 </div>
 </section>
+<!-- BENEFÍCIOS -->
+<section id="beneficios">
+<h2>💙 Benefícios</h2><p class="sub" id="benSub"></p>
+<div id="benConteudo"></div>
+</section>
+
+<!-- INDICADORES -->
+<section id="indicadores">
+<h2>📊 Indicadores</h2><p class="sub" id="indSub"></p>
+<div class="grid" style="grid-template-columns:repeat(4,1fr)">
+<div class="cartao" style="text-align:center"><div class="emoji">👥</div><h3>Admissões</h3><div class="numero" id="indAdm">12</div></div>
+<div class="cartao" style="text-align:center"><div class="emoji">🚪</div><h3>Desligamentos</h3><div class="numero" id="indDesl">4</div></div>
+<div class="cartao" style="text-align:center"><div class="emoji">⏰</div><h3>Absenteísmo</h3><div class="numero" id="indAbs">2,9%</div></div>
+<div class="cartao" style="text-align:center"><div class="emoji">🔄</div><h3>Turnover</h3><div class="numero" id="indTurn">1,8%</div></div>
+</div>
+<div class="graficos">
+<div class="grafico"><h3>🔄 Rotatividade por trimestre (%)</h3><canvas id="grafRot2"></canvas></div>
+<div class="grafico"><h3>😊 Clima e feedback</h3><canvas id="grafClima2"></canvas></div>
+</div>
+</section>
+
+<!-- CUSTOS POR ÁREA -->
+<section id="custos">
+<h2>💸 Custos por Área</h2><p class="sub" id="custosSub"></p>
+<table><thead><tr><th>Área</th><th>% da folha</th><th>Custo / mês</th></tr></thead><tbody id="tabCustos"></tbody></table>
+<p id="custoTotal2" style="text-align:center;font-weight:800;font-size:18px;margin-top:12px"></p>
+</section>
+
+<!-- RELATÓRIOS -->
+<section id="relatorios">
+<h2>📑 Relatórios</h2><p class="sub" id="relSub"></p>
+<div class="painel"><h3>Relatórios disponíveis (demo)</h3><ul>
+<li>📄 Folha por competência — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: relatório gerado localmente.')">Gerar</button></li>
+<li>💸 Custo por área — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: relatório gerado localmente.')">Gerar</button></li>
+<li>⏰ Horas extras e absenteísmo por setor — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: relatório gerado localmente.')">Gerar</button></li>
+<li>🔄 Rotatividade e turnover — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: relatório gerado localmente.')">Gerar</button></li>
+<li>🏖️ Férias e afastamentos — <button class="acao" style="padding:8px 14px;font-size:13px" onclick="alert('Demo: relatório gerado localmente.')">Gerar</button></li>
+</ul></div>
+</section>
+
+<!-- CONTROLE DE ACESSO -->
+<section id="controle-acesso">
+<h2>🔐 Controle de Acesso</h2><p class="sub">Quem vê o quê no portal — só Admin, RH e Direção veem esta tela (demo).</p>
+<div class="painel"><h3>Matriz de permissões</h3>
+<table><thead><tr><th>Perfil</th><th>Vê</th><th>Não vê</th></tr></thead><tbody>
+<tr><td><b>👑 Admin (Samara)</b></td><td>Tudo, em todas as empresas</td><td>—</td></tr>
+<tr><td><b>👩‍💼 Direção</b></td><td>Tudo, só na empresa selecionada</td><td>Dados de outras empresas</td></tr>
+<tr><td><b>📋 RH</b></td><td>Tudo, só na empresa selecionada</td><td>Dados de outras empresas</td></tr>
+<tr><td><b>👨‍💼 Gestor</b></td><td>Só a própria área, só na própria empresa</td><td>Outras áreas, outras empresas, salários de outros gestores</td></tr>
+<tr><td><b>👤 Funcionário</b></td><td>Só o próprio perfil</td><td>Dados de outros funcionários, folha, indicadores da empresa</td></tr>
+</tbody></table>
+<p style="margin-top:10px">🔒 Uma empresa não vê os dados da outra (isolamento multi-empresa). RH em níveis: a definir com a Samara.</p></div>
+</section>
+
+<!-- CONFIGURAÇÕES -->
+<section id="configuracoes">
+<h2>⚙️ Configurações</h2><p class="sub">Dados da empresa, setores, usuários e permissões, notificações — só Admin, RH e Direção (demo).</p>
+<div class="painel"><h3>🏢 Dados da empresa</h3><p id="cfgEmpresa"></p></div>
+<div class="painel"><h3>🗂️ Setores</h3><ul id="cfgSetores"></ul></div>
+<div class="painel"><h3>🔐 Usuários e permissões</h3>
+<table><thead><tr><th>Usuário</th><th>Perfil</th><th>Acesso</th></tr></thead><tbody id="tabUsuarios"></tbody></table>
+<p style="margin-top:10px">RH em níveis: a definir com a Samara (demo).</p></div>
+<div class="painel"><h3>🔔 Notificações</h3><ul>
+<li>📧 ASO a vencer — aviso ao RH ✅</li>
+<li>🎂 Aniversário de empresa — parabéns no portal do funcionário ✅</li>
+<li>📄 Vencimento de contrato PJ — aviso ao RH ✅</li>
+<li>💬 Novo feedback — aviso ao gestor ✅</li>
+<li>🚪 Desligamento registrado — aviso ao RH ✅</li>
+</ul></div>
+</section>
 </main>
 </div>
 </div>
 <footer>Portal RH + Segurança do Trabalho — versão demo para apresentação • Dados fictícios • Feito para Samara Dal Piva</footer>
 <script>
-const FUNC=[
-{nome:"Ana Souza",area:"Operações",cargo:"Auxiliar de Produção",adm:"12/03/2022",sal:2840,equipe:"Operações"},
-{nome:"Carlos Silva",area:"Operações",cargo:"Operador",adm:"05/07/2021",sal:3120,equipe:"Operações"},
+const SETORES=["Administrativo","RH","Financeiro","Operações/Produção","Comercial/Vendas","Marketing","Logística","Qualidade"];
+const EMPRESAS={
+sol:{
+ nome:"Sol & Cia",emoji:"🌈",total:87,folha:412000,contrat:12,desl:4,
+ custos:[{setor:"Operações/Produção",pct:36,valor:148,cor:"#a98a7d"},{setor:"Comercial/Vendas",pct:23,valor:96,cor:"#8fa98a"},{setor:"Administrativo",pct:18,valor:74,cor:"#c99a86"},{setor:"Logística",pct:15,valor:61,cor:"#d9a679"},{setor:"RH",pct:8,valor:33,cor:"#e0a98f"}],
+ horas:[{setor:"Operações/Produção",he:142,abs:3.1},{setor:"Comercial/Vendas",he:88,abs:2.4},{setor:"Logística",he:97,abs:4.2},{setor:"Administrativo",he:46,abs:1.8}],
+ rot:[2.4,2.1,1.9,1.8],folhaMes:[398,402,405,409,412],funil:[120,64,28,9,5],clima:[72,19,9],
+ climaGeral:"8,4 / 10",feedbacks:32,melhorArea:"Comercial/Vendas",
+ hoje:"🎂 Hoje é aniversário de Ana Souza (3 anos de empresa) e de Lucas Mendes! Parabéns! 🎉",
+ vencimentos:["Contrato PJ de Fornecedor Demo vence em <b>18/12/2026</b> — renovar ou encerrar.","Experiência de Beatriz Lima termina em <b>22/12/2026</b>.","5 funcionários de férias em dezembro; 3 afastamentos ativos.","PCMSO e PGR da empresa fictícia: revisão anual em janeiro/2027."],
+ comunicados:[
+{titulo:"🏖️ Férias coletivas de fim de ano",data:"22/12/2026 a 02/01/2027",local:"Toda a empresa",texto:"A empresa entra em férias coletivas de 22/12/2026 a 02/01/2027. O retorno ao trabalho é na segunda-feira, 05/01/2027. Quem estiver de férias individuais nesse período não precisa fazer nada — o RH já ajustou as datas."},
+{titulo:"🔵 Palestra Novembro Azul — saúde do homem",data:"20/11/2026, às 14h",local:"Auditório da empresa",texto:"Palestra sobre prevenção e saúde do homem, com a Dra. Helena Costa. Dura cerca de 1 hora. Todos estão convidados — a participação conta como hora de treinamento."},
+{titulo:"🎉 Confraternização de fim de ano",data:"19/12/2026, às 19h",local:"Salão de eventos da empresa",texto:"Nossa festa de fim de ano! Jantar, música e entrega dos prêmios de tempo de empresa. Traga a família — confirme a presença com o RH até 12/12/2026."},
+{titulo:"🎓 Novo treinamento obrigatório sobre Segurança do Trabalho",data:"Inscrições até 15/12/2026",local:"Sala de treinamentos / online",texto:"Novo treinamento obrigatório sobre Segurança do Trabalho para todos os funcionários. São 2 horas, presencial na sala de treinamentos ou online pelo portal. Quem não fizer até 15/12/2026 será avisado pelo RH."},
+{titulo:"📢 Horário de funcionamento no Natal",data:"24/12/2026",local:"Toda a empresa",texto:"No dia 24/12/2026 o expediente vai até as 12h. No dia 25/12/2026 a empresa estará fechada."}],
+pessoas:{rh:"Patrícia Rocha",gestor:"Marcos Vieira",gestorSetor:"Operações/Produção",direcao:"Diretora Geral",func:"Ana Souza",funcCargo:"Auxiliar de Produção",funcMat:"1024"},
+ equipe:{total:32,he:"142h",abs:"3,1%",rot:"1,2%",desl:1,contrat:5,clima:"8,1 / 10",feedbacks:9},
+ eu:{nome:"Ana Souza",cargo:"Auxiliar de Produção",matricula:"1024",area:"Operações/Produção",gestor:"Marcos Vieira",adm:"12/03/2022",anos:4,endereco:"Rua das Flores, 123 — Centro — São Miguel do Oeste/SC — CEP 89900-000",ferias:"30 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"12/03/2025 a 11/03/2026",feriasDireito:30,he:"18h",falta:"4h",saldo:"+6h",holerites:["novembro/2026","outubro/2026","setembro/2026"],holeritesPorAno:{2026:["novembro","outubro","setembro","agosto","julho","junho"],2025:["dezembro","novembro","outubro"]},ir:"Declaração de IR 2026",irAnos:[2025,2024],beneficios:"vale-transporte • vale-refeição • plano odontológico",
+avaliacao:{nota:"8,0",periodo:"2º semestre/2026",avaliador:"Marcos Vieira"},
+disc:{predominante:"I — Influência",tracos:"Comunicativa, animada e otimista; gosta de trabalhar com pessoas e de tarefas variadas.",comunica:"Prefere conversas diretas e animadas, com exemplos práticos. Gosta de ser ouvida e de receber reconhecimento.",trabalhaMelhor:"Em equipe, com rotina variada, contato com pessoas e metas claras.",atencao:"Precisa de atenção a prazos e a detalhes — vale conferir a lista antes de entregar."},
+documentos:{nascimento:"08/12/1994",telefone:"(49) 98811-4455",email:"ana.souza@exemplo.com",selfie:"Enviada em 12/03/2022 ✅",emergenciaNome:"Maria Souza",emergenciaFone:"",mae:"Maria Souza",localNasc:"São Miguel do Oeste/SC",escolaridade:"Ensino médio completo",nacionalidade:"Brasileira",cor:"",sexo:"Feminino",statusAnalise:"Aguardando análise do RH"},
+heMensal:[{mes:"janeiro/2026",he:12,det:"10/01: 3h • 24/01: 4h • 31/01: 5h"},{mes:"fevereiro/2026",he:14,det:"07/02: 5h • 14/02: 4h • 28/02: 5h"},{mes:"março/2026",he:10,det:"06/03: 5h • 20/03: 5h"},{mes:"abril/2026",he:16,det:"03/04: 6h • 17/04: 5h • 30/04: 5h"},{mes:"maio/2026",he:13,det:"08/05: 6h • 22/05: 7h"},{mes:"junho/2026",he:15,det:"05/06: 5h • 19/06: 5h • 26/06: 5h"},{mes:"julho/2026",he:11,det:"10/07: 5h • 24/07: 6h"},{mes:"agosto/2026",he:17,det:"07/08: 6h • 14/08: 5h • 28/08: 6h"},{mes:"setembro/2026",he:12,det:"04/09: 6h • 18/09: 6h"},{mes:"outubro/2026",he:16,det:"02/10: 5h • 16/10: 5h • 30/10: 6h"},{mes:"novembro/2026",he:18,det:"06/11: 6h • 13/11: 6h • 27/11: 6h"}],
+faltaMensal:[{mes:"janeiro/2026",falta:0,motivo:"—"},{mes:"fevereiro/2026",falta:2,motivo:"03/02 — atraso (transporte) — 2h"},{mes:"março/2026",falta:0,motivo:"—"},{mes:"abril/2026",falta:1,motivo:"14/04 — consulta médica — 1h"},{mes:"maio/2026",falta:0,motivo:"—"},{mes:"junho/2026",falta:0,motivo:"—"},{mes:"julho/2026",falta:2,motivo:"07/07 — atraso — 2h"},{mes:"agosto/2026",falta:0,motivo:"—"},{mes:"setembro/2026",falta:1,motivo:"22/09 — consulta odontológica — 1h"},{mes:"outubro/2026",falta:0,motivo:"—"},{mes:"novembro/2026",falta:4,motivo:"10/11 — atestado médico — 2h • 24/11 — atraso — 2h"}],
+atestados:[{data:"20/11/2026",dias:2,status:"Finalizado"},{data:"02/12/2026",dias:1,status:"Recebido"}],
+feriasSolic:[],faleRh:[{assunto:"Férias",texto:"Posso tirar férias em janeiro?",status:"Respondido pelo RH"}],
+trilha:{cargo:"Auxiliar de Produção",integracao:{oQue:"A integração é o seu primeiro dia (e primeira semana) na empresa: você conhece a empresa, as regras, o setor, o uso do EPI e a segurança do trabalho, antes de começar sozinho na função.",quando:"No 1º dia de trabalho, antes de assumir a função. Dura 1 dia, com acompanhamento do gestor na primeira semana.",status:"Concluído"},
+itens:[
+{nome:"NR-06 EPI — uso correto do EPI",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Renovar até 10/01/2027",status:"Concluído"},
+{nome:"Segurança do Trabalho — básico",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Renovar até 20/12/2026",status:"Concluído"},
+{nome:"NR-12 Segurança em Máquinas",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir até 15/06/2027",status:"Em andamento",progresso:60},
+{nome:"Primeiros Socorros",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir até 30/03/2027",status:"Pendente"},
+{nome:"Operação de Máquinas da Produção",tipo:"Da função",obrigatorio:false,prazo:"Concluir até 15/01/2027",status:"Em andamento",progresso:40},
+{nome:"Qualidade na Produção",tipo:"Da função",obrigatorio:false,prazo:"Concluir até 28/02/2027",status:"Pendente"},
+{nome:"LGPD na prática",tipo:"Básico • Obrigatório",obrigatorio:true,prazo:"Renovar em 2027",status:"Concluído"},
+{nome:"Comunicação Assertiva",tipo:"Básico",obrigatorio:false,prazo:"Concluir até 30/04/2027",status:"Em andamento",progresso:50}]}},
+ func:[
+{nome:"Ana Souza",area:"Operações/Produção",cargo:"Auxiliar de Produção",adm:"12/03/2022",sal:2840,equipe:"Operações/Produção"},
+{nome:"Carlos Silva",area:"Operações/Produção",cargo:"Operador",adm:"05/07/2021",sal:3120,equipe:"Operações/Produção"},
 {nome:"Beatriz Lima",area:"Administrativo",cargo:"Assistente Financeiro",adm:"20/01/2024",sal:3950,equipe:"Administrativo"},
-{nome:"Lucas Mendes",area:"Comercial",cargo:"Vendedor",adm:"11/09/2023",sal:4200,equipe:"Comercial"},
-{nome:"Fernanda Alves",area:"Comercial",cargo:"Gerente Comercial",adm:"02/02/2020",sal:9800,equipe:"Comercial"},
+{nome:"Lucas Mendes",area:"Comercial/Vendas",cargo:"Vendedor",adm:"11/09/2023",sal:4200,equipe:"Comercial/Vendas"},
+{nome:"Fernanda Alves",area:"Comercial/Vendas",cargo:"Gerente Comercial",adm:"02/02/2020",sal:9800,equipe:"Comercial/Vendas"},
 {nome:"João Pedro",area:"Logística",cargo:"Motorista",adm:"15/05/2022",sal:3650,equipe:"Logística"},
 {nome:"Patrícia Rocha",area:"RH",cargo:"Analista de DP",adm:"08/08/2021",sal:6400,equipe:"RH"},
-{nome:"Marcos Vieira",area:"Operações",cargo:"Gestor de Operações",adm:"10/10/2019",sal:11200,equipe:"Operações"}];
-const DESL=[
+{nome:"Marcos Vieira",area:"Operações/Produção",cargo:"Gestor de Operações",adm:"10/10/2019",sal:11200,equipe:"Operações/Produção"},
+{nome:"Rafaela Nunes",area:"Financeiro",cargo:"Analista Financeiro",adm:"09/03/2021",sal:6800,equipe:"Financeiro"},
+{nome:"Thiago Lopes",area:"Marketing",cargo:"Analista de Marketing",adm:"14/06/2022",sal:4300,equipe:"Marketing"},
+{nome:"Pedro Santos",area:"Qualidade",cargo:"Inspetor de Qualidade",adm:"25/08/2021",sal:3900,equipe:"Qualidade"}],
+ desl:[
 {nome:"Ricardo Almeida",area:"Logística",tipo:"Pedido de demissão",data:"02/12/2026",status:"Em andamento"},
-{nome:"Camila Duarte",area:"Operações",tipo:"Sem justa causa",data:"18/11/2026",status:"Concluído"},
-{nome:"Paulo Henrique",area:"Comercial",tipo:"Fim de contrato",data:"30/11/2026",status:"Concluído"},
-{nome:"Sônia Martins",area:"Administrativo",tipo:"Pedido de demissão",data:"10/12/2026",status:"Aguardando entrevista"}];
-const SOLIC_RH=[
+{nome:"Carla Menezes",area:"Operações/Produção",tipo:"Sem justa causa",data:"18/11/2026",status:"Concluído"},
+{nome:"Paulo Henrique",area:"Comercial/Vendas",tipo:"Fim de contrato",data:"30/11/2026",status:"Concluído"},
+{nome:"Sônia Martins",area:"Administrativo",tipo:"Pedido de demissão",data:"10/12/2026",status:"Aguardando entrevista"}],
+ solicRh:[
 {tipo:"Alteração de cargo",func:"Ana Souza",solic:"Marcos Vieira (Gestor)",status:"Aprovado pelo RH"},
 {tipo:"Transferência de área",func:"João Pedro",solic:"Gestor de Logística",status:"Pendente no RH"},
 {tipo:"Advertência",func:"Lucas Mendes",solic:"Fernanda Alves (Gestora)",status:"Pendente no RH"},
-{tipo:"Desligamento",func:"Ricardo Almeida",solic:"Gestor de Logística",status:"Aprovado pelo RH"}];
-const VAGAS=[
+{tipo:"Desligamento",func:"Ricardo Almeida",solic:"Gestor de Logística",status:"Aprovado pelo RH"}],
+ vagas:[
 {vaga:"Analista de DP",area:"RH",qtd:1,sal:"R$ 5.000 – R$ 6.500",just:"Aumento do volume de folha e eSocial",status:"Aprovada pela Direção"},
-{vaga:"Operador de Produção",area:"Operações",qtd:2,sal:"R$ 2.800 – R$ 3.200",just:"Nova linha de produção",status:"Em análise no RH"},
-{vaga:"Vendedor",area:"Comercial",qtd:1,sal:"R$ 3.500 + comissão",just:"Substituição de desligamento",status:"Aguardando Direção"},
-{vaga:"Técnico de Segurança",area:"RH",qtd:1,sal:"R$ 4.500 – R$ 5.500",just:"Reforço em segurança do trabalho",status:"Solicitada pelo gestor"}];
-const CURRICULOS=[
+{vaga:"Operador de Produção",area:"Operações/Produção",qtd:2,sal:"R$ 2.800 – R$ 3.200",just:"Nova linha de produção",status:"Em análise no RH"},
+{vaga:"Vendedor",area:"Comercial/Vendas",qtd:1,sal:"R$ 3.500 + comissão",just:"Substituição de desligamento",status:"Aguardando Direção"},
+{vaga:"Técnico de Segurança",area:"RH",qtd:1,sal:"R$ 4.500 – R$ 5.500",just:"Reforço em segurança do trabalho",status:"Solicitada pelo gestor"}],
+ curriculos:[
 {nome:"Mariana Costa",email:"mariana.costa@exemplo.com",fone:"(49) 98811-2233",cargo:"Analista de DP",area:"RH",escolaridade:"Superior completo em Administração",experiencia:"6 anos em DP: folha, eSocial, férias e rescisões.",habilidades:"eSocial, Excel, Questor",salario:"R$ 6.000",vaga:"Analista de DP",status:"Entrevista"},
 {nome:"Rafael Torres",email:"rafael.torres@exemplo.com",fone:"(49) 98822-3344",cargo:"Auxiliar Administrativo",area:"Administrativo",escolaridade:"Superior cursando Administração",experiencia:"2 anos em rotinas administrativas e atendimento.",habilidades:"Excel, atendimento, organização",salario:"R$ 3.000",vaga:"Banco de talentos",status:"Em análise"},
-{nome:"Juliana Prado",email:"juliana.prado@exemplo.com",fone:"(49) 98833-4455",cargo:"Técnica de Segurança do Trabalho",area:"RH",escolaridade:"Técnico em Segurança do Trabalho",experiencia:"4 anos em segurança do trabalho e treinamentos de NR.",habilidades:"NR-35, NR-06, treinamentos",salario:"R$ 5.000",vaga:"Técnico de Segurança",status:"Novo"},
-{nome:"Diego Ramos",email:"diego.ramos@exemplo.com",fone:"(49) 98844-5566",cargo:"Operador de Produção",area:"Operações",escolaridade:"Ensino médio completo",experiencia:"3 anos em linha de produção e qualidade.",habilidades:"Produção, qualidade, EPI",salario:"R$ 3.000",vaga:"Operador de Produção",status:"Banco de talentos"},
+{nome:"Tatiana Ribeiro",email:"tatiana.ribeiro@exemplo.com",fone:"(49) 98833-4455",cargo:"Técnica de Segurança do Trabalho",area:"RH",escolaridade:"Técnico em Segurança do Trabalho",experiencia:"4 anos em segurança do trabalho e treinamentos de NR.",habilidades:"NR-35, NR-06, treinamentos",salario:"R$ 5.000",vaga:"Técnico de Segurança",status:"Novo"},
+{nome:"Diego Ramos",email:"diego.ramos@exemplo.com",fone:"(49) 98844-5566",cargo:"Operador de Produção",area:"Operações/Produção",escolaridade:"Ensino médio completo",experiencia:"3 anos em linha de produção e qualidade.",habilidades:"Produção, qualidade, EPI",salario:"R$ 3.000",vaga:"Operador de Produção",status:"Banco de talentos"},
 {nome:"Camila Ferreira",email:"camila.ferreira@exemplo.com",fone:"(49) 98855-6677",cargo:"Assistente de RH",area:"RH",escolaridade:"Superior completo em Gestão de RH",experiencia:"5 anos em recrutamento, admissão e benefícios.",habilidades:"Recrutamento, admissão, benefícios",salario:"R$ 4.200",vaga:"Analista de DP",status:"Aprovado"},
-{nome:"Thiago Nunes",email:"thiago.nunes@exemplo.com",fone:"(49) 98866-7788",cargo:"Analista Financeiro",area:"Administrativo",escolaridade:"Superior completo em Ciências Contábeis",experiencia:"2 anos em contas a pagar e conciliação.",habilidades:"Contas a pagar, conciliação",salario:"R$ 5.500",vaga:"Banco de talentos",status:"Reprovado"}];
-const ANIV=[
-{dia:"04/12",nome:"Lucas Mendes",area:"Comercial",nota:"🎉 Hoje!"},
-{dia:"08/12",nome:"Ana Souza",area:"Operações",nota:"🎂 Bolo no café da tarde"},
+{nome:"Thiago Nunes",email:"thiago.nunes@exemplo.com",fone:"(49) 98866-7788",cargo:"Analista Financeiro",area:"Administrativo",escolaridade:"Superior completo em Ciências Contábeis",experiencia:"2 anos em contas a pagar e conciliação.",habilidades:"Contas a pagar, conciliação",salario:"R$ 5.500",vaga:"Banco de talentos",status:"Reprovado"}],
+ aniv:[
+{dia:"04/12",nome:"Lucas Mendes",area:"Comercial/Vendas",nota:"🎉 Hoje!"},
+{dia:"08/12",nome:"Ana Souza",area:"Operações/Produção",nota:"🎂 Bolo no café da tarde"},
 {dia:"14/12",nome:"Beatriz Lima",area:"Administrativo",nota:"🎂"},
-{dia:"19/12",nome:"Carlos Silva",area:"Operações",nota:"🎂"},
-{dia:"27/12",nome:"Marcos Vieira",area:"Operações",nota:"🎂"}];
-const TEMPO=[
-{nome:"Marcos Vieira",area:"Operações",adm:"10/10/2019",anos:7,marco:"7 anos"},
-{nome:"Fernanda Alves",area:"Comercial",adm:"02/02/2020",anos:6,marco:"—"},
-{nome:"Carlos Silva",area:"Operações",adm:"05/07/2021",anos:5,marco:"⭐ 5 anos"},
+{dia:"19/12",nome:"Carlos Silva",area:"Operações/Produção",nota:"🎂"},
+{dia:"27/12",nome:"Marcos Vieira",area:"Operações/Produção",nota:"🎂"}],
+ tempo:[
+{nome:"Marcos Vieira",area:"Operações/Produção",adm:"10/10/2019",anos:7,marco:"7 anos"},
+{nome:"Fernanda Alves",area:"Comercial/Vendas",adm:"02/02/2020",anos:6,marco:"—"},
+{nome:"Rafaela Nunes",area:"Financeiro",adm:"09/03/2021",anos:5,marco:"⭐ 5 anos"},
+{nome:"Carlos Silva",area:"Operações/Produção",adm:"05/07/2021",anos:5,marco:"⭐ 5 anos"},
 {nome:"Patrícia Rocha",area:"RH",adm:"08/08/2021",anos:5,marco:"⭐ 5 anos"},
-{nome:"Ana Souza",area:"Operações",adm:"12/03/2022",anos:4,marco:"—"},
+{nome:"Pedro Santos",area:"Qualidade",adm:"25/08/2021",anos:5,marco:"⭐ 5 anos"},
+{nome:"Ana Souza",area:"Operações/Produção",adm:"12/03/2022",anos:4,marco:"—"},
 {nome:"João Pedro",area:"Logística",adm:"15/05/2022",anos:4,marco:"—"},
-{nome:"Lucas Mendes",area:"Comercial",adm:"11/09/2023",anos:3,marco:"—"},
-{nome:"Beatriz Lima",area:"Administrativo",adm:"20/01/2024",anos:2,marco:"—"}];
-const EPI=[
-{func:"Ana Souza",epi:"Protetor auricular",ca:"CA 12345",tam:"Único",entrega:"10/01/2026",troca:"—",ass:"✅ Assinado"},
-{func:"Carlos Silva",epi:"Protetor auricular",ca:"CA 12345",tam:"Único",entrega:"20/12/2025",troca:"Vence 20/12/2026 ⚠️",ass:"✅ Assinado"},
-{func:"Carlos Silva",epi:"Luva de segurança",ca:"CA 23456",tam:"G",entrega:"05/03/2026",troca:"—",ass:"✅ Assinado"},
-{func:"João Pedro",epi:"Bota de segurança",ca:"CA 34567",tam:"42",entrega:"15/05/2026",troca:"Troca por desgaste ⚠️",ass:"✅ Assinado"},
-{func:"João Pedro",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"15/05/2026",troca:"—",ass:"✅ Assinado"},
-{func:"Marcos Vieira",epi:"Óculos de proteção",ca:"CA 56789",tam:"Único",entrega:"02/02/2026",troca:"—",ass:"⏳ Aguardando assinatura"}];
-const TRILHAS=[
+{nome:"Thiago Lopes",area:"Marketing",adm:"14/06/2022",anos:4,marco:"—"},
+{nome:"Lucas Mendes",area:"Comercial/Vendas",adm:"11/09/2023",anos:3,marco:"—"},
+{nome:"Beatriz Lima",area:"Administrativo",adm:"20/01/2024",anos:2,marco:"—"}],
+ epi:[
+{func:"Ana Souza",area:"Operações/Produção",epi:"Protetor auricular",ca:"CA 12345",tam:"Único",entrega:"10/01/2026",troca:"—",ass:"✅ Assinado"},
+{func:"Carlos Silva",area:"Operações/Produção",epi:"Protetor auricular",ca:"CA 12345",tam:"Único",entrega:"20/12/2025",troca:"Vence 20/12/2026 ⚠️",ass:"✅ Assinado"},
+{func:"Carlos Silva",area:"Operações/Produção",epi:"Luva de segurança",ca:"CA 23456",tam:"G",entrega:"05/03/2026",troca:"—",ass:"✅ Assinado"},
+{func:"João Pedro",area:"Logística",epi:"Bota de segurança",ca:"CA 34567",tam:"42",entrega:"15/05/2026",troca:"Troca por desgaste ⚠️",ass:"✅ Assinado"},
+{func:"João Pedro",area:"Logística",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"15/05/2026",troca:"—",ass:"✅ Assinado"},
+{func:"Marcos Vieira",area:"Operações/Produção",epi:"Óculos de proteção",ca:"CA 56789",tam:"Único",entrega:"02/02/2026",troca:"—",ass:"⏳ Aguardando assinatura"}],
+ aso:[
+{func:"Ana Souza",area:"Operações/Produção",tipo:"Periódico",exame:"15/03/2026",validade:"15/03/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Carlos Silva",area:"Operações/Produção",tipo:"Periódico",exame:"20/12/2025",validade:"20/12/2026",medico:"Dr. Paulo Mendes",status:"A vencer"},
+{func:"Beatriz Lima",area:"Administrativo",tipo:"Admissional",exame:"20/01/2024",validade:"20/01/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Lucas Mendes",area:"Comercial/Vendas",tipo:"Mudança de função",exame:"05/02/2026",validade:"05/02/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Fernanda Alves",area:"Comercial/Vendas",tipo:"Periódico",exame:"02/11/2025",validade:"02/11/2026",medico:"Dr. Paulo Mendes",status:"Vencido"},
+{func:"João Pedro",area:"Logística",tipo:"Retorno ao trabalho",exame:"10/06/2026",validade:"10/06/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Patrícia Rocha",area:"RH",tipo:"Periódico",exame:"28/12/2025",validade:"28/12/2026",medico:"Dr. Paulo Mendes",status:"A vencer"},
+{func:"Marcos Vieira",area:"Operações/Produção",tipo:"Periódico",exame:"10/10/2025",validade:"10/10/2026",medico:"Dr. Paulo Mendes",status:"Vencido"},
+{func:"Ricardo Almeida",area:"Logística",tipo:"Demissional",exame:"02/12/2026",validade:"—",medico:"Dra. Helena Costa",status:"Feito"}],
+ trilhas:[
 {cargo:"Operador de Produção",itens:[["NR-35 Trabalho em Altura",100],["NR-06 EPI",100],["NR-12 Segurança em Máquinas",60],["Primeiros socorros",0]]},
 {cargo:"Gestor / Liderança",itens:[["Liderança humanizada",60],["Gestão de conflitos",100],["LGPD na prática",80],["Comunicação e feedback",100]]},
-{cargo:"Analista de DP / RH",itens:[["LGPD na prática",100],["eSocial na prática",40],["Atualização trabalhista",0]]}];
+{cargo:"Analista de DP / RH",itens:[["LGPD na prática",100],["eSocial na prática",40],["Atualização trabalhista",0]]}],
+ ponto:[{setor:"Operações/Produção",he:"142h",abs:"3,1%",saldo:"+38h"},{setor:"Administrativo",he:"46h",abs:"1,8%",saldo:"+12h"},{setor:"Comercial/Vendas",he:"88h",abs:"2,4%",saldo:"+21h"},{setor:"Logística",he:"97h",abs:"4,2%",saldo:"+9h"}],
+ contratos:[{prest:"Fornecedor Demo",serv:"Limpeza",venc:"18/12/2026",status:"Vence em breve",area:"Operações/Produção"},{prest:"Consultoria Exemplo",serv:"Contabilidade",venc:"30/06/2027",status:"Ativo",area:"Administrativo"},{prest:"TI Fictícia",serv:"Suporte",venc:"15/03/2027",status:"Ativo",area:"Administrativo"}],
+ treinamentos:[{nome:"NR-35 Trabalho em Altura",quem:"Operações/Produção",status:"Concluído"},{nome:"LGPD na prática",quem:"Todos",status:"Em andamento"},{nome:"Liderança humanizada",quem:"Gestores",status:"Inscrições abertas"}],
+ org:[{nome:"Administrativo",desc:"RH e Financeiro (14)",subs:["RH","Financeiro","Administrativo"]},{nome:"Operações/Produção",desc:"(32 colaboradores)",subs:["Produção 1","Produção 2","Qualidade"]},{nome:"Comercial/Vendas",desc:"(18 colaboradores)",subs:["Vendas","Marketing","Pós-Venda"]}],
+ orgSecao:[{nome:"Direção",desc:"Diretora Geral (demo)",area:"Direção"},{nome:"RH",desc:"Gerente de RH • Analista de DP • Analista de RH",area:"RH"},{nome:"Operações/Produção",desc:"Gestor • 32 funcionários",area:"Operações/Produção"},{nome:"Comercial/Vendas",desc:"Gestora • 18 funcionários",area:"Comercial/Vendas"},{nome:"Administrativo",desc:"Coordenadora • 14 funcionários",area:"Administrativo"},{nome:"Logística",desc:"Gestor • 20 funcionários",area:"Logística"}]
+},
+horizonte:{
+ nome:"Grupo Horizonte",emoji:"🌅",total:54,folha:268000,contrat:8,desl:3,
+ custos:[{setor:"Operações/Produção",pct:36,valor:96,cor:"#a98a7d"},{setor:"Comercial/Vendas",pct:23,valor:62,cor:"#8fa98a"},{setor:"Administrativo",pct:18,valor:48,cor:"#c99a86"},{setor:"Logística",pct:14,valor:38,cor:"#d9a679"},{setor:"RH",pct:9,valor:24,cor:"#e0a98f"}],
+ horas:[{setor:"Operações/Produção",he:98,abs:2.8},{setor:"Comercial/Vendas",he:54,abs:2.1},{setor:"Logística",he:61,abs:3.6},{setor:"Administrativo",he:32,abs:1.5}],
+ rot:[2.1,1.9,1.7,1.5],folhaMes:[258,261,264,266,268],funil:[86,44,19,7,4],clima:[68,22,10],
+ climaGeral:"7,9 / 10",feedbacks:21,melhorArea:"Operações/Produção",
+ hoje:"🎂 Hoje é aniversário de André Luiz! Parabéns! 🎉",
+ vencimentos:["Contrato PJ de Limpeza Horizonte vence em <b>10/01/2027</b> — renovar ou encerrar.","Experiência de Sofia Ramos termina em <b>12/01/2027</b>.","3 funcionários de férias em dezembro; 2 afastamentos ativos.","PCMSO e PGR: revisão anual em fevereiro/2027."],
+ comunicados:[
+{titulo:"🏖️ Férias coletivas de fim de ano",data:"22/12/2026 a 02/01/2027",local:"Toda a empresa",texto:"A empresa entra em férias coletivas de 22/12/2026 a 02/01/2027. O retorno ao trabalho é na segunda-feira, 05/01/2027. Quem estiver de férias individuais nesse período não precisa fazer nada — o RH já ajustou as datas."},
+{titulo:"🔵 Palestra Novembro Azul — saúde do homem",data:"20/11/2026, às 14h",local:"Auditório da empresa",texto:"Palestra sobre prevenção e saúde do homem. Dura cerca de 1 hora. Todos estão convidados — a participação conta como hora de treinamento."},
+{titulo:"🎉 Confraternização de fim de ano",data:"19/12/2026, às 19h",local:"Salão de eventos da empresa",texto:"Nossa festa de fim de ano! Jantar, música e entrega dos prêmios de tempo de empresa. Traga a família — confirme a presença com o RH até 12/12/2026."},
+{titulo:"🎓 Novo treinamento obrigatório sobre Segurança do Trabalho",data:"Inscrições até 15/12/2026",local:"Sala de treinamentos / online",texto:"Novo treinamento obrigatório sobre Segurança do Trabalho para todos os funcionários. São 2 horas, presencial na sala de treinamentos ou online pelo portal. Quem não fizer até 15/12/2026 será avisado pelo RH."}],
+pessoas:{rh:"Fernanda Lopes",gestor:"André Luiz",gestorSetor:"Operações/Produção",direcao:"Diretor Geral",func:"Juliana Prado",funcCargo:"Auxiliar de Produção",funcMat:"2041"},
+ equipe:{total:22,he:"98h",abs:"2,8%",rot:"1,0%",desl:1,contrat:3,clima:"7,9 / 10",feedbacks:7},
+ eu:{nome:"Juliana Prado",cargo:"Auxiliar de Produção",matricula:"2041",area:"Operações/Produção",gestor:"André Luiz",adm:"14/02/2023",anos:3,endereco:"Av. Central, 456 — Centro — Chapecó/SC — CEP 89801-000",ferias:"30 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"14/02/2025 a 13/02/2026",feriasDireito:30,he:"14h",falta:"2h",saldo:"+4h",holerites:["novembro/2026","outubro/2026","setembro/2026"],holeritesPorAno:{2026:["novembro","outubro","setembro","agosto","julho","junho"],2025:["dezembro","novembro","outubro"]},ir:"Declaração de IR 2026",irAnos:[2025,2024],beneficios:"vale-transporte • vale-refeição • plano de saúde",
+avaliacao:{nota:"7,5",periodo:"2º semestre/2026",avaliador:"André Luiz"},
+disc:{predominante:"S — Estabilidade",tracos:"Calma, constante e confiável; gosta de rotina, de previsibilidade e de ajudar a equipe.",comunica:"Prefere conversas calmas e claras, com tempo para pensar. Não gosta de pressão nem de mudanças de última hora.",trabalhaMelhor:"Com rotina definida, tarefas bem explicadas e um ambiente tranquilo e colaborativo.",atencao:"Precisa de atenção a mudanças repentinas — vale avisar com antecedência quando algo mudar."},
+documentos:{nascimento:"11/12/1998",telefone:"(49) 97711-4455",email:"juliana.prado@exemplo.com",selfie:"Enviada em 14/02/2023 ✅",emergenciaNome:"Carlos Prado",emergenciaFone:"(49) 97722-5566",mae:"Ana Prado",localNasc:"Chapecó/SC",escolaridade:"Ensino médio completo",nacionalidade:"Brasileira",cor:"Branca",sexo:"Feminino",statusAnalise:"Aprovado pelo RH"},
+heMensal:[{mes:"janeiro/2026",he:9,det:"09/01: 4h • 23/01: 5h"},{mes:"fevereiro/2026",he:11,det:"06/02: 5h • 20/02: 6h"},{mes:"março/2026",he:8,det:"13/03: 4h • 27/03: 4h"},{mes:"abril/2026",he:12,det:"10/04: 6h • 24/04: 6h"},{mes:"maio/2026",he:10,det:"08/05: 5h • 22/05: 5h"},{mes:"junho/2026",he:13,det:"05/06: 6h • 19/06: 7h"},{mes:"julho/2026",he:9,det:"11/07: 4h • 25/07: 5h"},{mes:"agosto/2026",he:12,det:"08/08: 6h • 22/08: 6h"},{mes:"setembro/2026",he:10,det:"05/09: 5h • 19/09: 5h"},{mes:"outubro/2026",he:11,det:"03/10: 5h • 17/10: 6h"},{mes:"novembro/2026",he:14,det:"07/11: 5h • 14/11: 4h • 28/11: 5h"}],
+faltaMensal:[{mes:"janeiro/2026",falta:0,motivo:"—"},{mes:"fevereiro/2026",falta:1,motivo:"12/02 — atraso — 1h"},{mes:"março/2026",falta:0,motivo:"—"},{mes:"abril/2026",falta:0,motivo:"—"},{mes:"maio/2026",falta:0,motivo:"—"},{mes:"junho/2026",falta:0,motivo:"—"},{mes:"julho/2026",falta:1,motivo:"09/07 — consulta médica — 1h"},{mes:"agosto/2026",falta:0,motivo:"—"},{mes:"setembro/2026",falta:0,motivo:"—"},{mes:"outubro/2026",falta:0,motivo:"—"},{mes:"novembro/2026",falta:2,motivo:"18/11 — atraso — 2h"}],
+atestados:[{data:"18/11/2026",dias:1,status:"Finalizado"}],
+feriasSolic:[],faleRh:[],
+trilha:{cargo:"Auxiliar de Produção",integracao:{oQue:"A integração é o seu primeiro dia (e primeira semana) na empresa: você conhece a empresa, as regras, o setor, o uso do EPI e a segurança do trabalho, antes de começar sozinho na função.",quando:"No 1º dia de trabalho, antes de assumir a função. Dura 1 dia, com acompanhamento do gestor na primeira semana.",status:"Concluído"},
+itens:[
+{nome:"NR-06 EPI — uso correto do EPI",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Renovar até 14/02/2027",status:"Concluído"},
+{nome:"Segurança do Trabalho — básico",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Renovar até 20/12/2026",status:"Concluído"},
+{nome:"NR-12 Segurança em Máquinas",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir até 15/06/2027",status:"Pendente"},
+{nome:"Primeiros Socorros",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir até 30/03/2027",status:"Em andamento",progresso:30},
+{nome:"Operação de Máquinas da Produção",tipo:"Da função",obrigatorio:false,prazo:"Concluir até 15/01/2027",status:"Concluído"},
+{nome:"Qualidade na Produção",tipo:"Da função",obrigatorio:false,prazo:"Concluir até 28/02/2027",status:"Em andamento",progresso:25},
+{nome:"LGPD na prática",tipo:"Básico • Obrigatório",obrigatorio:true,prazo:"Renovar em 2027",status:"Concluído"},
+{nome:"Comunicação Assertiva",tipo:"Básico",obrigatorio:false,prazo:"Concluir até 30/04/2027",status:"Pendente"}]}},
+ func:[
+{nome:"Juliana Prado",area:"Operações/Produção",cargo:"Auxiliar de Produção",adm:"14/02/2023",sal:2650,equipe:"Operações/Produção"},
+{nome:"André Luiz",area:"Operações/Produção",cargo:"Gestor de Operações",adm:"03/03/2019",sal:10800,equipe:"Operações/Produção"},
+{nome:"Fernanda Lopes",area:"RH",cargo:"Analista de DP",adm:"10/06/2021",sal:6100,equipe:"RH"},
+{nome:"Ricardo Nunes",area:"Comercial/Vendas",cargo:"Vendedor",adm:"22/08/2022",sal:3900,equipe:"Comercial/Vendas"},
+{nome:"Camila Duarte",area:"Administrativo",cargo:"Assistente Financeiro",adm:"05/04/2023",sal:3700,equipe:"Administrativo"},
+{nome:"Bruno Alves",area:"Logística",cargo:"Motorista",adm:"17/09/2022",sal:3400,equipe:"Logística"},
+{nome:"Patrícia Melo",area:"Financeiro",cargo:"Analista Financeiro",adm:"08/11/2020",sal:7200,equipe:"Financeiro"},
+{nome:"Sofia Ramos",area:"Marketing",cargo:"Analista de Marketing",adm:"12/01/2024",sal:4100,equipe:"Marketing"},
+{nome:"Diego Farias",area:"Qualidade",cargo:"Inspetor de Qualidade",adm:"20/05/2022",sal:3800,equipe:"Qualidade"}],
+ desl:[
+{nome:"Marina Lopes",area:"Comercial/Vendas",tipo:"Pedido de demissão",data:"01/12/2026",status:"Em andamento"},
+{nome:"Otávio Reis",area:"Logística",tipo:"Sem justa causa",data:"15/11/2026",status:"Concluído"},
+{nome:"Lúcia Prado",area:"Administrativo",tipo:"Fim de contrato",data:"28/11/2026",status:"Concluído"}],
+ solicRh:[
+{tipo:"Alteração de cargo",func:"Juliana Prado",solic:"André Luiz (Gestor)",status:"Aprovado pelo RH"},
+{tipo:"Transferência de área",func:"Bruno Alves",solic:"Gestor de Logística",status:"Pendente no RH"},
+{tipo:"Advertência",func:"Ricardo Nunes",solic:"Gestora Comercial",status:"Pendente no RH"},
+{tipo:"Desligamento",func:"Marina Lopes",solic:"Gestora Comercial",status:"Aprovado pelo RH"}],
+ vagas:[
+{vaga:"Auxiliar de Produção",area:"Operações/Produção",qtd:2,sal:"R$ 2.600 – R$ 3.000",just:"Nova linha de produção",status:"Aprovada pela Direção"},
+{vaga:"Analista de RH",area:"RH",qtd:1,sal:"R$ 4.800 – R$ 5.800",just:"Reforço no RH",status:"Em análise no RH"},
+{vaga:"Vendedor",area:"Comercial/Vendas",qtd:1,sal:"R$ 3.200 + comissão",just:"Substituição de desligamento",status:"Aguardando Direção"},
+{vaga:"Motorista",area:"Logística",qtd:1,sal:"R$ 3.400 – R$ 3.900",just:"Ampliação da frota",status:"Solicitada pelo gestor"}],
+ curriculos:[
+{nome:"Larissa Mendes",email:"larissa.mendes@exemplo.com",fone:"(49) 97711-2233",cargo:"Analista de DP",area:"RH",escolaridade:"Superior completo em Administração",experiencia:"5 anos em DP: folha, eSocial e férias.",habilidades:"eSocial, Excel",salario:"R$ 5.500",vaga:"Analista de RH",status:"Entrevista"},
+{nome:"Bruno Cardoso",email:"bruno.cardoso@exemplo.com",fone:"(49) 97722-3344",cargo:"Auxiliar Administrativo",area:"Administrativo",escolaridade:"Superior cursando Administração",experiencia:"1 ano em rotinas administrativas.",habilidades:"Excel, atendimento",salario:"R$ 2.800",vaga:"Banco de talentos",status:"Em análise"},
+{nome:"Patrícia Nunes",email:"patricia.nunes@exemplo.com",fone:"(49) 97733-4455",cargo:"Técnica de Segurança do Trabalho",area:"RH",escolaridade:"Técnico em Segurança do Trabalho",experiencia:"3 anos em segurança do trabalho.",habilidades:"NR-35, NR-06",salario:"R$ 4.800",vaga:"Banco de talentos",status:"Novo"},
+{nome:"Gabriel Souza",email:"gabriel.souza@exemplo.com",fone:"(49) 97744-5566",cargo:"Operador de Produção",area:"Operações/Produção",escolaridade:"Ensino médio completo",experiencia:"2 anos em linha de produção.",habilidades:"Produção, qualidade",salario:"R$ 2.900",vaga:"Auxiliar de Produção",status:"Banco de talentos"},
+{nome:"Aline Ferreira",email:"aline.ferreira@exemplo.com",fone:"(49) 97755-6677",cargo:"Assistente de RH",area:"RH",escolaridade:"Superior completo em Gestão de RH",experiencia:"4 anos em recrutamento e admissão.",habilidades:"Recrutamento, admissão",salario:"R$ 4.000",vaga:"Analista de RH",status:"Aprovado"},
+{nome:"Rafael Duarte",email:"rafael.duarte@exemplo.com",fone:"(49) 97766-7788",cargo:"Analista Financeiro",area:"Financeiro",escolaridade:"Superior completo em Ciências Contábeis",experiencia:"3 anos em contas a pagar.",habilidades:"Contas a pagar",salario:"R$ 5.200",vaga:"Banco de talentos",status:"Reprovado"}],
+ aniv:[
+{dia:"04/12",nome:"André Luiz",area:"Operações/Produção",nota:"🎉 Hoje!"},
+{dia:"11/12",nome:"Juliana Prado",area:"Operações/Produção",nota:"🎂 Bolo no café da tarde"},
+{dia:"16/12",nome:"Bruno Alves",area:"Logística",nota:"🎂"},
+{dia:"21/12",nome:"Fernanda Lopes",area:"RH",nota:"🎂"},
+{dia:"29/12",nome:"Sofia Ramos",area:"Marketing",nota:"🎂"}],
+ tempo:[
+{nome:"André Luiz",area:"Operações/Produção",adm:"03/03/2019",anos:7,marco:"7 anos"},
+{nome:"Patrícia Melo",area:"Financeiro",adm:"08/11/2020",anos:6,marco:"—"},
+{nome:"Fernanda Lopes",area:"RH",adm:"10/06/2021",anos:5,marco:"⭐ 5 anos"},
+{nome:"Diego Farias",area:"Qualidade",adm:"20/05/2022",anos:4,marco:"—"},
+{nome:"Bruno Alves",area:"Logística",adm:"17/09/2022",anos:4,marco:"—"},
+{nome:"Ricardo Nunes",area:"Comercial/Vendas",adm:"22/08/2022",anos:4,marco:"—"},
+{nome:"Juliana Prado",area:"Operações/Produção",adm:"14/02/2023",anos:3,marco:"—"},
+{nome:"Camila Duarte",area:"Administrativo",adm:"05/04/2023",anos:3,marco:"—"},
+{nome:"Sofia Ramos",area:"Marketing",adm:"12/01/2024",anos:2,marco:"—"}],
+ epi:[
+{func:"Juliana Prado",area:"Operações/Produção",epi:"Protetor auricular",ca:"CA 12345",tam:"Único",entrega:"14/02/2026",troca:"—",ass:"✅ Assinado"},
+{func:"André Luiz",area:"Operações/Produção",epi:"Óculos de proteção",ca:"CA 56789",tam:"Único",entrega:"03/03/2026",troca:"—",ass:"✅ Assinado"},
+{func:"Bruno Alves",area:"Logística",epi:"Bota de segurança",ca:"CA 34567",tam:"41",entrega:"17/09/2026",troca:"Troca por desgaste ⚠️",ass:"✅ Assinado"},
+{func:"Diego Farias",area:"Qualidade",epi:"Luva de segurança",ca:"CA 23456",tam:"M",entrega:"20/05/2026",troca:"—",ass:"✅ Assinado"},
+{func:"Ricardo Nunes",area:"Comercial/Vendas",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"22/08/2026",troca:"—",ass:"✅ Assinado"}],
+ aso:[
+{func:"Juliana Prado",area:"Operações/Produção",tipo:"Periódico",exame:"14/02/2026",validade:"14/02/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"André Luiz",area:"Operações/Produção",tipo:"Periódico",exame:"03/03/2025",validade:"03/03/2026",medico:"Dr. Paulo Mendes",status:"Vencido"},
+{func:"Fernanda Lopes",area:"RH",tipo:"Periódico",exame:"10/06/2026",validade:"10/06/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Ricardo Nunes",area:"Comercial/Vendas",tipo:"Mudança de função",exame:"22/08/2026",validade:"22/08/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Camila Duarte",area:"Administrativo",tipo:"Admissional",exame:"05/04/2023",validade:"05/04/2026",medico:"Dr. Paulo Mendes",status:"Vencido"},
+{func:"Bruno Alves",area:"Logística",tipo:"Retorno ao trabalho",exame:"17/09/2026",validade:"17/09/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Patrícia Melo",area:"Financeiro",tipo:"Periódico",exame:"08/11/2025",validade:"08/11/2026",medico:"Dr. Paulo Mendes",status:"A vencer"},
+{func:"Sofia Ramos",area:"Marketing",tipo:"Periódico",exame:"12/01/2026",validade:"12/01/2027",medico:"Dra. Helena Costa",status:"Em dia"},
+{func:"Diego Farias",area:"Qualidade",tipo:"Periódico",exame:"20/05/2026",validade:"20/05/2027",medico:"Dra. Helena Costa",status:"Em dia"}],
+ trilhas:[
+{cargo:"Operador de Produção",itens:[["NR-35 Trabalho em Altura",100],["NR-06 EPI",100],["NR-12 Segurança em Máquinas",60],["Primeiros socorros",0]]},
+{cargo:"Gestor / Liderança",itens:[["Liderança humanizada",60],["Gestão de conflitos",100],["LGPD na prática",80],["Comunicação e feedback",100]]},
+{cargo:"Analista de DP / RH",itens:[["LGPD na prática",100],["eSocial na prática",40],["Atualização trabalhista",0]]}],
+ ponto:[{setor:"Operações/Produção",he:"98h",abs:"2,8%",saldo:"+24h"},{setor:"Administrativo",he:"32h",abs:"1,5%",saldo:"+8h"},{setor:"Comercial/Vendas",he:"54h",abs:"2,1%",saldo:"+14h"},{setor:"Logística",he:"61h",abs:"3,6%",saldo:"+6h"}],
+ contratos:[{prest:"Limpeza Horizonte",serv:"Limpeza",venc:"10/01/2027",status:"Ativo",area:"Operações/Produção"},{prest:"Contábil Horizonte",serv:"Contabilidade",venc:"30/06/2027",status:"Ativo",area:"Administrativo"},{prest:"Segurança Patrimonial",serv:"Vigilância",venc:"20/02/2027",status:"Ativo",area:"Administrativo"}],
+ treinamentos:[{nome:"NR-35 Trabalho em Altura",quem:"Operações/Produção",status:"Concluído"},{nome:"LGPD na prática",quem:"Todos",status:"Em andamento"},{nome:"Atendimento ao cliente",quem:"Comercial/Vendas",status:"Inscrições abertas"}],
+ org:[{nome:"Administrativo",desc:"RH e Financeiro (9)",subs:["RH","Financeiro","Administrativo"]},{nome:"Operações/Produção",desc:"(22 colaboradores)",subs:["Produção 1","Produção 2","Qualidade"]},{nome:"Comercial/Vendas",desc:"(12 colaboradores)",subs:["Vendas","Marketing","Pós-Venda"]}],
+ orgSecao:[{nome:"Direção",desc:"Diretor Geral (demo)",area:"Direção"},{nome:"RH",desc:"Gerente de RH • Analista de DP • Analista de RH",area:"RH"},{nome:"Operações/Produção",desc:"Gestor • 22 funcionários",area:"Operações/Produção"},{nome:"Comercial/Vendas",desc:"Gestora • 12 funcionários",area:"Comercial/Vendas"},{nome:"Administrativo",desc:"Coordenadora • 9 funcionários",area:"Administrativo"},{nome:"Logística",desc:"Gestor • 11 funcionários",area:"Logística"}]
+}
+};
+let empresa="sol";
+let FUNC=EMPRESAS.sol.func;
+let DESL=EMPRESAS.sol.desl;
+let SOLIC_RH=EMPRESAS.sol.solicRh;
+let VAGAS=EMPRESAS.sol.vagas;
+let CURRICULOS=EMPRESAS.sol.curriculos;
+let ANIV=EMPRESAS.sol.aniv;
+let TEMPO=EMPRESAS.sol.tempo;
+let EPI=EMPRESAS.sol.epi;
+let ASO=EMPRESAS.sol.aso;
+let TRILHAS=EMPRESAS.sol.trilhas;
+function EMP(){return EMPRESAS[empresa];}
+function EU(){return EMP().pessoas.func;}
+function SETOR_GESTOR(){return EMP().pessoas.gestorSetor;}
+const CHARTS={};
+function trocarEmpresa(){desligamentoAna=false;empresa=document.getElementById("empresa").value;const E=EMP();FUNC=E.func;DESL=E.desl;SOLIC_RH=E.solicRh;VAGAS=E.vagas;CURRICULOS=E.curriculos;ANIV=E.aniv;TEMPO=E.tempo;EPI=E.epi;ASO=E.aso;TRILHAS=E.trilhas;const P=E.pessoas;const op=document.querySelectorAll("#perfil option");op[1].textContent="RH — "+P.rh;op[2].textContent="Gestor — "+P.gestor+" ("+P.gestorSetor+")";op[3].textContent="Direção — "+P.direcao;op[4].textContent="Funcionário — "+P.func;render();renderASO();renderCV();atualizarGraficos();}
+function atualizarGraficos(){const E=EMP();const set=(id,labels,dados)=>{const c=CHARTS[id];if(!c)return;c.data.labels=labels;c.data.datasets[0].data=dados;c.update();};set("grafCustoDonut",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafCusto",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafHoras",E.horas.map(x=>x.setor),E.horas.map(x=>x.he));set("grafRot",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafFolha",["Jul","Ago","Set","Out","Nov"],E.folhaMes);set("grafFunil",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],E.funil);set("grafClima",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);set("grafRot2",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafClima2",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);}
+
 let perfil="admin";
-function mostrar(id,btn){document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});}
-function ir(modulo){const b=[...document.querySelectorAll("nav button")].find(x=>x.textContent.toLowerCase().includes(modulo));if(b)b.click();}
+let desligamentoAna=false;
+const BLOQ_FUNC=["organograma","admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios"];
+const BLOQ_GESTOR=["configuracoes","controle-acesso"];
+const BLOQ_RH=["consultoria"];
+function bloqueado(id){if(perfil==="funcionario")return BLOQ_FUNC.includes(id);if(perfil==="gestor")return BLOQ_GESTOR.includes(id);if(perfil==="rh")return BLOQ_RH.includes(id);return false;}
+const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aniversariantes","tempo","trilha","aso","beneficios","comunicados"];
+const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso"];
+function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
+function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
+function mostrar(id,btn){if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
+if(perfil==="funcionario"&&id==="entrevista"&&!temDesligamento()){alert("🔒 A entrevista de desligamento só aparece quando um desligamento for gerado para você.");return;}document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});}
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
+function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
 function statusTag(s){return s==="Entrevista"||s==="Aprovado"?"verde":s==="Novo"||s==="Em análise"?"amarelo":s==="Reprovado"?"rosa":"roxo";}
 function renderCV(){
 const el=document.getElementById("tabCV");if(!el)return;
 let lista=CURRICULOS;
-if(perfil==="gestor")lista=lista.filter(c=>c.area==="Operações");
+if(perfil==="gestor")lista=lista.filter(c=>c.area===SETOR_GESTOR());
 const busca=(document.getElementById("cvBusca").value||"").toLowerCase();
 const area=document.getElementById("cvFiltroArea").value;
 const status=document.getElementById("cvFiltroStatus").value;
@@ -577,15 +1111,99 @@ CURRICULOS.unshift({nome:nome,email:document.getElementById("cvEmail").value.tri
 document.getElementById("cvLgpd").checked=false;document.getElementById("cvVaga").value="";
 renderCV();alert("Demo: currículo de "+nome+" cadastrado no banco de talentos (só neste navegador).");
 }
-function verSalario(){return perfil==="admin"||perfil==="rh";}
+function asoTag(s){return s==="Em dia"||s==="Feito"?"verde":s==="A vencer"?"amarelo":"rosa";}
+function renderASO(){
+const el=document.getElementById("tabAso");if(!el)return;
+const ehFaso=perfil==="funcionario";
+["asoRegistro","asoFiltros","asoTabela","asoAlertasPainel"].forEach(id=>{const el2=document.getElementById(id);if(el2)el2.style.display=ehFaso?"none":"";});
+let lista=ASO;
+if(perfil==="funcionario")lista=lista.filter(a=>a.func===EU());
+if(perfil==="gestor")lista=lista.filter(a=>a.area===SETOR_GESTOR());
+const tipo=document.getElementById("asoFiltroTipo").value;
+const status=document.getElementById("asoFiltroStatus").value;
+const area=document.getElementById("asoFiltroArea").value;
+if(tipo)lista=lista.filter(a=>a.tipo===tipo);
+if(status)lista=lista.filter(a=>a.status===status);
+if(area)lista=lista.filter(a=>a.area===area);
+document.getElementById("asoSub").textContent=perfil==="funcionario"?"Seu ASO — só você vê os seus dados de saúde.":perfil==="gestor"?"ASOs da sua equipe ("+SETOR_GESTOR()+") — o RH vê todos e controla os vencimentos.":"ASOs de todos os funcionários (demo). O RH controla os vencimentos e agenda os exames.";
+const meu=ASO.find(a=>a.func===EU());
+const meuBox=document.getElementById("asoMeu");
+if(perfil==="funcionario"&&meu){const stAso=statusASO(meu);meuBox.innerHTML=`<div class="painel"><h3>🩺 Seu ASO — ${stAso.txt==="Em dia"?"✅ Em dia":stAso.txt==="Vencido"?"❌ Vencido":"⚠️ "+stAso.txt}</h3><ul><li><b>Tipo:</b> ${meu.tipo}</li><li><b>Exame:</b> ${meu.exame}</li><li><b>Validade:</b> ${meu.validade}</li><li><b>Médico:</b> ${meu.medico}</li><li><b>Status:</b> <span class="tag ${stAso.cls}">${stAso.txt}</span></li></ul><p style="margin-top:8px">${stAso.txt==="Em dia"?"Seu ASO está em dia, não precisa fazer nada agora. 🎉":"Procure o RH para agendar o seu exame. 📅"}</p><p style="font-size:13px;color:#666">Lembrete: depois da data de vencimento, você tem 30 dias para regularizar (fazer o novo exame). Só depois desses 30 dias o ASO fica vencido.</p></div>`;}else{meuBox.innerHTML="";}
+const escopoAso=perfil==="gestor"?ASO.filter(a=>a.area===SETOR_GESTOR()):ASO;
+const vencidos=escopoAso.filter(a=>a.status==="Vencido");
+const aVencer=escopoAso.filter(a=>a.status==="A vencer");
+document.getElementById("asoAlertas").textContent=vencidos.length||aVencer.length?`${vencidos.length?vencidos.map(a=>`${a.func} (vencido em ${a.validade})`).join("; ")+"; ":""}${aVencer.length?aVencer.map(a=>`${a.func} vence em ${a.validade}`).join("; "):""} — o RH agenda os exames (demo).`:"Nenhum ASO vencido ou a vencer no momento. 🎉";
+el.innerHTML=lista.length?lista.map(a=>`<tr><td>${a.func}</td><td>${a.area}</td><td>${a.tipo}</td><td>${a.exame}</td><td>${a.validade}</td><td>${a.medico}</td><td><span class="tag ${asoTag(a.status)}">${a.status}</span></td></tr>`).join(""):`<tr><td colspan="7">Nenhum ASO encontrado com esses filtros (demo).</td></tr>`;
+}
+function adicionarASO(){
+const func=document.getElementById("asoFunc").value.trim();
+if(!func){alert("Demo: preencha o nome do funcionário.");return;}
+const fmt=d=>d?d.split("-").reverse().join("/"):"—";
+ASO.unshift({func:func,area:(perfil==="gestor"?SETOR_GESTOR():"Operações/Produção"),tipo:document.getElementById("asoTipoForm").value,exame:fmt(document.getElementById("asoExame").value),validade:document.getElementById("asoTipoForm").value==="Demissional"?"—":fmt(document.getElementById("asoValidade").value),medico:document.getElementById("asoMedico").value.trim()||"—",status:document.getElementById("asoStatusForm").value});
+document.getElementById("asoFunc").value="";document.getElementById("asoMedico").value="";
+renderASO();alert("Demo: ASO de "+func+" registrado (só neste navegador).");
+}
+function verSalario(){return perfil==="admin"||perfil==="rh"||perfil==="direcao";}
 function render(){
-const info={admin:"Você vê tudo, com sigilo por perfil.",rh:"Você vê RH e folha. Sem ver salário de outros gestores fora do seu escopo.",gestor:"Você vê só a sua equipe (Operações). Não vê salário de gestor de outra área.",funcionario:"Você vê só os seus dados. Não vê folha de ninguém."};
+const P=EMP().pessoas;
+const primeiro=n=>n.split(" ")[0];
+const info={admin:"Você vê tudo, com sigilo por perfil.",rh:"Você vê tudo, como o RH.",gestor:"Você vê só a sua equipe ("+P.gestorSetor+"). Não vê salário de gestor de outra área.",direcao:"Você vê tudo, como a Direção.",funcionario:"Você vê só os seus dados. Não vê folha de ninguém."};
 document.getElementById("perfilInfo").textContent=info[perfil];
-const saud={admin:"Olá, Samara! 👋",rh:"Olá, Patrícia! 👋",gestor:"Olá, Marcos! 👋",funcionario:"Olá, Ana! 👋"};
+const saud={admin:"Olá, Samara! 👋",rh:"Olá, "+primeiro(P.rh)+"! 👋",gestor:"Olá, "+primeiro(P.gestor)+"! 👋",direcao:"Olá, Diretoria! 👋",funcionario:"Olá, "+primeiro(P.func)+"! 👋"};
 document.getElementById("saudacao").textContent=saud[perfil];
-const kpiFolha=document.getElementById("kpiFolhaValor");if(kpiFolha)kpiFolha.textContent=verSalario()?"R$ 412.000,00":"🔒 Sigilo";
+document.getElementById("logoNome").textContent=EMP().emoji+" "+EMP().nome;
+document.getElementById("badgeEmpresa").textContent="✨ DADOS DEMONSTRATIVOS — empresa fictícia “"+EMP().nome+"” • "+EMP().total+" funcionários";
+const ehFunc=perfil==="funcionario";
+// colaborador: sem seletores no topo — login automático, empresa e perfil já definidos
+const perfilBox=document.querySelector(".perfil");if(perfilBox)perfilBox.style.display=ehFunc?"none":"";
+// menu: colaborador só vê os botões do próprio perfil
+document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
+// painel geral: colaborador não vê KPIs, organograma, custos, indicadores nem gráficos da empresa
+const toggle=(id,show)=>{const el=document.getElementById(id);if(el)el.style.display=show?"":"none";};
+toggle("kpisGerais",!ehFunc);toggle("dashGeral",!ehFunc);toggle("dash3Geral",!ehFunc);toggle("dashComunicados",!ehFunc);toggle("graficosGerais",!ehFunc);toggle("painelVencimentos",!ehFunc);
+toggle("acessoColaborador",ehFunc);
+toggle("meuPerfilDetalhe",ehFunc);toggle("meuPonto",ehFunc);toggle("treinamentosDisponiveis",ehFunc);toggle("enviarContrato",ehFunc);
+toggle("feriasFunc",ehFunc);toggle("solicGeral",!ehFunc);toggle("docsFunc",ehFunc);toggle("faleRhFunc",ehFunc);toggle("minhaTrilha",ehFunc);
+toggle("tabelaPonto",!ehFunc);
+// feedback: colaborador vê a avaliação recebida; gestor/RH/Admin veem o formulário de avaliação
+const ag=document.getElementById("avaliacaoGestor");
+if(ag){document.getElementById("avaliacaoRecebida").style.display=ehFunc?"block":"none";document.getElementById("avaliacaoForm").style.display=ehFunc?"none":"block";}
+const avEu=EMP().eu.avaliacao;
+if(avEu){document.getElementById("avGestorTxt").innerHTML=`⭐ <b>Sua avaliação de desempenho: nota ${avEu.nota} / 10</b> • ${avEu.periodo} • avaliador: ${avEu.avaliador} (gestor de ${SETOR_GESTOR()})<br>O seu gestor avalia você nestes pontos (demo):`;document.getElementById("avGestorQuote").innerHTML=`<i>“${primeiro(EMP().eu.nome)} é organizada e cumpre os prazos. Pode melhorar a comunicação com a equipe.” — ${EMP().eu.gestor}</i>`;}
+else{document.getElementById("avGestorTxt").innerHTML=`⭐ <b>Você ainda não tem avaliação de desempenho.</b> A primeira avaliação acontece depois do período de experiência. 🙂`;document.getElementById("avGestorQuote").innerHTML=`<i>Assim que o seu gestor avaliar você, a nota aparece aqui.</i>`;}
+const ehGestor=perfil==="gestor";
+// Direção, RH e Admin veem tudo; gestor só a própria área (Operações)
+toggle("cardCustos",!ehGestor&&!ehFunc);
+toggle("cardIndicadores",!ehGestor&&!ehFunc);
+toggle("graficosGerais",!ehGestor&&!ehFunc);
+toggle("painelVencimentos",!ehGestor&&!ehFunc);
+toggle("resumoGestor",ehGestor);
+// KPIs do gestor: só números da equipe dele
+if(ehGestor){const eq=EMP().equipe;document.getElementById("kpiColabRotulo").textContent="Colaboradores da equipe";document.getElementById("kpiColab").textContent=eq.total;document.getElementById("kpiFolhaRotulo").textContent="Custo da folha";document.getElementById("kpiFolhaValor").textContent="🔒 Sigilo";document.getElementById("kpiContratRotulo").textContent="Novas contratações (equipe)";document.getElementById("kpiContrat").textContent=eq.contrat;document.getElementById("kpiDeslRotulo").textContent="Desligamentos (equipe)";document.getElementById("kpiDesl").textContent=eq.desl;}
+else{document.getElementById("kpiColabRotulo").textContent="Total de Colaboradores";document.getElementById("kpiColab").textContent=EMP().total;document.getElementById("kpiContratRotulo").textContent="Novas Contratações";document.getElementById("kpiContrat").textContent=EMP().contrat;document.getElementById("kpiDeslRotulo").textContent="Desligamentos";document.getElementById("kpiDesl").textContent=EMP().desl;}
+// Meu Portal mostra a pessoa do perfil escolhido
+const eu=EMP().eu;
+const portalDados={admin:["Samara Dal Piva","Dona / Gestão","Matrícula: Admin","👩‍💼"],rh:[P.rh,"Analista de DP","Matrícula: 2048","👩"],gestor:[P.gestor,"Gestor de Operações","Matrícula: 1022","👨‍💼"],direcao:[P.direcao,"Direção","Matrícula: 1001","👩‍💼"],funcionario:[eu.nome,eu.cargo,"Matrícula: "+eu.matricula,"👩"]};
+document.getElementById("mpNome").textContent=eu.nome;document.getElementById("mpCargo").textContent=eu.cargo;document.getElementById("mpMatricula").textContent="Matrícula: "+eu.matricula;
+document.getElementById("mpSetor").textContent="Setor: "+eu.area+" • Função: "+eu.cargo;
+document.getElementById("mpAdmissao").innerHTML="Admitida em "+eu.adm+" • <b>"+tempoEmpresaTxt(eu.adm)+"</b>";
+const av=eu.avaliacao;const mpAv=document.getElementById("mpAvaliacao");if(mpAv&&av)mpAv.innerHTML=`⭐ <b>Minha avaliação de desempenho:</b> nota <b>${av.nota} / 10</b> • ${av.periodo} • avaliador: ${av.avaliador}`;else if(mpAv)mpAv.innerHTML=`⭐ <b>Você ainda não tem avaliação de desempenho.</b> A primeira acontece depois do período de experiência. 🙂`;
+const dc=eu.disc;const mpDc=document.getElementById("mpDiscResumo");if(mpDc&&dc)mpDc.innerHTML=`🎯 <b>Meu perfil DISC:</b> ${dc.predominante} — ${dc.tracos} <span style="color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('funcionarios')">Ver ficha →</span>`;
+const ln=document.getElementById("loginAutoNome");if(ln)ln.textContent=eu.nome;
+if(ehFunc&&document.getElementById("painel").classList.contains("ativa")){document.getElementById("painel").classList.remove("ativa");document.getElementById("meuPainel").classList.add("ativa");}
+if(!ehFunc&&document.getElementById("meuPainel").classList.contains("ativa")){document.getElementById("meuPainel").classList.remove("ativa");document.getElementById("painel").classList.add("ativa");}
+const ativa=document.querySelector("section.ativa");
+if(ativa&&bloqueado(ativa.id)){mostrar(perfil==="funcionario"?"meuPainel":"painel");}
+if(ehFunc){
+document.getElementById("meuPerfilDetalhe").innerHTML=`<h3>👤 Meu Perfil — ${eu.nome}</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="avatar" style="width:96px;height:96px;font-size:52px">${eu.foto?`<img src="${eu.foto}" alt="Foto" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:"🤳"}</div><div><b>${eu.nome}</b> — ${eu.cargo}<br>Matrícula: ${eu.matricula} • Setor: ${eu.area} • Função: ${eu.cargo} • Gestor: ${eu.gestor}<br>Admissão: ${eu.adm} • <b>Tempo de empresa: ${tempoEmpresaTxt(eu.adm)}</b> 🏅</div></div><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin-top:12px"><b>🎯 Meu perfil DISC — ${eu.disc.predominante}</b> <span class="tag roxo">Exemplo fictício (demo)</span><ul style="margin-top:6px"><li><b>Traços principais:</b> ${eu.disc.tracos}</li><li><b>Como eu me comunico:</b> ${eu.disc.comunica}</li><li><b>Como eu trabalho melhor:</b> ${eu.disc.trabalhaMelhor}</li><li><b>Ponto de atenção:</b> ${eu.disc.atencao}</li></ul><p style="font-size:13px;color:#666">Ficha simples do DISC feito na admissão, antes do acesso ao portal. Sem relatório longo — só o resumo para você (e para o seu gestor) entender o seu jeito de trabalhar.</p></div><ul style="margin-top:12px"><li>🤳 <b>Foto selfie na contratação:</b> enviada em ${eu.adm} ✅ (fica no seu cadastro)</li><li>🏠 <b>Endereço:</b> ${eu.endereco}</li><li>📄 <b>Meus documentos:</b> Contrato de trabalho ✅ • RG ✅ • CPF ✅ • CTPS digital ✅ • Certidão de nascimento dos dependentes ✅</li><li>🏖️ <b>Férias:</b> ${eu.ferias} • próxima: ${eu.feriasProx}</li><li>⏰ <b>Horas extras:</b> ${eu.he} neste mês • <b>no ano (2026): ${somaMensal(eu.heMensal,"he")}h</b></li><li>🕐 <b>Horas falta:</b> ${eu.falta} neste mês • <b>no ano (2026): ${somaMensal(eu.faltaMensal,"falta")}h</b></li><li>⚖️ <b>Saldo de horas:</b> ${eu.saldo} (banco de horas)</li><li>⭐ <b>Avaliação de desempenho:</b> ${eu.avaliacao?`nota ${eu.avaliacao.nota} / 10 • ${eu.avaliacao.periodo} • avaliador: ${eu.avaliacao.avaliador}`:"ainda sem avaliação — a primeira acontece depois da experiência 🙂"}</li></ul><button class="acao" onclick="alert('Demo: na versão real, aqui você atualiza endereço e documentos.')">✏️ Atualizar meus dados</button>`;
+document.getElementById("meuPonto").innerHTML=`<h3>⏰ Meu ponto — ${eu.nome}</h3><ul><li>⏰ <b>Minhas horas extras:</b> ${eu.he} neste mês • <b>${somaMensal(eu.heMensal,"he")}h no ano (2026)</b></li><li>🕐 <b>Minhas horas falta:</b> ${eu.falta} neste mês • <b>${somaMensal(eu.faltaMensal,"falta")}h no ano (2026)</b></li><li>⚖️ <b>Meu saldo de horas:</b> ${eu.saldo} (banco de horas)</li><li>📅 <b>Jornada:</b> segunda a sexta, 8h às 17h • intervalo 12h às 13h</li></ul><p style="margin-top:8px">Detalhe por mês no seu <b>Meu Painel</b> (Início), nos cartões de horas extras e horas falta. 🔒 Só os seus números.</p>`;
+document.getElementById("acessoColaborador").innerHTML=`<h3>👤 Acesso do colaborador — só os seus dados 🔒</h3><p>Como funcionário, você vê <b>só o seu perfil</b>. Você <b>não vê</b> dados de outros funcionários, a folha de ninguém, salários de gestores, indicadores da empresa nem contratos de outras pessoas.</p><ul><li>🏖️ <b>Minhas férias</b> — ${eu.ferias}</li><li>⏰ <b>Minhas horas extras</b> — ${eu.he} neste mês</li><li>🕐 <b>Minhas horas falta</b> — ${eu.falta} em novembro/2026</li><li>🎓 <b>Treinamentos disponíveis</b> — inscreva-se nos cursos</li><li>🏅 <b>Meu tempo de empresa</b> — ${eu.anos} anos (desde ${eu.adm})</li><li>🎂 <b>Aniversários</b> — aniversariantes do mês</li><li>💰 <b>Meus holerites</b> — só os seus</li><li>🧾 <b>Meu Imposto de Renda</b> — sua declaração 2026</li><li>🩺 <b>Enviar atestado</b> — foto do atestado para o RH</li><li>📅 <b>Solicitar folga</b> — folga, férias e hora extra</li><li>✍️ <b>Enviar contrato assinado</b> — anexe o contrato assinado</li><li>📄 <b>Meus documentos</b> — contrato, RG, CTPS e outros</li><li>🏠 <b>Meu endereço</b> — no seu perfil</li><li>🤳 <b>Minha foto selfie</b> — enviada na contratação</li><li>🎤 <b>Entrevista de desligamento</b> — só aparece se o seu desligamento for gerado</li><li>💬 <b>Feedback</b> — envie feedback e veja a avaliação do seu gestor</li></ul>`;
+}
+if(ehGestor){const eq2=EMP().equipe;document.getElementById("resumoGestor").innerHTML=`<h3>👨‍💼 Resumo da sua equipe — ${SETOR_GESTOR()} 🔒</h3><p>Você vê <b>só a sua área (${SETOR_GESTOR()})</b>. Você <b>não vê</b> outras áreas, salários de outros gestores, a folha da empresa nem indicadores de outras áreas.</p><ul><li>👥 <b>Equipe:</b> ${eq2.total} colaboradores</li><li>⏰ <b>Horas extras da equipe:</b> ${eq2.he} neste mês</li><li>📉 <b>Absenteísmo da equipe:</b> ${eq2.abs}</li><li>🔄 <b>Rotatividade da equipe:</b> ${eq2.rot}</li><li>🚪 <b>Desligamentos da equipe:</b> ${eq2.desl} em andamento</li><li>💬 <b>Clima da equipe:</b> ${eq2.clima}</li></ul>`;}
+const pd=portalDados[perfil];document.getElementById("portalNome").textContent=pd[0];document.getElementById("portalCargo").textContent=pd[1];document.getElementById("portalMatricula").textContent=pd[2];document.getElementById("portalAvatar").textContent=pd[3];
+const kpiFolha=document.getElementById("kpiFolhaValor");if(kpiFolha)kpiFolha.textContent=verSalario()?"R$ "+EMP().folha.toLocaleString("pt-BR")+",00":"🔒 Sigilo";
 // cartões
-const total=87, folha=412000;
+const total=EMP().total, folha=EMP().folha;
 const cartoes=[
 {emoji:"👥",t:"Funcionários",n:total,d:"87 ativos • 200 é o limite do plano",c:"#a98a7d",m:"funcionários"},
 {emoji:"💰",t:"Folha do mês",n:verSalario()?"R$ 412 mil":"🔒 Sigilo",d:verSalario()?"Competência nov/2026":"Só Admin / RH veem a folha",c:"#c98f7a",m:"folha"},
@@ -605,55 +1223,401 @@ const cartoes=[
 {emoji:"🎂",t:"Aniversariantes",n:"5",d:"Em dezembro • 1 hoje!",c:"#c98f7a",m:"aniversariantes"},
 {emoji:"🏅",t:"Tempo de empresa",n:"2",d:"Com 5 anos em 2026",c:"#d9b98a",m:"tempo"},
 {emoji:"🦺",t:"Fichas de EPI",n:"6",d:"2 alertas de troca/vencimento",c:"#8fa98a",m:"epi"},
+{emoji:"🏥",t:"ASO — Saúde Ocupacional",n:"2 vencidos",d:"2 a vencer • 4 em dia • 1 demissional",c:"#8fa98a",m:"aso"},
 {emoji:"🛤️",t:"Trilha de treinamentos",n:"3 trilhas",d:"NRs obrigatórias em dia",c:"#a98a7d",m:"trilha"}];
+if(ehFunc){cartoes.length=0;cartoes.push(
+{emoji:"🏖️",t:"Minhas férias",n:"12 dias",d:"Saldo • próximas em jan/2027",c:"#c98f7a",m:"solicitacoes"},
+{emoji:"⏰",t:"Minhas horas extras",n:"18h",d:"Neste mês • saldo +6h",c:"#d9a679",m:"ponto"},
+{emoji:"🕐",t:"Minhas horas falta",n:"4h",d:"Nov/2026 • justificadas",c:"#b09a7a",m:"ponto"},
+{emoji:"💰",t:"Meu holerite",n:"Nov/2026",d:"Só o seu • baixar",c:"#a98a7d",m:"folha"},
+{emoji:"🧾",t:"Meu Imposto de Renda",n:"2026",d:"Sua declaração",c:"#8fa98a",m:"folha"},
+{emoji:"🎓",t:"Treinamentos disponíveis",n:"4",d:"Inscreva-se nos cursos",c:"#c98f7a",m:"treinamentos"},
+{emoji:"🏅",t:"Meu tempo de empresa",n:"4 anos",d:"Desde 12/03/2022",c:"#d9b98a",m:"tempo"},
+{emoji:"🎂",t:"Aniversariantes",n:"5",d:"Em dezembro • 1 hoje!",c:"#c98f7a",m:"aniversariantes"},
+{emoji:"💬",t:"Feedback",n:"8,4 / 10",d:"Veja a avaliação do seu gestor",c:"#c98f7a",m:"feedback"},
+{emoji:"📅",t:"Minhas solicitações",n:"1 aprovada",d:"Folga, férias e hora extra",c:"#d9a679",m:"solicitacoes"},
+{emoji:"🩺",t:"Enviar atestado",n:"Enviar",d:"Foto do atestado para o RH",c:"#a98a7d",m:"atestados"},
+{emoji:"✍️",t:"Enviar contrato assinado",n:"Enviar",d:"Anexe o contrato assinado",c:"#b09a7d",m:"assinaturas"});}
+if(ehFunc){const euC=EMP().eu;cartoes[0].n=euC.ferias.replace(" de saldo","");cartoes[1].n=euC.he;cartoes[2].n=euC.falta;cartoes[6].n=euC.anos+" anos";cartoes[7].n=ANIV.length;cartoes[8].n=EMP().climaGeral;}
+if(ehGestor){cartoes.length=0;cartoes.push(
+{emoji:"👥",t:"Minha equipe",n:"32",d:"Operações • só a sua área",c:"#a98a7d",m:"funcionarios"},
+{emoji:"⏰",t:"Horas extras da equipe",n:"142h",d:"No mês • Operações",c:"#d9a679",m:"ponto"},
+{emoji:"📉",t:"Absenteísmo da equipe",n:"3,1%",d:"Média de Operações",c:"#b09a7a",m:"ponto"},
+{emoji:"🔄",t:"Rotatividade da equipe",n:"1,2%",d:"No trimestre",c:"#8fa98a",m:"funcionarios"},
+{emoji:"🚪",t:"Desligamentos da equipe",n:"1",d:"Em andamento",c:"#b5654a",m:"desligamentos"},
+{emoji:"📨",t:"Solicitações ao RH",n:"2",d:"Feitas por você",c:"#b09a7a",m:"solic-rh"},
+{emoji:"📢",t:"Vagas da minha área",n:"1",d:"Operador de Produção",c:"#d9a679",m:"vagas"},
+{emoji:"🦺",t:"EPIs da equipe",n:"6",d:"2 alertas",c:"#8fa98a",m:"epi"},
+{emoji:"🏥",t:"ASOs da equipe",n:"Em dia",d:"Vencimentos controlados",c:"#c98f7a",m:"aso"},
+{emoji:"🎓",t:"Treinamentos da equipe",n:"3",d:"Trilhas em andamento",c:"#a98a7d",m:"trilha"},
+{emoji:"💬",t:"Feedback da equipe",n:"8,1 / 10",d:"Clima de Operações",c:"#c98f7a",m:"feedback"},
+{emoji:"🎂",t:"Aniversariantes da equipe",n:"3",d:"Em dezembro",c:"#c98f7a",m:"aniversariantes"});}
+if(ehGestor){const eqC=EMP().equipe;cartoes[0].n=eqC.total;cartoes[1].n=eqC.he;cartoes[2].n=eqC.abs;cartoes[3].n=eqC.rot;cartoes[4].n=eqC.desl;cartoes[6].n=VAGAS.filter(v=>v.area===SETOR_GESTOR()).length;cartoes[7].n=EPI.filter(e=>e.area===SETOR_GESTOR()).length;cartoes[10].n=eqC.clima;cartoes[11].n=ANIV.filter(a=>a.area===SETOR_GESTOR()).length;}
+if(!ehFunc&&!ehGestor){const E2=EMP();cartoes[0].n=E2.total;cartoes[0].d=E2.total+" ativos • 200 é o limite do plano";cartoes[1].n="R$ "+Math.round(E2.folha/1000)+" mil";cartoes[2].n=E2.horas.reduce((a,b)=>a+b.he,0)+"h";cartoes[3].n=(E2.horas.reduce((a,b)=>a+b.abs,0)/E2.horas.length).toFixed(1).replace(".",",")+"%";cartoes[4].n=E2.rot[3].toString().replace(".",",")+"%";cartoes[6].n=E2.feedbacks;cartoes[6].d="Clima geral "+E2.climaGeral;cartoes[7].n=E2.treinamentos.length;cartoes[9].n=SOLIC_RH.length;cartoes[10].n=E2.desl;cartoes[12].n=SOLIC_RH.length;cartoes[13].n=VAGAS.length;cartoes[14].n=CURRICULOS.length;cartoes[15].n=ANIV.length;cartoes[16].n=TEMPO.filter(x=>x.anos>=5).length;cartoes[17].n=EPI.length;cartoes[18].n=TRILHAS.length+" trilhas";}
 document.getElementById("cartoes").innerHTML=cartoes.map(c=>`<div class="cartao" style="border-top-color:${c.c}" onclick="ir('${c.m}')"><div class="emoji">${c.emoji}</div><h3>${c.t}</h3><div class="numero" style="color:${c.c}">${c.n}</div><p>${c.d}</p></div>`).join("");
 // funcionários filtrados
 let lista=FUNC;
-if(perfil==="gestor")lista=FUNC.filter(f=>f.equipe==="Operações");
-if(perfil==="funcionario")lista=FUNC.filter(f=>f.nome==="Ana Souza");
-document.getElementById("funcSub").textContent=perfil==="gestor"?"Sua equipe: Operações (sigilo: você não vê outras áreas).":perfil==="funcionario"?"Seus dados — você não vê os dados de outros funcionários.":"Todos os funcionários (demo).";
-document.getElementById("tabFunc").innerHTML=lista.map(f=>`<tr><td>${f.nome}</td><td>${f.area}</td><td>${f.cargo}</td><td>${f.adm}</td><td class="so-rh">${verSalario()?"R$ "+f.sal.toLocaleString("pt-BR"):"🔒"}</td></tr>`).join("");
+if(perfil==="gestor")lista=FUNC.filter(f=>f.equipe===SETOR_GESTOR());
+if(perfil==="funcionario")lista=FUNC.filter(f=>f.nome===EU());
+document.getElementById("funcSub").textContent=perfil==="gestor"?"Sua equipe: "+SETOR_GESTOR()+" (sigilo: você não vê outras áreas).":perfil==="funcionario"?"Seus dados — você não vê os dados de outros funcionários.":"Todos os funcionários (demo).";
+document.getElementById("tabFunc").innerHTML=lista.map(f=>`<tr><td>${f.nome}</td><td>${f.area}</td><td>${f.cargo}</td><td>${f.adm}</td><td class="so-rh">${verSalario()?(f.sal==null?"—":"R$ "+f.sal.toLocaleString("pt-BR")):"🔒"}</td></tr>`).join("");
 // folha
-document.getElementById("folhaSub").textContent=verSalario()?"Visível só para Admin e RH.":"🔒 A folha é sigilosa. Só Admin e RH veem estes dados.";
-document.getElementById("folhaConteudo").innerHTML=verSalario()?`<table><thead><tr><th>Funcionário</th><th>Holerite</th><th>Férias</th><th>IR</th></tr></thead><tbody>${lista.map(f=>`<tr><td>${f.nome}</td><td><a href="#" onclick="alert('Demo: holerite de ${f.nome} (fictício).');return false">Baixar holerite</a></td><td>30 dias • saldo 12 dias</td><td>Declaração 2026</td></tr>`).join("")}</tbody></table><p style="margin-top:12px">Lançamentos e conexão com a contabilidade: na versão real, a folha é classificada e liberada aqui, por perfil.</p>`:(perfil==="funcionario"?`<div class="painel"><h3>Seus documentos</h3><ul><li>Holerite de novembro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a></li><li>Férias: 12 dias de saldo</li><li>Declaração de IR 2026</li><li>Suas horas extras: 18h • saldo: +6h</li></ul></div>`:`<div class="painel"><h3>Indicadores (sem detalhe por pessoa)</h3><ul><li>Folha total: 🔒 sigilosa</li><li>Absenteísmo da sua equipe: 3,1%</li><li>Rotatividade da sua equipe: 1,2%</li><li>Contratos assinados: 3</li></ul></div>`);
+document.getElementById("folhaSub").textContent=verSalario()?"Visível só para Admin, RH e Direção.":"🔒 A folha é sigilosa. Só Admin, RH e Direção veem estes dados.";
+document.getElementById("folhaConteudo").innerHTML=verSalario()?`<table><thead><tr><th>Funcionário</th><th>Holerite</th><th>Férias</th><th>IR</th></tr></thead><tbody>${lista.map(f=>`<tr><td>${f.nome}</td><td><a href="#" onclick="alert('Demo: holerite de ${f.nome} (fictício).');return false">Baixar holerite</a></td><td>30 dias • saldo 12 dias</td><td>Declaração 2026</td></tr>`).join("")}</tbody></table><p style="margin-top:12px">Lançamentos e conexão com a contabilidade: na versão real, a folha é classificada e liberada aqui, por perfil.</p>`:(perfil==="funcionario"?`<div class="painel"><h3>Seus documentos</h3><ul><li>Holerite de novembro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a></li><li>Férias: ${EMP().eu.ferias}</li><li>Declaração de IR 2026</li><li>Suas horas extras: ${EMP().eu.he} • saldo: ${EMP().eu.saldo}</li><li>Suas horas falta: ${EMP().eu.falta} em novembro/2026 (justificadas)</li><li>Seus holerites: novembro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a> • outubro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a> • setembro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a></li><li>Sua declaração de Imposto de Renda 2026 — <a href="#" onclick="alert('Demo');return false">baixar</a></li><li>Seus benefícios: ${EMP().eu.beneficios}</li></ul></div>`:`<div class="painel"><h3>Indicadores (sem detalhe por pessoa)</h3><ul><li>Folha total: 🔒 sigilosa</li><li>Absenteísmo da sua equipe: 3,1%</li><li>Rotatividade da sua equipe: 1,2%</li><li>Contratos assinados: 3</li></ul></div>`);
 // desligamentos
-document.getElementById("tabDesl").innerHTML=DESL.map(d=>`<tr><td>${d.nome}</td><td>${d.area}</td><td>${d.tipo}</td><td>${d.data}</td><td><span class="tag ${d.status==="Concluído"?"verde":d.status==="Em andamento"?"amarelo":"rosa"}">${d.status}</span></td></tr>`).join("");
+document.getElementById("tabDesl").innerHTML=(ehGestor?DESL.filter(d=>d.area===SETOR_GESTOR()):ehFunc?DESL.filter(d=>d.nome===EU()):DESL).map(d=>`<tr><td>${d.nome}</td><td>${d.area}</td><td>${d.tipo}</td><td>${d.data}</td><td><span class="tag ${d.status==="Concluído"?"verde":d.status==="Em andamento"?"amarelo":"rosa"}">${d.status}</span></td></tr>`).join("");
 // entrevista de desligamento - só RH/Admin
-const podeRH=perfil==="admin"||perfil==="rh";
-document.getElementById("entSub").textContent=podeRH?"Respostas sigilosas — só RH e Admin veem. Os dados são fictícios (demo).":"🔒 As entrevistas de desligamento são sigilosas. Só RH e Admin veem estes dados.";
-document.getElementById("entConteudo").innerHTML=podeRH?`<table><thead><tr><th>Funcionário</th><th>Motivo da saída</th><th>Liderança</th><th>Clima</th><th>Sugestão</th></tr></thead><tbody>
-<tr><td>Camila Duarte</td><td>Outra oportunidade</td><td>8/10</td><td>7/10</td><td>“Mais feedback do gestor.”</td></tr>
-<tr><td>Paulo Henrique</td><td>Fim de contrato</td><td>9/10</td><td>8/10</td><td>“Manter os treinamentos.”</td></tr>
+const podeRH=perfil==="admin"||perfil==="rh"||perfil==="direcao";
+const temDeslAna=desligamentoAna||DESL.some(d=>d.nome===EU());
+document.getElementById("entSub").textContent=podeRH?"Respostas sigilosas — só RH, Admin e Direção veem. Os dados são fictícios (demo).":(ehFunc&&temDeslAna)?"Um desligamento foi gerado para você — responda a sua entrevista de desligamento abaixo.":ehFunc?"A entrevista de desligamento só aparece para você quando um desligamento for gerado para você. No momento, nenhum desligamento foi gerado para você.":"🔒 As entrevistas de desligamento são sigilosas. Só RH, Admin e Direção veem estes dados.";
+let entHtml="";
+if(podeRH){entHtml=`<table><thead><tr><th>Funcionário</th><th>Motivo da saída</th><th>Liderança</th><th>Clima</th><th>Sugestão</th></tr></thead><tbody>
+${DESL.slice(0,2).map(d=>`<tr><td>${d.nome}</td><td>${d.tipo}</td><td>8/10</td><td>7/10</td><td>“Mais feedback do gestor.”</td></tr>`).join("")}
 </tbody></table>
 <div class="painel"><h3>📝 Nova entrevista de desligamento (demo)</h3>
 <input placeholder="Funcionário"><select><option>Motivo da saída: outra oportunidade</option><option>Motivo da saída: salário</option><option>Motivo da saída: clima</option><option>Motivo da saída: mudança de cidade</option><option>Motivo da saída: fim de contrato</option></select>
 <input placeholder="Avaliação da liderança (0 a 10)" type="number" min="0" max="10"><input placeholder="Avaliação do clima (0 a 10)" type="number" min="0" max="10"><textarea rows="2" placeholder="Sugestões do funcionário..."></textarea>
-<button class="acao" onclick="alert('Demo: entrevista registrada localmente, só RH/Admin veem.')">Salvar entrevista</button></div>`:`<div class="painel"><h3>🔒 Conteúdo sigiloso</h3><p>Troque o perfil no topo para RH ou Admin para ver as entrevistas (demo).</p></div>`;
+<button class="acao" onclick="alert('Demo: entrevista registrada localmente, só RH/Admin veem.')">Salvar entrevista</button></div>
+<div class="painel" id="simPanel"><h3>🧪 Simulação (demo)</h3><p>Para testar a visão do colaborador: gere um desligamento para o funcionário e depois troque o perfil no topo para <b>Funcionário</b>.</p><button class="acao" onclick="simularDesligamentoAna()">Gerar desligamento (demo)</button></div>`;}
+else if(ehFunc&&temDeslAna){entHtml=`<div class="painel"><h3>🎤 Sua entrevista de desligamento — ${EU()}</h3><p>Um desligamento foi gerado para você. Responda a entrevista abaixo — só o RH vê as suas respostas (demo).</p><label>Motivo da saída</label><select><option>Outra oportunidade</option><option>Salário</option><option>Clima</option><option>Mudança de cidade</option><option>Fim de contrato</option></select><label>Avaliação da liderança (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10"><label>Avaliação do clima (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10"><textarea rows="2" placeholder="Sugestões..."></textarea><button class="acao" onclick="alert('Demo: sua entrevista foi enviada ao RH.')">Enviar minha entrevista</button></div>`;}
+else if(ehFunc){entHtml=`<div class="painel"><h3>🔒 Entrevista de desligamento</h3><p>Nenhum desligamento foi gerado para você, por isso a entrevista não está disponível. Ela só aparece aqui quando o RH gerar o seu desligamento.</p></div>`;}
+else{entHtml=`<div class="painel"><h3>🔒 Conteúdo sigiloso</h3><p>Troque o perfil no topo para RH, Admin ou Direção para ver as entrevistas (demo).</p></div>`;}
+document.getElementById("entConteudo").innerHTML=entHtml;
+const sp=document.getElementById("simPanel");if(sp)sp.innerHTML=`<h3>🧪 Simulação (demo)</h3><p>Para testar a visão do colaborador: gere um desligamento para ${EU()} e depois troque o perfil no topo para <b>Funcionário — ${EU()}</b>.</p><button class="acao" onclick="simularDesligamentoAna()">Gerar desligamento de ${EU()} (demo)</button>`;
+
 // solicitações ao RH
-document.getElementById("tabSolicRh").innerHTML=SOLIC_RH.map(s=>`<tr><td>${s.tipo}</td><td>${s.func}</td><td>${s.solic}</td><td><span class="tag ${s.status.includes("Aprovado")?"verde":"amarelo"}">${s.status}</span></td></tr>`).join("");
+const areaDe=n=>{const f=FUNC.find(x=>x.nome===n);return f?f.area:"";};
+document.getElementById("tabSolicRh").innerHTML=(ehGestor?SOLIC_RH.filter(s=>areaDe(s.func)===SETOR_GESTOR()):SOLIC_RH).map(s=>`<tr><td>${s.tipo}</td><td>${s.func}</td><td>${s.solic}</td><td><span class="tag ${s.status.includes("Aprovado")?"verde":"amarelo"}">${s.status}</span></td></tr>`).join("");
+// solicitações: colaborador vê só as dele
+const tagSolic=st=>st.includes("Aprovado")?"verde":st.includes("Aguardando")?"amarelo":"rosa";
+document.getElementById("listaAssin").innerHTML=ehFunc?`<li>Termo de férias — ${EMP().eu.nome} <span class="tag verde">Assinado via Gov.br</span></li><li>Contrato de trabalho — ${EMP().eu.nome} <span class="tag verde">Assinado via Gov.br</span></li>`:`<li>Contrato de trabalho — ${FUNC[1].nome} <span class="tag amarelo">Pendente</span></li><li>Termo de férias — ${EMP().eu.nome} <span class="tag verde">Assinado via Gov.br</span></li><li>Aditivo salarial — ${FUNC[2].nome} <span class="tag amarelo">Pendente</span></li>`;
+document.getElementById("atestStatus").innerHTML=ehFunc?`Status dos últimos: ${EMP().eu.nome} — <span class="tag verde">Aprovado</span>`:`Status dos últimos: ${EMP().eu.nome} — <span class="tag verde">Aprovado</span> • ${FUNC[1].nome} — <span class="tag amarelo">Em análise</span>`;
+document.getElementById("tabSolic").innerHTML=(ehFunc?SOLIC_RH.filter(s=>s.func===EU()):SOLIC_RH).map(s=>`<tr><td>${s.tipo}</td><td>${s.func}</td><td><span class="tag ${tagSolic(s.status)}">${s.status}</span></td></tr>`).join("");
+const discPorEtapa={"Entrevista final":"Dominância + Influência","Entrevista":"Estabilidade","Entrevista RH":"Estabilidade"};
+document.getElementById("tabAdm").innerHTML=CURRICULOS.slice(0,3).map(c=>`<tr><td>${c.nome}</td><td>${c.cargo}</td><td><span class="tag ${c.status.includes("final")?"verde":c.status.includes("Entrevista")?"amarelo":"roxo"}">${c.status}</span></td><td>${discPorEtapa[c.status]||"—"}</td></tr>`).join("");
 // vagas
-document.getElementById("tabVagas").innerHTML=VAGAS.map(v=>`<tr><td>${v.vaga}</td><td>${v.area}</td><td>${v.qtd}</td><td>${v.sal}</td><td>${v.just}</td><td><span class="tag ${v.status.includes("Aprovada")?"verde":v.status.includes("RH")?"amarelo":"roxo"}">${v.status}</span></td></tr>`).join("");
+document.getElementById("tabVagas").innerHTML=(ehGestor?VAGAS.filter(v=>v.area===SETOR_GESTOR()):VAGAS).map(v=>`<tr><td>${v.vaga}</td><td>${v.area}</td><td>${v.qtd}</td><td>${v.sal}</td><td>${v.just}</td><td><span class="tag ${v.status.includes("Aprovada")?"verde":v.status.includes("RH")?"amarelo":"roxo"}">${v.status}</span></td></tr>`).join("");
 // cadastro de currículos — banco de talentos, só RH/Admin veem tudo
-const podeCV=perfil==="admin"||perfil==="rh"||perfil==="gestor";
-document.getElementById("cvSub").textContent=perfil==="funcionario"?"🔒 O banco de currículos é sigiloso. Só RH, Admin e gestores veem estes dados.":perfil==="gestor"?"Currículos da sua área (Operações) e banco de talentos — RH e Admin veem todos.":"Banco de talentos e candidatos (demo). Os currículos podem ser vinculados a uma vaga aberta.";
+const podeCV=perfil==="admin"||perfil==="rh"||perfil==="gestor"||perfil==="direcao";
+document.getElementById("cvSub").textContent=perfil==="funcionario"?"🔒 O banco de currículos é sigiloso. Só RH, Admin, Direção e gestores veem estes dados.":perfil==="gestor"?"Currículos da sua área (Operações) e banco de talentos — RH, Admin e Direção veem todos.":"Banco de talentos e candidatos (demo). Os currículos podem ser vinculados a uma vaga aberta.";
 document.getElementById("cvConteudo").style.display=podeCV?"block":"none";
 if(!podeCV){document.getElementById("cvSub").textContent+=" Troque o perfil no topo para RH, Admin ou Gestor para ver o banco (demo).";}
 renderCV();
 // aniversariantes
-document.getElementById("tabAniv").innerHTML=ANIV.map(a=>`<tr><td>${a.dia}</td><td>${a.nome}</td><td>${a.area}</td><td>${a.nota}</td></tr>`).join("");
+const anivLista=ehGestor?ANIV.filter(a=>a.area===SETOR_GESTOR()):ANIV;
+document.getElementById("tabAniv").innerHTML=anivLista.map(a=>`<tr><td>${a.dia}</td><td>${a.nome}</td><td>${a.area}</td><td>${a.nota}</td></tr>`).join("");
+document.getElementById("anivBanner").textContent="🎂 Hoje: "+(anivLista[0]?anivLista[0].nome:"ninguém")+" faz aniversário hoje! Deixe um recado pra ele no portal! 🎉";
+document.getElementById("proxAniv").innerHTML=anivLista.slice(0,3).map(a=>`<li>${a.dia} — ${a.nome} (${a.area}) — 🎂</li>`).join("");
 // tempo de empresa
-document.getElementById("tabTempo").innerHTML=TEMPO.map(x=>`<tr><td>${x.nome}</td><td>${x.area}</td><td>${x.adm}</td><td>${x.anos} anos</td><td>${x.marco}</td></tr>`).join("");
+const tempoLista=ehFunc?TEMPO.filter(x=>x.nome===EU()):ehGestor?TEMPO.filter(x=>x.area===SETOR_GESTOR()):TEMPO;
+document.getElementById("tabTempo").innerHTML=tempoLista.map(x=>`<tr><td>${x.nome}</td><td>${x.area}</td><td>${x.adm}</td><td>${x.anos} anos</td><td>${x.marco}</td></tr>`).join("");
+document.getElementById("tempoBanner").textContent="🏅 "+tempoLista[0].nome+" tem "+tempoLista[0].anos+" anos de empresa"+(tempoLista.length>1?" — "+tempoLista[1].nome+" tem "+tempoLista[1].anos+" anos":"")+"! Parabéns! 🎉";
 // EPI - filtrado por perfil
 let epiLista=EPI;
-if(perfil==="funcionario")epiLista=EPI.filter(e=>e.func==="Ana Souza");
-if(perfil==="gestor")epiLista=EPI.filter(e=>["Ana Souza","Carlos Silva","Marcos Vieira"].includes(e.func));
-document.getElementById("epiSub").textContent=perfil==="funcionario"?"Sua ficha de EPI — só você vê os seus EPIs.":perfil==="gestor"?"EPIs da sua equipe (Operações).":"Fichas de EPI de todos os funcionários (demo). RH e Admin veem tudo.";
+if(perfil==="funcionario")epiLista=EPI.filter(e=>e.func===EU());
+if(perfil==="gestor")epiLista=EPI.filter(e=>e.area===SETOR_GESTOR());
+document.getElementById("epiSub").textContent=perfil==="funcionario"?"Sua ficha de EPI — só você vê os seus EPIs.":perfil==="gestor"?"EPIs da sua equipe (Operações).":"Fichas de EPI de todos os funcionários (demo). RH, Admin e Direção veem tudo.";
 document.getElementById("tabEpi").innerHTML=epiLista.map(e=>`<tr><td>${e.func}</td><td>${e.epi}</td><td>${e.ca}</td><td>${e.tam}</td><td>${e.entrega}</td><td>${e.troca}</td><td>${e.ass}</td></tr>`).join("");
+document.getElementById("epiAlerta").innerHTML="<b>⚠️ Alertas de vencimento / troca:</b> "+epiLista.slice(0,2).map(e=>"o "+e.epi.toLowerCase()+" de "+e.func+" (troca: "+e.troca+")").join("; ")+". O RH é avisado automaticamente (demo).";
+// ASO — filtrado por perfil, com filtros de tipo/status/área
+renderASO();
 // trilhas
-document.getElementById("trilhas").innerHTML=TRILHAS.map(tr=>`<div class="trilha"><h3>🛤️ Trilha: ${tr.cargo}</h3>${tr.itens.map(i=>`<p>${i[0]} — ${i[1]}%</p><div class="barra"><div style="width:${i[1]}%"></div></div>`).join("")}</div>`).join("");
+document.getElementById("trilhas").innerHTML=(ehGestor?TRILHAS.filter(t=>t.cargo==="Gestor / Liderança"||t.cargo==="Operador de Produção"):TRILHAS).map(tr=>`<div class="trilha"><h3>🛤️ Trilha: ${tr.cargo}</h3>${tr.itens.map(i=>`<p>${i[0]} — ${i[1]}%</p><div class="barra"><div style="width:${i[1]}%"></div></div>`).join("")}</div>`).join("");
 
+// ponto, contratos, treinamentos, organograma, custos, vencimentos e indicadores por empresa e por perfil
+const E=EMP();
+document.getElementById("tabPonto").innerHTML=(ehGestor?E.ponto.filter(r=>r.setor===SETOR_GESTOR()):E.ponto).map(r=>`<tr><td>${r.setor}</td><td>${r.he}</td><td>${r.abs}</td><td>${r.saldo}</td></tr>`).join("");
+document.getElementById("tabContratos").innerHTML=(ehGestor?E.contratos.filter(c=>c.area===SETOR_GESTOR()):E.contratos).map(c=>`<tr><td>${c.prest}</td><td>${c.serv}</td><td>${c.venc}</td><td><span class="tag ${c.status==="Ativo"?"verde":"amarelo"}">${c.status}</span></td></tr>`).join("");
+const treinLista=ehGestor?E.treinamentos.filter(t=>t.quem===SETOR_GESTOR()||t.quem==="Todos"||t.quem==="Gestores"):E.treinamentos;
+document.getElementById("tabTrein").innerHTML=treinLista.map(t=>`<tr><td>${t.nome}</td><td>${t.quem}</td><td><span class="tag ${t.status==="Concluído"?"verde":t.status==="Em andamento"?"amarelo":"roxo"}">${t.status}</span></td></tr>`).join("");
+const orgEmoji={"Administrativo":"🏢","Operações/Produção":"🏭","Comercial/Vendas":"🛍️"};
+document.getElementById("orgCols").innerHTML=E.org.map(o=>`<div class="org-col"><b>${orgEmoji[o.nome]||"🏢"} ${o.nome}</b><small>${o.desc}</small>${o.subs.map(s2=>`<div class="subarea">${s2}</div>`).join("")}</div>`).join("");
+document.getElementById("orgLista").innerHTML=(ehGestor?E.orgSecao.filter(o=>o.area===SETOR_GESTOR()):E.orgSecao).map(o=>`<div><b>${o.nome}</b><br>${o.desc}</div>`).join("");
+document.getElementById("legendaCustos").innerHTML=E.custos.map(c=>`<li><span class="dot" style="background:${c.cor}"></span><b>${c.setor} ${c.pct}%</b>R$ ${c.valor} mil</li>`).join("");
+document.getElementById("custoTotalMes").textContent="💰 R$ "+(E.folha/1000)+" mil — Total / mês";
+document.getElementById("felizBanner").textContent=E.hoje;
+document.getElementById("listaVencimentos").innerHTML=E.vencimentos.map(v=>`<li>${v}</li>`).join("");
+document.getElementById("tabCustos").innerHTML=(ehGestor?E.custos.filter(c=>c.setor===SETOR_GESTOR()):E.custos).map(c=>`<tr><td>${c.setor}</td><td>${c.pct}%</td><td>R$ ${c.valor} mil</td></tr>`).join("");
+document.getElementById("custoTotal2").textContent="💰 Total: R$ "+(ehGestor?E.custos.find(c=>c.setor===SETOR_GESTOR()).valor:(E.folha/1000))+" mil / mês"+(ehGestor?" — só a sua área":"");
+// indicadores, custos, relatórios, configurações e benefícios por empresa e por perfil
+const ind=ehGestor?{adm:EMP().equipe.contrat,desl:EMP().equipe.desl,abs:EMP().equipe.abs,turn:EMP().equipe.rot}:{adm:EMP().contrat,desl:EMP().desl,abs:(EMP().horas.reduce((a,b)=>a+b.abs,0)/EMP().horas.length).toFixed(1).replace(".",",")+"%",turn:EMP().rot[3].toString().replace(".",",")+"%"};
+document.getElementById("indAdm").textContent=ind.adm;document.getElementById("indDesl").textContent=ind.desl;document.getElementById("indAbs").textContent=ind.abs;document.getElementById("indTurn").textContent=ind.turn;
+document.getElementById("indSub").textContent=ehGestor?"Indicadores da sua equipe ("+SETOR_GESTOR()+") — só a sua área.":"Indicadores da empresa "+EMP().nome+" (demo).";
+document.getElementById("custosSub").textContent=ehGestor?"Custos da sua área ("+SETOR_GESTOR()+") — você não vê os custos das outras áreas.":"Custos por área da empresa "+EMP().nome+" (demo).";
+document.getElementById("relSub").textContent=ehGestor?"Relatórios da sua equipe ("+SETOR_GESTOR()+").":"Relatórios da empresa "+EMP().nome+" (demo).";
+document.getElementById("cfgEmpresa").innerHTML="<b>"+EMP().nome+"</b> — CNPJ 00.000.000/0001-00 (demo) • "+EMP().total+" funcionários • Endereço: Av. Central, 1000 — Centro (demo)";
+const contSetores={};FUNC.forEach(f=>{contSetores[f.area]=(contSetores[f.area]||0)+1;});
+document.getElementById("cfgSetores").innerHTML=SETORES.map(s2=>`<li><b>${s2}</b> — ${contSetores[s2]||0} funcionários cadastrados (demo)</li>`).join("");
+const P2=EMP().pessoas;
+document.getElementById("tabUsuarios").innerHTML=`<tr><td>Samara Dal Piva</td><td>Admin</td><td>Vê tudo</td></tr><tr><td>${P2.direcao}</td><td>Direção</td><td>Vê tudo na empresa</td></tr><tr><td>${P2.rh}</td><td>RH</td><td>Vê tudo na empresa</td></tr><tr><td>${P2.gestor}</td><td>Gestor</td><td>Só ${P2.gestorSetor}</td></tr><tr><td>${P2.func}</td><td>Funcionário</td><td>Só o próprio perfil</td></tr>`;
+const eu2=EMP().eu;
+document.getElementById("benSub").textContent=perfil==="funcionario"?"Seus benefícios — só os seus.":perfil==="gestor"?"Benefícios da sua equipe ("+SETOR_GESTOR()+").":"Benefícios da empresa "+EMP().nome+" (demo).";
+document.getElementById("benConteudo").innerHTML=perfil==="funcionario"?`<div class="painel"><h3>💙 Meus benefícios — ${eu2.nome}</h3><ul>${eu2.beneficios.split(" • ").map(b=>`<li>🎁 ${b}</li>`).join("")}</ul></div>`:`<div class="painel"><h3>💙 Benefícios oferecidos (demo)</h3><ul><li>🎁 Vale-transporte</li><li>🍽️ Vale-refeição</li><li>🦷 Plano odontológico</li><li>🏥 Plano de saúde (a partir de 6 meses)</li><li>🎂 Day off de aniversário</li></ul></div>`;
+// feedback: gestor vê só os números da equipe dele; os demais veem os da empresa
+const fbC=document.getElementById("fbClima"),fbQ=document.getElementById("fbQtd"),fbM=document.getElementById("fbMelhorArea");
+if(fbC){fbC.textContent=ehGestor?EMP().equipe.clima:EMP().climaGeral;fbQ.textContent=ehGestor?EMP().equipe.feedbacks:EMP().feedbacks;fbM.textContent=ehGestor?SETOR_GESTOR():EMP().melhorArea;}
+if(ehFunc){document.getElementById("folhaConteudo").innerHTML=folhaFuncHtml();}
+renderHoras();renderFerias();renderAtestados();renderDocs();renderFaleRh();renderComunicados();renderTrilha();atualizarPaCta();
 }
-function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:cor;const ehDonut=tipo==="doughnut";new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
+function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
+/* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
+   Tudo que o colaborador vê/usa (férias, atestado, documentos, holerites,
+   ASO, avaliação, treinamentos, Fale com o RH, horas) vive em EMP().eu —
+   um só lugar, por funcionário e por empresa.
+   LIGAÇÃO FUTURA (não construir agora): o lado RH/Gestor/Admin vai ler
+   ESSES MESMOS objetos — sem duplicar dados:
+   - eu.feriasSolic[].etapas {coordenador, gerente, rh} = aprovação em 3 etapas;
+     o RH/Gestor vai mudar esses status nas telas de gestão.
+   - eu.atestados[].status ("Recebido" -> "Aguardando lançamento" -> "Finalizado")
+     = status de lançamento do RH.
+   - eu.documentos.statusAnalise ("Aguardando análise do RH" / "Aprovado pelo RH")
+     = análise dos documentos enviados.
+   - eu.faleRh[].status = resposta do RH à dúvida.
+   - eu.heMensal / eu.faltaMensal = base do ponto do RH (horas do funcionário).
+   Nada aqui cria telas de RH/Gestor/Admin — só deixa a estrutura pronta. */
+const HOJE_DEMO=new Date(2026,11,4); // 04/12/2026 — data de referência da demo
+function parseBR(d){if(!d)return null;const p=d.split("/");return new Date(+p[2],+p[1]-1,+p[0]);}
+function parseISO(d){if(!d)return null;const p=d.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function tempoEmpresaTxt(adm){const a=parseBR(adm);if(!a)return "";let anos=HOJE_DEMO.getFullYear()-a.getFullYear();let meses=HOJE_DEMO.getMonth()-a.getMonth();if(HOJE_DEMO.getDate()<a.getDate())meses--;if(meses<0){anos--;meses+=12;}if(anos===0)return meses+(meses===1?" mês":" meses")+" de empresa";return anos+(anos===1?" ano":" anos")+" e "+meses+(meses===1?" mês":" meses")+" de empresa";}
+function diasEntre(a,b){return Math.round((b-a)/86400000)+1;}
+function somaMensal(lista,campo){return lista.reduce((t,x)=>t+(x[campo]||0),0);}
+function statusASO(a){if(!a.validade||a.validade==="—")return{txt:"Feito",cls:"verde"};const v=parseBR(a.validade);const diff=Math.round((v-HOJE_DEMO)/86400000);if(diff>30)return{txt:"Em dia",cls:"verde"};if(diff>=0)return{txt:"Vence em "+diff+(diff===1?" dia":" dias"),cls:"amarelo"};if(diff>=-30)return{txt:"Em período de regularização (vencido há "+(-diff)+(diff===-1?" dia":" dias")+")",cls:"amarelo"};return{txt:"Vencido",cls:"rosa"};}
+function sairDemo(){perfil="admin";const sel=document.getElementById("perfil");if(sel)sel.value="admin";render();mostrar("painel");alert("Demo: sessão do colaborador encerrada. Você voltou como Admin (Samara) para testar outros perfis.");}
+function folhaFuncHtml(){const eu=EMP().eu;const anos=Object.keys(eu.holeritesPorAno).sort().reverse();let h=`<div class="painel"><h3>📄 Meus holerites — ${eu.nome}</h3><p>Só os seus holerites, por mês e por ano. Ninguém mais vê os seus. 🔒</p>`;anos.forEach(ano=>{h+=`<h3 style="margin-top:14px">📅 ${ano}</h3><ul>`+eu.holeritesPorAno[ano].map(m=>`<li style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #efe4d3"><span>Holerite de ${m}/${ano}</span><button class="acao" style="padding:6px 14px;font-size:13px" onclick="alert('Demo: holerite de ${m}/${ano} de ${eu.nome} (fictício). Na versão real, abriria o PDF para baixar.')">Baixar / ver</button></li>`).join("")+"</ul>";});h+=`</div><div class="painel"><h3>🧾 Meu Imposto de Renda — informe por ano</h3><p>Seu Informe de Rendimentos, um por ano, para a declaração do IR.</p><ul>`+eu.irAnos.map(ano=>`<li style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #efe4d3"><span>Informe de Rendimentos — ano-calendário ${ano}</span><button class="acao" style="padding:6px 14px;font-size:13px" onclick="alert('Demo: Informe de Rendimentos ${ano} de ${eu.nome} (fictício). Na versão real, abriria o PDF para baixar.')">Baixar / ver</button></li>`).join("")+"</ul></div>";return h;}
+function renderHoras(){const eu=EMP().eu;if(!eu.heMensal)return;const heMes=(eu.heMensal.find(m=>m.mes==="novembro/2026")||{he:0}).he;const heAno=somaMensal(eu.heMensal,"he");const faMes=(eu.faltaMensal.find(m=>m.mes==="novembro/2026")||{falta:0}).falta;const faAno=somaMensal(eu.faltaMensal,"falta");const set=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};set("heResumo",`<p style="font-size:15px"><b>Novembro/2026 (mês): ${heMes}h</b><br><b>Total em 2026 (ano): ${heAno}h</b><br>Saldo de banco de horas: <b>${eu.saldo}</b></p>`);set("faltaResumo",`<p style="font-size:15px"><b>Novembro/2026 (mês): ${faMes}h</b><br><b>Total em 2026 (ano): ${faAno}h</b><br>${faAno===0?"Você não tem horas falta em 2026. 🎉":"As faltas acima já incluem justificativas, quando houver."}</p>`);set("heLista",`<table style="margin-top:10px"><thead><tr><th>Mês</th><th>Horas extras</th></tr></thead><tbody>${eu.heMensal.map(m=>`<tr><td>${m.mes}</td><td>${m.he}h<br><small>${m.det}</small></td></tr>`).join("")}</tbody></table>`);set("faltaLista",`<table style="margin-top:10px"><thead><tr><th>Mês</th><th>Horas falta</th></tr></thead><tbody>${eu.faltaMensal.map(m=>`<tr><td>${m.mes}</td><td>${m.falta}h<br><small>${m.motivo}</small></td></tr>`).join("")}</tbody></table>`);}
+function renderFerias(){const eu=EMP().eu;const fi=document.getElementById("ferInfo");if(fi)fi.textContent=`Período aquisitivo: ${eu.feriasAquisitivo} • Direito: ${eu.feriasDireito} dias • Saldo: ${eu.feriasDireito} dias`;const lista=document.getElementById("ferStatusList");if(!lista)return;lista.innerHTML=eu.feriasSolic.length?eu.feriasSolic.map(f=>{const et=f.etapas;const tag=v=>v==="Aprovado"?'<span class="ok">✅ Aprovado</span>':v==="Reprovado"?'<span style="background:#f6e3d8;color:#8a5a44;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700">❌ Reprovado</span>':'<span class="pend">⏳ Pendente</span>';const final=Object.values(et).every(v=>v==="Aprovado")?"✅ Aprovado":Object.values(et).some(v=>v==="Reprovado")?"❌ Reprovado":"⏳ Em análise";return `<div class="painel" style="margin:8px 0"><b>${f.periodo}</b> — ${f.dias} dias de descanso${f.vendidos?` + ${f.vendidos} dias vendidos`:''}<div class="etapa"><span>Coordenador: ${tag(et.coordenador)}</span><span>Gerente/Diretor: ${tag(et.gerente)}</span><span>RH: ${tag(et.rh)}</span></div><p><b>Status final: ${final}</b></p></div>`;}).join(""):"<p>Você ainda não pediu férias neste período. Faça o pedido acima. 🌴</p>";}
+function periodosFerias(){const out=[];[["ferP1i","ferP1f"],["ferP2i","ferP2f"],["ferP3i","ferP3f"]].forEach(([a,b])=>{const i=document.getElementById(a).value,f=document.getElementById(b).value;if(i&&f)out.push({i:parseISO(i),f:parseISO(f),ti:i,tf:f});});return out;}
+function calcularFerias(){const eu=EMP().eu;const el=document.getElementById("ferCalc");if(!el)return;const ps=periodosFerias();if(!ps.length){el.textContent="Preencha as datas para ver o cálculo: dias de descanso e dias vendidos.";return;}const dias=ps.reduce((t,p)=>t+diasEntre(p.i,p.f),0);const vender=document.getElementById("ferVender").checked;const vendidos=vender?10:0;el.innerHTML=`<b>Cálculo:</b> ${dias} dia(s) de descanso${vendidos?` + ${vendidos} dias vendidos (abono)`:""} = ${dias+vendidos} dia(s) no total. Saldo do período: ${eu.feriasDireito} dias.`;}
+function solicitarFerias(){const eu=EMP().eu;const msg=document.getElementById("ferMsg");msg.textContent="";const ps=periodosFerias();if(!ps.length){msg.textContent="Escolha ao menos um período com início e fim.";return;}let dias=0;for(const p of ps){if(p.f<p.i){msg.textContent="A data de fim não pode ser antes do início.";return;}const d=diasEntre(p.i,p.f);if(d<5){msg.textContent="Cada período tem que ter no mínimo 5 dias.";return;}dias+=d;}if(!ps.some(p=>diasEntre(p.i,p.f)>=14)){msg.textContent="Um dos períodos tem que ter no mínimo 14 dias.";return;}const vender=document.getElementById("ferVender").checked;const vendidos=vender?10:0;if(dias+vendidos>eu.feriasDireito){msg.textContent="O total (descanso + dias vendidos) não pode passar de "+eu.feriasDireito+" dias.";return;}const fmt=d=>d.toLocaleDateString("pt-BR");const periodo=ps.map(p=>fmt(p.i)+" a "+fmt(p.f)).join(" • ");eu.feriasSolic.unshift({periodo:periodo,dias:dias,vendidos:vendidos,etapas:{coordenador:"Pendente",gerente:"Pendente",rh:"Pendente"}});["ferP1i","ferP1f","ferP2i","ferP2f","ferP3i","ferP3f"].forEach(id=>document.getElementById(id).value="");document.getElementById("ferVender").checked=false;calcularFerias();renderFerias();alert("Demo: pedido de férias enviado! Agora ele vai para o Coordenador, depois para o Gerente/Diretor e por fim para o RH. Você acompanha o status aqui.");}
+function renderAtestados(){const eu=EMP().eu;const el=document.getElementById("listaAtestados");if(!el)return;const tag=s=>s==="Finalizado"?'<span class="tag verde">✅ Finalizado</span>':s==="Aguardando lançamento"?'<span class="tag amarelo">⏳ Aguardando lançamento</span>':'<span class="tag rosa">📥 Recebido</span>';el.innerHTML=eu.atestados.length?eu.atestados.map((a,i)=>`<div class="painel" style="margin:8px 0"><b>Atestado de ${a.data}</b> — ${a.dias} dia(s) de afastamento<br>Status: ${tag(a.status)}${a.status!=="Finalizado"?` <button class="acao" style="padding:6px 14px;font-size:13px;margin-left:8px" onclick="avancarAtestado(${i})">Simular lançamento pelo RH (demo)</button>`:""}<br><small>Recebido → Aguardando lançamento → Finalizado</small></div>`).join(""):"<p>Nenhum atestado enviado ainda.</p>";const st=document.getElementById("atestStatus");if(st&&eu.atestados.length)st.innerHTML="Status dos últimos: "+eu.nome+" — "+eu.atestados[0].status;}
+function enviarAtestado(){const eu=EMP().eu;const data=document.getElementById("atestData").value;const dias=+document.getElementById("atestDias").value||1;if(!data){alert("Demo: escolha a data do atestado.");return;}const fmt=parseISO(data).toLocaleDateString("pt-BR");eu.atestados.unshift({data:fmt,dias:dias,status:"Recebido"});document.getElementById("atestData").value="";renderAtestados();alert("Demo: atestado enviado ao RH. Status: Recebido. O RH vai lançar e o status vai mudar aqui.");}
+function avancarAtestado(i){const a=EMP().eu.atestados[i];if(!a)return;a.status=a.status==="Recebido"?"Aguardando lançamento":"Finalizado";renderAtestados();}
+function renderDocs(){const eu=EMP().eu;if(!eu.documentos)return;const d=eu.documentos;const chk=document.getElementById("docsChecklist");if(chk){const campos=[["Data de nascimento",d.nascimento],["Endereço",d.endereco],["Telefone",d.telefone],["E-mail",d.email],["Selfie",d.selfie],["Contato de emergência — nome",d.emergenciaNome],["Contato de emergência — telefone",d.emergenciaFone],["Nome da mãe",d.mae],["Local de nascimento",d.localNasc],["Escolaridade",d.escolaridade],["Nacionalidade",d.nacionalidade],["Cor",d.cor],["Sexo",d.sexo]];chk.innerHTML="<ul>"+campos.map(([r,v])=>`<li>${v?"✅":"⏳"} <b>${r}:</b> ${v||"falta preencher"}</li>`).join("")+"</ul><p><b>Status no RH:</b> "+d.statusAnalise+"</p>";}const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined)el.value=v;};const conv=d.nascimento?d.nascimento.split("/").reverse().join("-"):"";set("docNasc",conv);set("docEndereco",d.endereco);set("docFone",d.telefone);set("docEmail",d.email);set("docEmergNome",d.emergenciaNome);set("docEmergFone",d.emergenciaFone);set("docMae",d.mae);set("docLocalNasc",d.localNasc);set("docEscolaridade",d.escolaridade);set("docNacionalidade",d.nacionalidade);set("docCor",d.cor);set("docSexo",d.sexo);}
+function salvarDocs(){const eu=EMP().eu;const d=eu.documentos;const g=id=>document.getElementById(id).value.trim();const nasc=document.getElementById("docNasc").value;d.nascimento=nasc?nasc.split("-").reverse().join("/"):"";d.endereco=g("docEndereco");d.telefone=g("docFone");d.email=g("docEmail");const sf=document.getElementById("docSelfie");if(sf&&sf.files&&sf.files.length)d.selfie="Selfie enviada ✅";d.emergenciaNome=g("docEmergNome");d.emergenciaFone=g("docEmergFone");d.mae=g("docMae");d.localNasc=g("docLocalNasc");d.escolaridade=g("docEscolaridade");d.nacionalidade=g("docNacionalidade");d.cor=g("docCor");d.sexo=g("docSexo");d.statusAnalise="Aguardando análise do RH";renderDocs();alert("Demo: seus documentos foram enviados/atualizados. O RH vai analisar — o status aparece aqui.");}
+function escolherDuvida(el,txt){document.querySelectorAll("#faleChips .chip").forEach(c=>c.classList.remove("sel"));el.classList.add("sel");document.getElementById("faleAssunto").value=txt;}
+function enviarFaleRh(){const eu=EMP().eu;const assunto=document.getElementById("faleAssunto").value;const texto=document.getElementById("faleTexto").value.trim();if(!texto){alert("Demo: escreva a sua dúvida.");return;}eu.faleRh.unshift({assunto:assunto,texto:texto,status:"Aguardando resposta do RH"});document.getElementById("faleTexto").value="";renderFaleRh();alert("Demo: sua dúvida foi enviada ao RH. A resposta aparece aqui.");}
+function renderFaleRh(){const eu=EMP().eu;const el=document.getElementById("listaFaleRh");if(!el)return;el.innerHTML=eu.faleRh.length?"<h3 style='margin-top:8px'>💬 Minhas dúvidas enviadas</h3>"+eu.faleRh.map(f=>`<div class="painel" style="margin:8px 0"><b>${f.assunto}</b> — ${f.texto}<br><span class="tag ${f.status.includes("Respondido")?"verde":"amarelo"}">${f.status}</span></div>`).join(""):"";}
+function renderComunicados(){const E=EMP();const el=document.getElementById("listaComunicados");if(el)el.innerHTML=E.comunicados.map(c=>`<div class="comunicado"><h3>${c.titulo}</h3><div class="meta">📅 ${c.data} • 📍 ${c.local}</div><p>${c.texto}</p></div>`).join("");const cs=document.getElementById("comSub");if(cs)cs.textContent="Avisos da "+E.nome+" para você. Você só lê — não precisa responder nem editar nada. ✨";const r1=document.getElementById("comunicadoResumo");if(r1)r1.textContent=E.comunicados[3].titulo.replace("🎓 ","")+" — inscrições até 15/12/2026. 🎓";const r2=document.getElementById("comunicadoResumoGeral");if(r2)r2.textContent=E.comunicados[3].titulo.replace("🎓 ","")+" — inscrições até 15/12/2026. 🎓";}
+function renderTrilha(){const eu=EMP().eu;const el=document.getElementById("minhaTrilha");if(!el||!eu.trilha)return;const t=eu.trilha;const concl=t.itens.filter(i=>i.status==="Concluído").length;const obrPend=t.itens.filter(i=>i.obrigatorio&&i.status!=="Concluído").length;const tagSt=s=>s==="Concluído"?'<span class="tag verde">✅ Concluído</span>':s==="Em andamento"?'<span class="tag amarelo">🔵 Em andamento</span>':'<span class="tag rosa">⏳ Pendente</span>';el.innerHTML=`<h3>🛤️ Minha trilha — ${t.cargo}</h3><p><b>${concl} de ${t.itens.length} treinamentos concluídos</b>${obrPend?` • ⚠️ ${obrPend} obrigatório(s) ainda pendente(s)`:" • 🎉 Todos os obrigatórios em dia!"}</p><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><b>🤝 Integração — ${t.integracao.status}</b><p>${t.integracao.oQue}</p><p><b>Quando fazer:</b> ${t.integracao.quando}</p></div><table><thead><tr><th>Treinamento</th><th>Tipo</th><th>Prazo</th><th>Status</th></tr></thead><tbody>${t.itens.map(i=>`<tr><td>${i.nome}${i.obrigatorio?" <span class='tag rosa'>Obrigatório</span>":""}</td><td>${i.tipo}</td><td>${i.prazo}${i.progresso?`<br><div class="barra"><div style="width:${i.progresso}%"></div></div><small>${i.progresso}%</small>`:""}</td><td>${tagSt(i.status)}</td></tr>`).join("")}</tbody></table><p style="margin-top:8px">Os treinamentos com a marca <b>Obrigatório</b> precisam ser feitos até o prazo — o RH é avisado quando vence. Os da função e os básicos completam a sua trilha.</p>`;const mr=document.getElementById("mpTrilhaResumo");if(mr)mr.textContent=`🛤️ Minha trilha: ${t.cargo} — ${concl} de ${t.itens.length} treinamentos concluídos${obrPend?` • ${obrPend} obrigatório(s) pendente(s)`:""}`;}
+
+/* ===== PRIMEIRO ACESSO — cadastro do zero do colaborador (demo) =====
+   Fluxo: 1 Cadastro -> 2 Foto/selfie -> 3 DISC -> 4 Revisão e envio ->
+   Aguardando liberação do RH -> (RH libera = contratado) -> Meu Painel.
+   Os dados do teste vivem em NOVO (e no localStorage, só neste navegador).
+   Na liberação, o colaborador novo vira o "eu" do portal (EMP().eu) e a Ana
+   é guardada em NOVO_ORIGINAL — "Recomeçar teste do zero" restaura tudo.
+   LIGAÇÃO FUTURA (não construir agora): o RH vai ver este cadastro em
+   "cadastro aguardando análise" (NOVO.status === "aguardando", com
+   NOVO.disc pronto) e liberar o acesso nas telas de gestão. */
+const PA_CHAVE="rhDemoPrimeiroAcesso";
+let NOVO=null;
+let NOVO_ORIGINAL=null;
+let MP_DESENV_ORIG=null;
+let MP_TREIN_ORIG=null;
+const DISC_PERFIS={
+D:{titulo:"D — Dominância",emoji:"🔴",tracos:"Decidido, direto e focado em resultado; gosta de desafios e de decidir rápido.",comunica:"Prefere conversas diretas e objetivas, sem rodeios. Vai direto ao ponto.",trabalhaMelhor:"Com autonomia, metas claras e desafios — não gosta de ser controlado em cada detalhe.",atencao:"Precisa de atenção à paciência com a equipe e aos detalhes — vale ouvir antes de decidir."},
+I:{titulo:"I — Influência",emoji:"🟡",tracos:"Comunicativa, animada e otimista; gosta de trabalhar com pessoas e de tarefas variadas.",comunica:"Prefere conversas diretas e animadas, com exemplos práticos. Gosta de ser ouvida e de receber reconhecimento.",trabalhaMelhor:"Em equipe, com rotina variada, contato com pessoas e metas claras.",atencao:"Precisa de atenção a prazos e a detalhes — vale conferir a lista antes de entregar."},
+S:{titulo:"S — Estabilidade",emoji:"🟢",tracos:"Calma, constante e confiável; gosta de rotina, de previsibilidade e de ajudar a equipe.",comunica:"Prefere conversas calmas e claras, com tempo para pensar. Não gosta de pressão nem de mudanças de última hora.",trabalhaMelhor:"Com rotina definida, tarefas bem explicadas e um ambiente tranquilo e colaborativo.",atencao:"Precisa de atenção a mudanças repentinas — vale avisar com antecedência quando algo mudar."},
+C:{titulo:"C — Conformidade",emoji:"🔵",tracos:"Cuidadoso, organizado e detalhista; gosta de regras claras, qualidade e de fazer bem feito.",comunica:"Prefere informações claras e por escrito, com tempo para analisar antes de responder.",trabalhaMelhor:"Com processos definidos, dados e tempo para revisar — qualidade antes de velocidade.",atencao:"Precisa de atenção a prazos apertados e a mudanças sem aviso — vale combinar o prazo com antecedência."}};
+const DISC_PERGUNTAS=[
+{t:"Quando chega um trabalho novo, eu...",o:[["D","Quero resolver logo, do meu jeito"],["I","Gosto de conversar com a equipe sobre ele"],["S","Prefiro entender tudo com calma antes de começar"],["C","Leio as instruções com atenção e sigo o passo a passo"]]},
+{t:"Em uma reunião, eu costumo...",o:[["D","Ir direto ao ponto e decidir"],["I","Animar o grupo e dar ideias"],["S","Ouvir todo mundo antes de falar"],["C","Anotar os detalhes e conferir os números"]]},
+{t:"O que mais me motiva no trabalho?",o:[["D","Bater metas e vencer desafios"],["I","Reconhecimento e contato com pessoas"],["S","Estabilidade e um bom ambiente"],["C","Fazer um trabalho bem feito e correto"]]},
+{t:"Quando algo muda de última hora...",o:[["D","Me adapto rápido e decido na hora"],["I","Tento animar todo mundo com a mudança"],["S","Prefiro um tempo para me acostumar"],["C","Quero entender o motivo e os novos detalhes"]]},
+{t:"Meu jeito de trabalhar é...",o:[["D","Rápido e focado no resultado"],["I","Criativo e com bastante conversa"],["S","Constante, no meu ritmo"],["C","Organizado, com lista e conferência"]]},
+{t:"Quando preciso resolver um problema...",o:[["D","Decido sozinho e ajo rápido"],["I","Peço a opinião de outras pessoas"],["S","Sigo o que já funcionou antes"],["C","Analiso os dados antes de decidir"]]},
+{t:"O que os outros mais elogiam em mim?",o:[["D","Minha garra e decisão"],["I","Minha animação e comunicação"],["S","Minha calma e confiabilidade"],["C","Meu capricho e organização"]]},
+{t:"Num trabalho em equipe, eu prefiro...",o:[["D","Liderar e dividir as tarefas"],["I","Apresentar e motivar o grupo"],["S","Apoiar e ajudar onde precisar"],["C","Revisar e garantir a qualidade"]]}];
+function paSalvar(){try{localStorage.setItem(PA_CHAVE,JSON.stringify(NOVO));}catch(e){try{const c=Object.assign({},NOVO);c.foto="";localStorage.setItem(PA_CHAVE,JSON.stringify(c));}catch(e2){}}}
+function paLimparStorage(){try{localStorage.removeItem(PA_CHAVE);}catch(e){}}
+function paCarregar(){try{const s=localStorage.getItem(PA_CHAVE);if(!s)return;const d=JSON.parse(s);if(d&&d.nome){NOVO=d;if(NOVO.status==="liberado")paAplicarNovo(true);}}catch(e){NOVO=null;}}
+function abrirPrimeiroAcesso(btn){
+if(NOVO&&NOVO.status==="aguardando"){mostrar("primeiroAcesso",btn||null);paMostrarAguardando();return;}
+if(NOVO&&NOVO.status==="liberado"){paEntrarComoNovo();return;}
+mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);
+}
+function paMostrarPasso(n){
+[1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display=i===n?"block":"none";});
+const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
+const barra=document.getElementById("paBarra");if(barra)barra.style.width=(n/4*100)+"%";
+document.querySelectorAll("#paEtapas span").forEach(s=>{const p=+s.dataset.passo;s.classList.toggle("ativo",p===n);s.classList.toggle("feito",p<n);});
+if(n===4)paMontarResumo();
+const sec=document.getElementById("primeiroAcesso");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
+function paLerPasso1(){
+const g=id=>{const el=document.getElementById(id);return el?el.value.trim():"";};
+return {nome:g("paNome"),cpf:g("paCpf"),nasc:g("paNasc"),endereco:g("paEndereco"),fone:g("paFone"),email:g("paEmail"),emergNome:g("paEmergNome"),emergFone:g("paEmergFone"),mae:g("paMae"),localNasc:g("paLocalNasc"),escolaridade:g("paEscolaridade"),nacionalidade:g("paNacionalidade"),cor:g("paCor"),sexo:g("paSexo"),setor:g("paSetor"),cargo:g("paCargo")};
+}
+function paValidarPasso1(){
+const d=paLerPasso1();
+const faltam=[];
+const rot={nome:"Nome completo",cpf:"CPF",nasc:"Data de nascimento",endereco:"Endereço",fone:"Telefone / WhatsApp",email:"E-mail",emergNome:"Contato de emergência — nome",emergFone:"Contato de emergência — telefone",mae:"Nome da mãe",localNasc:"Local de nascimento",escolaridade:"Escolaridade",nacionalidade:"Nacionalidade",setor:"Setor",cargo:"Função / cargo"};
+Object.keys(rot).forEach(k=>{if(!d[k])faltam.push(rot[k]);});
+const err=document.getElementById("paErro1");
+if(faltam.length){err.textContent="Falta preencher: "+faltam.join(", ")+".";return;}
+const digitos=d.cpf.replace(/\D/g,"");
+if(digitos.length!==11){err.textContent="O CPF precisa ter 11 números (só números, sem ponto nem traço).";return;}
+if(d.email.indexOf("@")<1||d.email.indexOf(".")<0){err.textContent="Confira o e-mail — parece estar incompleto (falta o @ ou o .com).";return;}
+if(d.nasc&&new Date(d.nasc+"T00:00:00")>HOJE_DEMO){err.textContent="A data de nascimento não pode ser no futuro.";return;}
+err.textContent="";
+NOVO=Object.assign(NOVO||{},{},d,{foto:(NOVO&&NOVO.foto)||"",disc:(NOVO&&NOVO.disc)||null,status:"rascunho",empresa:empresa});
+paSalvar();paMostrarPasso(2);
+}
+function paPreencherForm(){
+if(!NOVO)return;
+const s=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.value=v;};
+s("paNome",NOVO.nome);s("paCpf",NOVO.cpf);s("paNasc",NOVO.nasc);s("paEndereco",NOVO.endereco);s("paFone",NOVO.fone);s("paEmail",NOVO.email);s("paEmergNome",NOVO.emergNome);s("paEmergFone",NOVO.emergFone);s("paMae",NOVO.mae);s("paLocalNasc",NOVO.localNasc);s("paEscolaridade",NOVO.escolaridade);s("paNacionalidade",NOVO.nacionalidade);s("paCor",NOVO.cor);s("paSexo",NOVO.sexo);s("paSetor",NOVO.setor);s("paCargo",NOVO.cargo);
+if(NOVO.foto){const pv=document.getElementById("paFotoPrevia");if(pv)pv.innerHTML='<img class="pa-foto-prev" src="'+NOVO.foto+'" alt="Prévia da foto">';}
+if(NOVO.disc){const dr=document.getElementById("paDiscResultado");if(dr)dr.innerHTML=paFichaDiscHtml(NOVO.disc);const bc=document.getElementById("paBtnDiscCont");if(bc)bc.style.display="";}
+}
+function paPreverFoto(ev){
+const f=ev.target.files&&ev.target.files[0];if(!f)return;
+const r=new FileReader();
+r.onload=function(){if(!NOVO)NOVO={status:"rascunho",empresa:empresa};NOVO.foto=r.result;paSalvar();const pv=document.getElementById("paFotoPrevia");if(pv)pv.innerHTML='<img class="pa-foto-prev" src="'+r.result+'" alt="Prévia da foto">';};
+r.readAsDataURL(f);
+}
+function paRenderDisc(){
+const el=document.getElementById("paDiscPerguntas");if(!el)return;
+el.innerHTML=DISC_PERGUNTAS.map((q,qi)=>'<div class="pa-q"><p class="pa-pergunta">'+(qi+1)+". "+q.t+"</p>"+q.o.map(op=>'<label class="pa-opcao"><input type="radio" name="paDiscQ'+qi+'" value="'+op[0]+'"> '+op[1]+"</label>").join("")+"</div>").join("");
+el.addEventListener("change",function(e){const l=e.target.closest("label");if(!l)return;const q=l.closest(".pa-q");if(!q)return;q.querySelectorAll(".pa-opcao").forEach(x=>x.classList.remove("sel"));l.classList.add("sel");});
+}
+function paFichaDiscHtml(d){
+const p=DISC_PERFIS[d.letra];
+return '<div style="background:#fbf3e8;border-radius:12px;padding:12px;margin-top:12px"><b>'+p.emoji+" Seu perfil DISC — "+d.predominante+'</b> <span class="tag roxo">Feito na admissão, antes do acesso ao portal</span><ul style="margin-top:6px"><li><b>Traços principais:</b> '+d.tracos+"</li><li><b>Como você se comunica:</b> "+d.comunica+"</li><li><b>Como você trabalha melhor:</b> "+d.trabalhaMelhor+"</li><li><b>Ponto de atenção:</b> "+d.atencao+"</li></ul></div>";
+}
+function paCalcularDisc(){
+const pontos={D:0,I:0,S:0,C:0};let respondidas=0;
+DISC_PERGUNTAS.forEach((q,qi)=>{const m=document.querySelector('input[name="paDiscQ'+qi+'"]:checked');if(m){pontos[m.value]++;respondidas++;}});
+const err=document.getElementById("paErro3");
+if(respondidas<DISC_PERGUNTAS.length){err.textContent="Faltam "+(DISC_PERGUNTAS.length-respondidas)+" pergunta(s) — responda todas para ver o seu resultado.";return;}
+err.textContent="";
+const letra=Object.keys(pontos).sort((a,b)=>pontos[b]-pontos[a])[0];
+const p=DISC_PERFIS[letra];
+if(!NOVO)NOVO={status:"rascunho",empresa:empresa};
+NOVO.disc={letra:letra,predominante:letra+" — "+p.titulo.split(" — ")[1],tracos:p.tracos,comunica:p.comunica,trabalhaMelhor:p.trabalhaMelhor,atencao:p.atencao,pontos:pontos};
+paSalvar();
+document.getElementById("paDiscResultado").innerHTML=paFichaDiscHtml(NOVO.disc);
+document.getElementById("paBtnDiscCont").style.display="";
+}
+function paMontarResumo(){
+const d=NOVO||{};
+const fmtNasc=d.nasc?d.nasc.split("-").reverse().join("/"):"—";
+const linhas=[["Nome completo",d.nome],["CPF",d.cpf],["Data de nascimento",fmtNasc],["Endereço",d.endereco],["Telefone / WhatsApp",d.fone],["E-mail",d.email],["Contato de emergência",d.emergNome+" — "+d.emergFone],["Nome da mãe",d.mae],["Local de nascimento",d.localNasc],["Escolaridade",d.escolaridade],["Nacionalidade",d.nacionalidade],["Cor",d.cor||"—"],["Sexo",d.sexo||"—"],["Setor",d.setor],["Função / cargo",d.cargo]];
+document.getElementById("paResumo").innerHTML=
+(d.foto?'<p><b>Sua foto:</b><br><img class="pa-foto-prev" src="'+d.foto+'" alt="Foto do novo colaborador"></p>':"<p><b>Sua foto:</b> nenhuma foto enviada (dá para enviar depois, no seu perfil).</p>")+
+"<ul>"+linhas.map(l=>"<li><b>"+l[0]+":</b> "+(l[1]||"—")+"</li>").join("")+"</ul>"+
+(d.disc?paFichaDiscHtml(d.disc):'<p style="color:#b5654a;font-weight:700">O DISC ainda não foi feito — volte ao passo 3.</p>');
+}
+function paEnviarCadastro(){
+if(!NOVO||!NOVO.disc){document.getElementById("paErro4").textContent="Volte ao passo 3 e faça o DISC antes de enviar.";return;}
+NOVO.status="aguardando";NOVO.enviadoEm="04/12/2026";paSalvar();paMostrarAguardando();
+}
+function paMostrarAguardando(){
+[1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display="none";});
+const ag=document.getElementById("paAguardando");if(ag)ag.style.display="block";
+const barra=document.getElementById("paBarra");if(barra)barra.style.width="100%";
+document.querySelectorAll("#paEtapas span").forEach(s=>{s.classList.remove("ativo");s.classList.add("feito");});
+const st=document.getElementById("paStatusEnvio");
+if(st&&NOVO)st.innerHTML="<p><b>"+(NOVO.nome||"")+"</b> — "+(NOVO.cargo||"")+" ("+(NOVO.setor||"")+")</p>"+
+'<div class="pa-status-linha"><span class="ic">✅</span><span><b>Cadastro enviado</b> — '+(NOVO.enviadoEm||"04/12/2026")+"</span></div>"+
+'<div class="pa-status-linha"><span class="ic">✅</span><span><b>DISC feito</b> — '+(NOVO.disc?NOVO.disc.predominante:"")+"</span></div>"+
+'<div class="pa-status-linha"><span class="ic">⏳</span><span><b>Aguardando análise/liberação do RH</b> — o RH confere os dados e confirma a contratação</span></div>'+
+'<div class="pa-status-linha"><span class="ic">🔒</span><span><b>Acesso ao portal: bloqueado</b> — só libera depois da contratação</span></div>';
+const sec=document.getElementById("primeiroAcesso");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
+function paMatriculaNova(emp){return (emp||empresa)==="horizonte"?"2042":"1025";}
+function paLiberarAcesso(){
+if(!NOVO)return;
+NOVO.status="liberado";NOVO.matricula=paMatriculaNova(NOVO.empresa);NOVO.adm="04/12/2026";paSalvar();
+paAplicarNovo(false);
+alert("Demo: RH liberou o acesso de "+NOVO.nome+" (contratado). Agora ele entra no Meu Painel dele, com os dados que cadastrou.");
+}
+function paEntrarComoNovo(){paAplicarNovo(false);}
+function paAplicarNovo(silencioso){
+if(!NOVO)return;
+if(!silencioso&&(NOVO.empresa||empresa)!==empresa){const selE=document.getElementById("empresa");if(selE){selE.value=NOVO.empresa;trocarEmpresa();}}
+const E=EMPRESAS[NOVO.empresa||empresa]||EMP();
+if(!NOVO_ORIGINAL)NOVO_ORIGINAL={empresa:NOVO.empresa||empresa,eu:E.eu,pessoas:{func:E.pessoas.func,funcCargo:E.pessoas.funcCargo,funcMat:E.pessoas.funcMat}};
+const nascFmt=NOVO.nasc?NOVO.nasc.split("-").reverse().join("/"):"";
+const gestorPorSetor={"Operações/Produção":E.pessoas.gestor,"Comercial/Vendas":((NOVO.empresa||empresa)==="sol"?"Fernanda Alves":"Gestor(a) Comercial"),"RH":E.pessoas.rh};
+const novoEu={nome:NOVO.nome,cargo:NOVO.cargo,matricula:NOVO.matricula||paMatriculaNova(NOVO.empresa),area:NOVO.setor,gestor:gestorPorSetor[NOVO.setor]||"A definir pelo RH",adm:NOVO.adm||"04/12/2026",anos:0,endereco:NOVO.endereco,ferias:"0 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"04/12/2026 a 03/12/2027",feriasDireito:0,he:"0h",falta:"0h",saldo:"+0h",holerites:[],holeritesPorAno:{},ir:"—",irAnos:[],beneficios:"vale-transporte • vale-refeição",
+avaliacao:null,
+disc:NOVO.disc,
+documentos:{nascimento:nascFmt,telefone:NOVO.fone,email:NOVO.email,selfie:NOVO.foto?"Selfie enviada ✅":"",emergenciaNome:NOVO.emergNome,emergenciaFone:NOVO.emergFone,mae:NOVO.mae,localNasc:NOVO.localNasc,escolaridade:NOVO.escolaridade,nacionalidade:NOVO.nacionalidade,cor:NOVO.cor,sexo:NOVO.sexo,statusAnalise:"Aguardando análise do RH"},
+heMensal:[],faltaMensal:[],atestados:[],feriasSolic:[],faleRh:[],
+foto:NOVO.foto||"",
+trilha:{cargo:NOVO.cargo,integracao:{oQue:"A integração é o seu primeiro dia (e primeira semana) na empresa: você conhece a empresa, as regras, o setor, o uso do EPI e a segurança do trabalho, antes de começar sozinho na função.",quando:"No 1º dia de trabalho, antes de assumir a função. Dura 1 dia, com acompanhamento do gestor na primeira semana.",status:"Pendente — começa no 1º dia de trabalho"},
+itens:[
+{nome:"NR-06 EPI — uso correto do EPI",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir na 1ª semana",status:"Pendente"},
+{nome:"Segurança do Trabalho — básico",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir na 1ª semana",status:"Pendente"},
+{nome:"NR-12 Segurança em Máquinas",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir até 15/06/2027",status:"Pendente"},
+{nome:"Primeiros Socorros",tipo:"Obrigatório • Segurança",obrigatorio:true,prazo:"Concluir até 30/03/2027",status:"Pendente"},
+{nome:"LGPD na prática",tipo:"Básico • Obrigatório",obrigatorio:true,prazo:"Concluir no 1º mês",status:"Pendente"},
+{nome:"Comunicação Assertiva",tipo:"Básico",obrigatorio:false,prazo:"Concluir até 30/04/2027",status:"Pendente"}]}};
+E.eu=novoEu;
+E.pessoas.func=NOVO.nome;E.pessoas.funcCargo=NOVO.cargo;E.pessoas.funcMat=novoEu.matricula;
+if(!E.func.some(f=>f.novoTeste&&f.nome===NOVO.nome))E.func.push({nome:NOVO.nome,area:NOVO.setor,cargo:NOVO.cargo,adm:novoEu.adm,sal:null,equipe:NOVO.setor,novoTeste:true});
+if(!E.tempo.some(t=>t.novoTeste))E.tempo.push({nome:NOVO.nome,area:NOVO.setor,adm:novoEu.adm,anos:0,marco:"🎉 Novo na empresa!",novoTeste:true});
+if(!E.aniv.some(a=>a.novoTeste)){const dia=NOVO.nasc?NOVO.nasc.split("-").reverse().slice(0,2).join("/"):"—";E.aniv.push({dia:dia,nome:NOVO.nome,area:NOVO.setor,nota:"🎂",novoTeste:true});}
+if(!E.aso.some(a=>a.novoTeste))E.aso.push({func:NOVO.nome,area:NOVO.setor,tipo:"Admissional",exame:"04/12/2026",validade:"04/12/2027",medico:"Dra. Helena Costa",status:"Em dia",novoTeste:true});
+if(!silencioso){perfil="funcionario";const sel=document.getElementById("perfil");if(sel)sel.value="funcionario";render();mostrar("meuPainel");}
+else{render();}
+}
+function paRecomecar(){
+if(NOVO_ORIGINAL){
+const E=EMPRESAS[NOVO_ORIGINAL.empresa];
+if(E){E.eu=NOVO_ORIGINAL.eu;E.pessoas.func=NOVO_ORIGINAL.pessoas.func;E.pessoas.funcCargo=NOVO_ORIGINAL.pessoas.funcCargo;E.pessoas.funcMat=NOVO_ORIGINAL.pessoas.funcMat;
+["func","tempo","aniv","aso"].forEach(k=>{E[k]=E[k].filter(x=>!x.novoTeste);});
+if(NOVO_ORIGINAL.empresa===empresa){FUNC=E.func;ASO=E.aso;TEMPO=E.tempo;ANIV=E.aniv;}}
+}
+NOVO=null;NOVO_ORIGINAL=null;paLimparStorage();
+["paNome","paCpf","paNasc","paEndereco","paFone","paEmail","paEmergNome","paEmergFone","paMae","paLocalNasc","paNacionalidade","paCargo"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=id==="paNacionalidade"?"Brasileira":"";});
+["paEscolaridade","paCor","paSexo","paSetor"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+const f=document.getElementById("paFoto");if(f)f.value="";
+const pv=document.getElementById("paFotoPrevia");if(pv)pv.innerHTML="";
+document.querySelectorAll('input[name^="paDiscQ"]').forEach(r=>{r.checked=false;});
+document.querySelectorAll(".pa-opcao").forEach(o=>o.classList.remove("sel"));
+const dr=document.getElementById("paDiscResultado");if(dr)dr.innerHTML="";
+const bc=document.getElementById("paBtnDiscCont");if(bc)bc.style.display="none";
+perfil="admin";const sel=document.getElementById("perfil");if(sel)sel.value="admin";
+render();mostrar("primeiroAcesso");paMostrarPasso(1);
+}
+function atualizarPaCta(){
+const cta=document.getElementById("paCta");
+const btn=document.getElementById("paCtaBtn");
+const txt=document.getElementById("paCtaTxt");
+if(cta)cta.style.display=perfil==="funcionario"?"none":"";
+if(btn){
+if(NOVO&&NOVO.status==="aguardando")btn.textContent="⏳ Ver status do cadastro";
+else if(NOVO&&NOVO.status==="liberado")btn.textContent="👤 Entrar como novo colaborador";
+else btn.textContent="🌱 Começar meu cadastro";
+}
+if(txt){
+if(NOVO&&NOVO.status==="aguardando")txt.textContent="Cadastro de "+NOVO.nome+" enviado — aguardando análise/liberação do RH.";
+else if(NOVO&&NOVO.status==="liberado")txt.textContent="Acesso de "+NOVO.nome+" liberado (contratado) — entre no Meu Painel dele.";
+else txt.textContent="Acabou de ser contratado? Faça o cadastro do zero: dados, foto, DISC e envio para o RH — em 4 passos.";
+}
+const av=document.getElementById("novoTesteAviso");
+if(av)av.style.display=(NOVO&&NOVO.status==="liberado"&&perfil==="funcionario")?"block":"none";
+const mpA=document.getElementById("mpAvatar");
+if(mpA){if(NOVO&&NOVO.status==="liberado"&&NOVO.foto)mpA.innerHTML='<img src="'+NOVO.foto+'" alt="Foto" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';else mpA.textContent="👩";}
+const pA=document.getElementById("portalAvatar");
+if(pA&&NOVO&&NOVO.status==="liberado"&&NOVO.foto&&perfil==="funcionario")pA.innerHTML='<img src="'+NOVO.foto+'" alt="Foto" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+const ehNovoLib=NOVO&&NOVO.status==="liberado";
+const anelSpan=document.querySelector("#meuPainel .anel span");
+const checkUl=document.querySelector("#meuPainel .check");
+if(anelSpan&&checkUl){
+if(!MP_DESENV_ORIG)MP_DESENV_ORIG={anel:anelSpan.textContent,check:checkUl.innerHTML};
+if(ehNovoLib){anelSpan.textContent="0%";checkUl.innerHTML="<li>🤝 Integração — pendente (1º dia de trabalho)</li><li>🛡️ NR-06 EPI — pendente</li><li>🛡️ Segurança do Trabalho — básico — pendente</li><li>⬜ LGPD na prática — pendente</li>";}
+else{anelSpan.textContent=MP_DESENV_ORIG.anel;checkUl.innerHTML=MP_DESENV_ORIG.check;}
+}
+const tc=document.getElementById("treinConcluidos");
+if(tc){
+if(!MP_TREIN_ORIG)MP_TREIN_ORIG=tc.textContent;
+tc.textContent=ehNovoLib?"Você ainda não concluiu nenhum treinamento — comece pela integração no seu 1º dia. 🙂":MP_TREIN_ORIG;
+}
+}
+
 render();
 grafico("grafCustoDonut","doughnut",["Operações","Comercial","Administrativo","Logística","RH"],[148,96,74,61,33],["#a98a7d","#8fa98a","#c99a86","#d9a679","#e0a98f"]);
 grafico("grafCusto","bar",["Operações","Comercial","Administrativo","Logística","RH"],[148,96,74,61,33],"#a98a7d");
@@ -662,6 +1626,9 @@ grafico("grafRot","line",["1º tri","2º tri","3º tri","4º tri"],[2.4,2.1,1.9,
 grafico("grafFolha","bar",["Jul","Ago","Set","Out","Nov"],[398,402,405,409,412],"#c98f7a");
 grafico("grafFunil","bar",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],[120,64,28,9,5],"#b09a7a");
 grafico("grafClima","doughnut",["Satisfeitos","Neutros","Insatisfeitos"],[72,19,9],"#8fa98a");
+grafico("grafRot2","line",["1º tri","2º tri","3º tri","4º tri"],[2.4,2.1,1.9,1.8],"#8fa98a");
+grafico("grafClima2","doughnut",["Satisfeitos","Neutros","Insatisfeitos"],[72,19,9],"#8fa98a");
+paRenderDisc();paCarregar();
 </script>
 </body>
 </html>
