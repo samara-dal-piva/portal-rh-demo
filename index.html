@@ -132,9 +132,11 @@ footer{text-align:center;color:#666;font-size:13px;padding:20px}
 /* ===== PRIMEIRO ACESSO — cadastro do zero do colaborador ===== */
 #barraCandidato{display:none;background:linear-gradient(135deg,#a98a7d,#c99a86,#d9a679);color:#fff;padding:12px 18px;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
 #barraCandidato button{background:#fff;color:#8a6d5c;border:none;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px}
-body.modo-candidato aside,body.modo-candidato .perfil,body.modo-candidato #paCta,body.modo-candidato #linkCandidatoBox{display:none!important}
+body.modo-candidato aside,body.modo-candidato .perfil,body.modo-candidato #paCta,body.modo-candidato #linkCandidatoBox,body.modo-candidato #rhAprovarBox{display:none!important}
 body.modo-candidato .layout{display:block}
 body.modo-candidato .main{max-width:880px;margin:0 auto}
+body.modo-candidato:not(.pa-liberado) #primeiroAcesso{display:none!important}
+#primeiroAcesso.pa-so-login>h2,#primeiroAcesso.pa-so-login>.fluxo,#primeiroAcesso.pa-so-login>p.sub,#primeiroAcesso.pa-so-login #paProgressoPainel{display:none!important}
 body.modo-candidato #barraCandidato{display:flex}
 body.modo-candidato .topo-direita{display:none}
 .pa-cta{background:linear-gradient(135deg,#a98a7d,#c99a86,#d9a679);color:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 16px rgba(160,110,80,.35);margin:14px 0 4px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -364,7 +366,7 @@ body.modo-candidato .topo-direita{display:none}
 <button class="acao" onclick="paBuscarCandidato('pa')">🔎 Ver o resultado da minha ficha</button>
 <p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p><div id="paBuscaResultado" style="margin-top:12px"></div>
 <p style="font-size:13px;color:#666;margin-top:10px">Você fez a ficha de interesse? Com o seu CPF, veja o resultado: primeiro Aguardando, depois Aprovado ou Reprovado. Se for aprovado, você vai para o primeiro acesso e faz o cadastro completo aqui (dados, selfie, revisão e envio). O DISC que você fez na ficha já vem junto.</p></div>
-<div class="painel" style="margin-top:0">
+<div class="painel" id="paProgressoPainel" style="margin-top:0">
 <div class="pa-progresso"><div id="paBarra"></div></div>
 <div class="pa-etapas" id="paEtapas">
 <span data-passo="1" class="ativo">1 • Seus dados</span>
@@ -479,7 +481,8 @@ body.modo-candidato .topo-direita{display:none}
 <div class="fluxo" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px"><span class="fluxo-passo" data-etapa="1" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">1 • Ficha de Interesse</span><span>→</span><span class="fluxo-passo" data-etapa="2" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">2 • Status da Candidatura</span><span>→</span><span class="fluxo-passo" data-etapa="3" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">3 • Cadastro Senha e Login</span><span>→</span><span class="fluxo-passo" data-etapa="4" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">4 • Primeiro Acesso</span><span>→</span><span class="fluxo-passo" data-etapa="5" style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:999px;padding:5px 10px;font-weight:700">5 • Área do Colaborador</span></div><p style="font-size:13px;color:#666">Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.</p>
 <div class="painel" id="fiStatus" style="display:none"></div>
 <div class="painel" id="fiVoltarPainel"><h3>👀 Já fiz minha ficha — Acompanhar o status da minha candidatura</h3><p>Fez a ficha de interesse e quer voltar depois para acompanhar o status dela no portal? Clique abaixo e digite o seu CPF — aí você vê se está Aguardando, Aprovado ou Reprovado.</p><button class="acao" onclick="fiMostrarAcompanhamento()">👀 Acompanhar o status da minha candidatura</button></div>
-<div class="painel" id="linkCandidatoBox"><h3>🔗 Link de teste para candidatos</h3><p>Envie este link para outras pessoas testarem como se fosse real: elas veem só o fluxo do candidato (ficha, status, login, primeiro acesso e área do colaborador), sem o Painel Geral nem o menu de Admin/RH/Gestor. Depois que enviarem a ficha, elas ficam <b>Aguardando</b> — e você aprova no modo normal, aqui mesmo, com o botão “Simular aprovação do RH (demo)”.</p><p><b id="linkCandidatoTxt"></b></p><button class="acao" onclick="copiarLinkCandidato()">📋 Copiar link do candidato</button> <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="abrirModoCandidato()">👀 Abrir modo candidato</button><p id="linkCandidatoMsg" style="font-weight:700"></p><p style="font-size:13px;color:#666">Atenção (demo): os dados ficam só no navegador de quem preencheu (não há servidor nesta versão). Para o teste funcionar de ponta a ponta, a aprovação precisa ser feita no mesmo aparelho e navegador em que a ficha foi enviada: abra o link normal, vá em “Já fiz minha ficha”, digite o CPF e clique em “Simular aprovação do RH (demo)”. Depois o candidato consulta o status pelo CPF e segue para criar o login e a senha.</p></div>
+<div class="painel" id="linkCandidatoBox"><h3>🔗 Link de teste para candidatos</h3><p>Envie este link para outras pessoas testarem como se fosse real: elas veem só o fluxo do candidato (ficha, status, login, primeiro acesso e área do colaborador), sem o Painel Geral nem o menu de Admin/RH/Gestor. Depois que enviarem a ficha, elas ficam <b>Aguardando</b> — e você aprova no modo normal, aqui mesmo, gerando um <b>código de aprovação</b> para cada CPF (veja a caixa “Aprovar candidatura por CPF” logo abaixo).</p><p><b id="linkCandidatoTxt"></b></p><button class="acao" onclick="copiarLinkCandidato()">📋 Copiar link do candidato</button> <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="abrirModoCandidato()">👀 Abrir modo candidato</button><p id="linkCandidatoMsg" style="font-weight:700"></p><p style="font-size:13px;color:#666">Como funciona a aprovação em outro aparelho (demo): o candidato faz a ficha no aparelho dele e avisa o CPF para você. Você aprova no aparelho dela aqui embaixo e manda o código de 6 números para ele. O candidato digita o código no aparelho dele e segue para criar o login e a senha — não precisa ser no mesmo aparelho. Nesta demo não há servidor: o código é calculado a partir do CPF, por isso funciona em qualquer aparelho.</p></div>
+<div class="painel" id="rhAprovarBox"><h3>✅ Aprovar candidatura por CPF — outro aparelho</h3><p>Para aprovar alguém que fez a ficha em outro aparelho: digite o CPF que o candidato avisou e gere o código de aprovação. Depois mande o código para ele.</p><p style="font-size:13px;color:#666">O candidato faz a ficha no aparelho dele e avisa o CPF para a Samara. A Samara aprova no aparelho dela e manda o código. O candidato digita o código e segue.</p><label>CPF do candidato (só números) *</label><input id="rhAprovaCpf" placeholder="Ex.: 12345678900" inputmode="numeric"><label>Nome do candidato (opcional)</label><input id="rhAprovaNome" placeholder="Ex.: João da Silva"><p id="rhAprovaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="rhGerarCodigoAprovacao()">✅ Gerar código de aprovação</button><div id="rhAprovaResultado" style="margin-top:12px"></div></div>
 <div class="painel" id="fiFormPainel"><h3>📝 Minha Ficha de Interesse</h3>
 <label>Nome completo *</label><input id="fiNome" placeholder="Ex.: João da Silva">
 <label>Telefone / WhatsApp *</label><input id="fiFone" placeholder="Ex.: (49) 98811-2233">
@@ -1192,6 +1195,10 @@ let perfil="admin";
 const PARAMS_CAND=new URLSearchParams(location.search);
 const MODO_CANDIDATO=PARAMS_CAND.get("candidato")!==null||PARAMS_CAND.get("modo")==="candidato"||(location.hash||"").toLowerCase().indexOf("candidato")>=0;
 const CANDIDATO_PERMITIDO=["fichaInteresse","primeiroAcesso","meuPainel","funcionarios","assinaturas","ponto","treinamentos","beneficios","solicitacoes","comunicados","atestados","folha","feedback","tempo","trilha","aso"];
+// No modo candidato o Primeiro Acesso so eh liberado nesta sessao, depois
+// de aprovado + login criado/entrado. Recarregar o link volta para a ficha.
+var CANDIDATO_PA_LIBERADO=false;
+function liberarPAcandidato(){CANDIDATO_PA_LIBERADO=true;document.body.classList.add("pa-liberado");}
 function linkCandidatoURL(){return location.origin+location.pathname+"?candidato=1";}
 function sairModoCandidato(){location.href=location.origin+location.pathname;}
 function abrirModoCandidato(){location.href=linkCandidatoURL();}
@@ -1202,7 +1209,11 @@ if(!MODO_CANDIDATO)return;
 document.body.classList.add("modo-candidato");
 const sa=document.getElementById("saudacao");if(sa)sa.textContent="Olá! 👋";
 const sub=document.querySelector(".topbar .sub");if(sub)sub.textContent="Portal do Candidato — faça a sua ficha de interesse. ✨";
-if(NOVO&&(NOVO.loginCriado||NOVO.status==="aprovado"||NOVO.status==="liberado")){abrirPrimeiroAcesso();return;}
+// O link de candidato SEMPRE abre direto na ficha de interesse — nunca
+// no Primeiro Acesso, mesmo que ja exista um candidato aprovado salvo
+// neste navegador (era isso que fazia o Primeiro Acesso aparecer em cima
+// da ficha). O Primeiro Acesso so aparece depois, na mesma sessao, quando
+// ele ja foi aprovado e ja criou/entrou com login e senha.
 mostrar("fichaInteresse");
 }
 let desligamentoAna=false;
@@ -1214,7 +1225,8 @@ const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","f
 const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso","Ficha de interesse"];
 function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
-function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
+function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
+if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
 if(perfil==="funcionario"&&id==="entrevista"&&!temDesligamento()){alert("🔒 A entrevista de desligamento só aparece quando um desligamento for gerado para você.");return;}document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
 function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
@@ -1589,6 +1601,55 @@ function renderTrilha(){const eu=EMP().eu;const el=document.getElementById("minh
 
 function normNome(n){return (n||"").trim().toLowerCase().replace(/\s+/g," ");}
 function soDigitos(v){return (v||"").replace(/\D/g,"");}
+// Código de aprovação (demo, sem servidor): 6 números calculados a partir do
+// CPF, sempre o mesmo para aquele CPF, em qualquer aparelho. A Samara gera o
+// código no aparelho dela e manda para o candidato; o candidato digita o CPF
+// dele e o código no aparelho dele e o status vira Aprovado na hora, liberando
+// o login e o Primeiro Acesso. Não é senha: é só o código de aprovação.
+function codigoAprovacao(cpf){const d=soDigitos(cpf);if(d.length!==11)return "";let h=7;for(let i=0;i<d.length;i++){h=(h*31+parseInt(d[i],10)+i*13)%1000003;}return String(100000+(h%900000));}
+function codigoAprovacaoBox(prefix){
+return '<div style="background:#eef6ea;border:2px solid #b9d3ae;border-radius:12px;padding:12px;margin:10px 0"><h4>🔑 Tenho um código de aprovação do RH</h4><p style="font-size:13px;color:#555">O candidato faz a ficha no aparelho dele e avisa o CPF para a Samara. A Samara aprova no aparelho dela e manda o código. O candidato digita o código aqui e segue.</p><label><b>Seu CPF (só números)</b></label><input id="'+prefix+'CodigoCpf" placeholder="Ex.: 12345678900" inputmode="numeric"><label><b>Código de aprovação (6 números)</b></label><input id="'+prefix+'CodigoValor" placeholder="Ex.: 123456" inputmode="numeric" maxlength="6"><p id="'+prefix+'CodigoErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="'+prefix+'UsarCodigoAprovacao()">✅ Usar código de aprovação</button></div>';
+}
+function paAplicarCodigoAprovacao(cpf,codigo){
+const dig=soDigitos(cpf);
+if(dig.length!==11)return {ok:false,msg:"Digite o seu CPF com 11 números."};
+if(soDigitos(codigo).length!==6)return {ok:false,msg:"Digite o código de 6 números que o RH mandou."};
+if(soDigitos(codigo)!==codigoAprovacao(dig))return {ok:false,msg:"Esse código não bate com esse CPF. Confira os números — ou peça o código de novo para o RH."};
+let f=paBancoFichas().find(x=>soDigitos(x.cpf)===dig);
+if(!f){f={nome:"Candidato(a)",fone:"",email:"",cpf:dig,vaga:"Banco de talentos (qualquer vaga)",resumo:"",cvNome:"",foto:"",disc:null,status:"aprovado",enviadoEm:"04/12/2026"};}
+f.status="aprovado";paSalvarFichaInteresse(f);FICHA=f;
+NOVO={nome:f.nome,fone:f.fone,email:f.email,cpf:dig,status:"aprovado",empresa:empresa,foto:f.foto||"",disc:f.disc||null};
+return {ok:true,msg:"Aprovado! Agora crie o seu login e senha."};
+}
+function fiUsarCodigoAprovacao(){
+const cpfEl=document.getElementById("fiCodigoCpf");const codEl=document.getElementById("fiCodigoValor");const err=document.getElementById("fiCodigoErro");
+const r=paAplicarCodigoAprovacao(cpfEl?cpfEl.value:"",codEl?codEl.value:"");
+if(!r.ok){if(err)err.textContent=r.msg;return;}
+if(err)err.textContent="";fiMostrarStatus();paMostrarAcompanhamento();atualizarFluxo();
+const sec=document.getElementById("fiStatus");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
+function paUsarCodigoAprovacao(){
+const cpfEl=document.getElementById("paCodigoCpf");const codEl=document.getElementById("paCodigoValor");const err=document.getElementById("paCodigoErro");
+const r=paAplicarCodigoAprovacao(cpfEl?cpfEl.value:"",codEl?codEl.value:"");
+if(!r.ok){if(err)err.textContent=r.msg;return;}
+if(err)err.textContent="";fiMostrarStatus();paMostrarAcompanhamento();atualizarFluxo();
+const sec=document.getElementById("paAcompanhamento");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}
+function rhGerarCodigoAprovacao(){
+const cpfEl=document.getElementById("rhAprovaCpf");const nomeEl=document.getElementById("rhAprovaNome");const err=document.getElementById("rhAprovaErro");const res=document.getElementById("rhAprovaResultado");
+const cpf=cpfEl?cpfEl.value.trim():"";const nome=nomeEl?nomeEl.value.trim():"";
+if(soDigitos(cpf).length!==11){if(err)err.textContent="Digite o CPF do candidato com 11 números.";return;}
+if(err)err.textContent="";
+const codigo=codigoAprovacao(cpf);
+if(res)res.innerHTML='<div style="background:#eef6ea;border:2px solid #b9d3ae;border-radius:12px;padding:14px;text-align:center"><p style="font-size:15px">Código de aprovação'+(nome?" de <b>"+nome+"</b>":"")+' — CPF '+soDigitos(cpf)+'</p><p style="font-size:42px;font-weight:800;letter-spacing:8px;margin:6px 0" id="rhCodigoGerado">'+codigo+'</p><button class="acao" onclick="rhCopiarCodigo()">📋 Copiar código</button><p id="rhCodigoMsg" style="font-weight:700"></p><p style="font-size:13px;color:#555;text-align:left">Mande este código para o candidato. Ele abre o portal, vai em “Já fiz minha ficha”, digita o CPF dele e este código — aí o status dele vira Aprovado e ele cria o login e a senha e faz o primeiro acesso. O código é sempre o mesmo para esse CPF.</p></div>';
+}
+function rhCopiarCodigo(){
+const el=document.getElementById("rhCodigoGerado");const m=document.getElementById("rhCodigoMsg");const codigo=el?el.textContent.trim():"";
+const ok=function(){if(m)m.textContent="Código copiado! É só colar e enviar para o candidato. 🙂";};
+if(!codigo)return;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(codigo).then(ok).catch(function(){if(m)m.textContent="Não consegui copiar sozinho — copie o código acima.";});}
+else if(m){m.textContent="Copie o código acima.";}
+}
 const CAND_CHAVE="portalRhFichasInteresse";
 const LOGIN_CHAVE="portalRhLogins";
 const PA_CHAVE="portalRhNovoColaborador";
@@ -1629,9 +1690,9 @@ function paCarregar(){try{const s=localStorage.getItem(PA_CHAVE);if(!s)return;co
 function abrirPrimeiroAcesso(btn){
 if(paLogado()){mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);return;}
 if(NOVO&&NOVO.status==="aguardando"){mostrar("primeiroAcesso",btn||null);paMostrarAguardando();return;}
-if(NOVO&&NOVO.status==="liberado"){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
-if(NOVO&&NOVO.status==="aprovado"&&!NOVO.loginCriado){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
-if(NOVO&&NOVO.status==="aprovado"&&NOVO.loginCriado){mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
+if(NOVO&&NOVO.status==="liberado"){liberarPAcandidato();mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
+if(NOVO&&NOVO.status==="aprovado"&&!NOVO.loginCriado){liberarPAcandidato();mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
+if(NOVO&&NOVO.status==="aprovado"&&NOVO.loginCriado){liberarPAcandidato();mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
 mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);
 }
 function atualizarFluxo(){
@@ -1688,7 +1749,7 @@ const stNorm=st==="interesse"?"aguardando":st;
 // Status direto, sem campo de CPF: o CPF só aparece na consulta de retorno,
 // na ficha de interesse ("Já fiz minha ficha"). Quem já enviou a ficha vai
 // direto para a tela de status; quem volta depois consulta pelo CPF por lá.
-el.innerHTML='<div class="painel"><h3>👀 Acompanhe a sua ficha</h3>'+(vaga?'<p><b>'+nome+'</b> — vaga: <b>'+vaga+'</b></p>':'<p><b>'+nome+'</b></p>')+acompanhamentoPassos(stNorm)+bannerResultado(stNorm,nome)+'<p style="font-size:13px;color:#666">Voltou depois para consultar de novo? Vá em "Quero me candidatar" — "Já fiz minha ficha" — e digite o seu CPF.</p></div>';
+el.innerHTML='<div class="painel"><h3>👀 Acompanhe a sua ficha</h3>'+(vaga?'<p><b>'+nome+'</b> — vaga: <b>'+vaga+'</b></p>':'<p><b>'+nome+'</b></p>')+acompanhamentoPassos(stNorm)+bannerResultado(stNorm,nome)+(stNorm==="aguardando"?codigoAprovacaoBox("pa"):"")+'<p style="font-size:13px;color:#666">Voltou depois para consultar de novo? Vá em "Quero me candidatar" — "Já fiz minha ficha" — e digite o seu CPF.</p></div>';
 }
 function paBuscarStatusPorCpf(){
 const inp=document.getElementById("paAcompanhaCpf")||document.getElementById("fiAcompanhaCpf")||document.getElementById("paBuscaCpf");
@@ -1730,6 +1791,7 @@ fiMostrarStatus();paMostrarAcompanhamento();atualizarFluxo();
 }
 function paIrLogin(){
 if(!NOVO&&!FICHA)return;
+liberarPAcandidato();
 if(!NOVO&&FICHA)NOVO={nome:FICHA.nome,fone:FICHA.fone,email:FICHA.email,cpf:FICHA.cpf||"",status:"aprovado",empresa:empresa,foto:FICHA.foto||"",disc:FICHA.disc||null};
 mostrar("primeiroAcesso");paMostrarLogin();atualizarFluxo();
 }
@@ -1763,6 +1825,8 @@ if(typeof atualizarPaCta==="function")atualizarPaCta();
 }
 function paMostrarPasso(n){
 paEsconderStatusAposLogin();
+if(paLogado())liberarPAcandidato();
+const _s1=document.getElementById("primeiroAcesso");if(_s1)_s1.classList.remove("pa-so-login");
 [1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display=i===n?"block":"none";});
 const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
 const lg=document.getElementById("paLogin");if(lg)lg.style.display="none";
@@ -1843,6 +1907,8 @@ NOVO.status="aguardando";NOVO.enviadoEm="04/12/2026";paSalvar();paMostrarAguarda
 }
 function paMostrarAguardando(){
 paEsconderStatusAposLogin();
+if(paLogado())liberarPAcandidato();
+const _s2=document.getElementById("primeiroAcesso");if(_s2)_s2.classList.remove("pa-so-login");
 [1,2,3,4].forEach(i=>{const el=document.getElementById("paPasso"+i);if(el)el.style.display="none";});
 const lg0=document.getElementById("paLogin");if(lg0)lg0.style.display="none";
 const pb0=document.getElementById("paParabens");if(pb0)pb0.style.display="none";
@@ -1914,7 +1980,7 @@ el.innerHTML=cab+bannerResultado("aprovado",FICHA.nome)+'<p style="margin-top:10
 }else if(FICHA.status==="reprovado"){
 el.innerHTML=cab+bannerResultado("reprovado",FICHA.nome);
 }else{
-el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p>'+(MODO_CANDIDATO?'<p>⏳ Aguarde: o RH vai analisar a sua ficha. Quando for aprovado, volte aqui com o seu CPF para ver o resultado.</p>':'<p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>');
+el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p>'+codigoAprovacaoBox("fi")+(MODO_CANDIDATO?'<p>⏳ Aguarde: o RH vai analisar a sua ficha. Quando for aprovado, volte aqui com o seu CPF para ver o resultado — ou, se o RH já mandou o código de aprovação, digite o código acima.</p>':'<p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH (demo)</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH (demo)</button>');
 }
 el.innerHTML+='<p style="margin-top:12px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarAcompanhamento()">🔎 Consultar com outro CPF</button> <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">✏️ Corrigir / fazer uma nova ficha</button></p>';
 }
@@ -1925,7 +1991,7 @@ const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.displa
 const el=document.getElementById("fiStatus");if(!el)return;
 if(paLogado()){el.style.display="none";return;}
 el.style.display="block";
-el.innerHTML='<h3>👀 Acompanhe a sua ficha</h3><p>Voltou depois para consultar o status da sua ficha? Digite só o seu CPF aqui dentro para ver se está Aguardando, Aprovado ou Reprovado.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><label><b>Seu CPF (só números)</b></label><input id="fiAcompanhaCpf" placeholder="Ex.: 12345678900" inputmode="numeric"><p id="fiAcompanhaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="fiBuscarStatusPorCpf()">🔎 Ver o resultado da minha ficha</button><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p></div><div id="fiAcompanhaResultado"></div><p style="margin-top:10px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">← Voltar para a ficha de interesse</button></p>';
+el.innerHTML='<h3>👀 Acompanhe a sua ficha</h3><p>Voltou depois para consultar o status da sua ficha? Digite só o seu CPF aqui dentro para ver se está Aguardando, Aprovado ou Reprovado.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><label><b>Seu CPF (só números)</b></label><input id="fiAcompanhaCpf" placeholder="Ex.: 12345678900" inputmode="numeric"><p id="fiAcompanhaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="fiBuscarStatusPorCpf()">🔎 Ver o resultado da minha ficha</button><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p></div>'+codigoAprovacaoBox("fi")+'<div id="fiAcompanhaResultado"></div><p style="margin-top:10px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">← Voltar para a ficha de interesse</button></p>';
 const sec=document.getElementById("fichaInteresse");if(sec)sec.scrollIntoView({behavior:"smooth"});
 }
 function fiBuscarStatusPorCpf(){
@@ -1963,6 +2029,8 @@ function fiSimularReprovacao(){
 if(!FICHA)return;FICHA.status="reprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
 }
 function paMostrarLogin(){
+liberarPAcandidato();
+const _s0=document.getElementById("primeiroAcesso");if(_s0)_s0.classList.add("pa-so-login");
 const _ac=document.getElementById("paAcompanhamento");if(_ac)_ac.innerHTML="";
 const _pb=document.getElementById("paBuscaPainel");if(_pb)_pb.style.display="none";
 mostrar("primeiroAcesso");
@@ -1992,7 +2060,7 @@ if(senha!==conf){err.textContent="As duas senhas não estão iguais — digite d
 err.textContent="";
 const login=paTipoLogin()==="cpf"?soDigitos(NOVO.cpf):(NOVO.email||"");
 paSalvarLoginBanco(NOVO.cpf,{tipo:paTipoLogin(),login:login,senha:senha});
-NOVO.login=login;NOVO.loginCriado=true;PA_LOGADO=true;paSalvar();
+NOVO.login=login;NOVO.loginCriado=true;PA_LOGADO=true;paSalvar();liberarPAcandidato();
 alert("Login criado! Agora faça o seu cadastro completo no primeiro acesso.");
 mostrar("primeiroAcesso");paPreencherForm();paMostrarPasso(1);atualizarFluxo();
 }
@@ -2003,7 +2071,7 @@ const guardado=paLoginGuardado(NOVO.cpf);
 if(!guardado){err.textContent="Você ainda não criou um login — clique em Criar meu login primeiro.";return;}
 const senha=document.getElementById("paSenha").value;
 if(senha!==guardado.senha){err.textContent="Senha errada — tente de novo. Se esqueceu, na versão real dá para recuperar pelo e-mail.";return;}
-err.textContent="";NOVO.login=guardado.login;NOVO.loginCriado=true;PA_LOGADO=true;paSalvar();
+err.textContent="";NOVO.login=guardado.login;NOVO.loginCriado=true;PA_LOGADO=true;paSalvar();liberarPAcandidato();
 if(NOVO.status==="aguardando"){paMostrarAguardando();}
 else if(NOVO.status==="liberado"){paMostrarParabens();}
 else{mostrar("primeiroAcesso");paPreencherForm();paMostrarPasso(1);}
@@ -2011,6 +2079,8 @@ atualizarFluxo();
 }
 function paMostrarParabens(){
 paEsconderStatusAposLogin();
+if(paLogado())liberarPAcandidato();
+const _s3=document.getElementById("primeiroAcesso");if(_s3)_s3.classList.remove("pa-so-login");
 const lg=document.getElementById("paLogin");if(lg)lg.style.display="none";
 const ag=document.getElementById("paAguardando");if(ag)ag.style.display="none";
 const pb=document.getElementById("paParabens");if(pb)pb.style.display="block";
