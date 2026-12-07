@@ -189,6 +189,34 @@ body.modo-candidato .topo-direita{display:none}
 .org-pessoa b{display:block;font-size:14.5px}
 .org-pessoa span{display:block;font-size:12.5px;color:#8a7364}
 @media(max-width:900px){#graficosGerais{grid-template-columns:1fr}}
+/* ===== Versão celular (pedido da Samara em 07/12/2026): todos os portais adaptados ===== */
+@media(max-width:760px){
+.main{padding:16px 12px 44px}
+aside{padding:14px 10px}
+#menu button{padding:11px 12px;font-size:14.5px}
+h2{font-size:22px}
+.sub{font-size:13.5px}
+.perfil{flex-wrap:wrap}
+.perfil select{flex:1;min-width:150px}
+.org div{min-width:0}
+.org-cols{grid-template-columns:1fr}
+.org-pessoas{grid-template-columns:1fr}
+#cartoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+.grid{grid-template-columns:1fr!important}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}
+input,select,textarea{max-width:100%}
+.pa-opcao{min-width:120px!important}
+#paEtapas{flex-wrap:wrap}
+#barraCandidato{flex-wrap:wrap;gap:8px}
+.topo-direita{gap:8px}
+canvas{max-width:100%!important}
+.dash,.dash3,.horas-grid{grid-template-columns:1fr!important}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{min-width:0}
+.kpi .valor{font-size:19px}
+#graficosGerais{grid-template-columns:1fr!important}
+.anel{margin:0 auto}
+}
 </style>
 </head>
 <body>
