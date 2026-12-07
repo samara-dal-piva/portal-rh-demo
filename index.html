@@ -1257,7 +1257,7 @@ mostrar("fichaInteresse");
 let desligamentoAna=false;
 const BLOQ_FUNC=["organograma","admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios","fichaInteresse","trilha","tempo","aniversariantes"];
 const BLOQ_GESTOR=["configuracoes","controle-acesso"];
-const BLOQ_RH=["consultoria"];
+const BLOQ_RH=["consultoria","fichaInteresse","primeiroAcesso"];
 function bloqueado(id){if(perfil==="pj")return !ALVO_PJ.includes(id);if(["pjNotas","pjPagamento","pjDocumentos","meuPainelPJ"].includes(id))return true;if(perfil==="funcionario")return BLOQ_FUNC.includes(id);if(perfil==="gestor")return BLOQ_GESTOR.includes(id);if(perfil==="rh")return BLOQ_RH.includes(id);return false;}
 const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aso","beneficios","comunicados","fale-rh"];
 const ALVO_PJ=["painel","meuPainelPJ","pjNotas","pjPagamento","pjDocumentos"];
@@ -1370,16 +1370,24 @@ const ehFunc=perfil==="funcionario";const ehPJ=perfil==="pj";
 // colaborador: sem seletores no topo — login automático, empresa e perfil já definidos
 const perfilBox=document.querySelector(".perfil");if(perfilBox)perfilBox.style.display=(ehFunc||ehPJ)?"none":"";
 // menu: colaborador só vê os botões do próprio perfil
-document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="pj"&&!ALVO_PJ.includes(alvo))esconder=true;if(perfil!=="pj"&&ALVO_PJ.includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="pj"&&/abrirPrimeiroAcesso|irDocumentos/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
+document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="pj"&&!ALVO_PJ.includes(alvo))esconder=true;if(perfil!=="pj"&&ALVO_PJ.includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="pj"&&/abrirPrimeiroAcesso|irDocumentos/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="rh"&&/abrirPrimeiroAcesso/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
 // grupo do menu sem nenhum botão visível some também (ex.: RH vazio para o colaborador)
 document.querySelectorAll("nav .menu-grupo").forEach(g=>{let el=g.nextElementSibling,temVisivel=false;while(el&&!el.classList.contains("menu-grupo")){if(el.tagName==="BUTTON"&&el.style.display!=="none")temVisivel=true;el=el.nextElementSibling;}g.style.display=temVisivel?"":"none";});
 // título da tela de perfil: colaborador vê "Meus Dados"; RH/Admin veem "Funcionários"
-const ft=document.getElementById("funcTitulo");if(ft)ft.textContent=ehFunc?"👤 Meus Dados":"👥 Funcionários";
+const ft=document.getElementById("funcTitulo");if(ft)ft.textContent=ehFunc?"👤 Meus Dados":perfil==="rh"?"👥 Colaboradores":"👥 Funcionários";
 // menu: colaborador tem um botão só para perfil+documentos ("Meu Perfil / Meus Dados")
 const btnPerfil=[...document.querySelectorAll("nav button")].find(b=>(b.getAttribute("onclick")||"")==="mostrar('funcionarios',this)");
 const btnDocs=[...document.querySelectorAll("nav button")].find(b=>(b.getAttribute("onclick")||"")==="irDocumentos(this)");
-if(btnPerfil)btnPerfil.textContent=ehFunc?"👤 Meu Perfil / Meus Dados":"👤 Meu Perfil";
+// RH: menu com nomes de gestão, sem a parte do colaborador
+const ehRH=perfil==="rh";
+const grupoPortal=[...document.querySelectorAll("nav .menu-grupo")].find(g=>g.textContent.trim()==="Meu Portal"||g.textContent.trim()==="Gestão de Pessoas");
+if(grupoPortal)grupoPortal.textContent=ehRH?"Gestão de Pessoas":"Meu Portal";
+const rotulosRH={"ponto":"⏰ Ponto","folha":"💰 Folha de Pagamento","beneficios":"💙 Benefícios","solicitacoes":"📋 Solicitações","treinamentos":"🎓 Treinamentos"};
+const rotulosPadrao={"ponto":"⏰ Meu Ponto","folha":"💰 Holerite","beneficios":"💙 Meus Benefícios","solicitacoes":"📋 Minhas Solicitações","treinamentos":"🎓 Meus Treinamentos"};
+document.querySelectorAll("nav button").forEach(b=>{const mm=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);if(!mm)return;const alvo=mm[1];if(rotulosRH[alvo])b.textContent=ehRH?rotulosRH[alvo]:rotulosPadrao[alvo];});
+if(btnPerfil)btnPerfil.textContent=ehFunc?"👤 Meu Perfil / Meus Dados":ehRH?"👥 Colaboradores":"👤 Meu Perfil";
 if(btnDocs)btnDocs.style.display=(ehFunc||ehPJ)?"none":"";
+if(btnDocs&&!ehFunc&&!ehPJ)btnDocs.textContent=ehRH?"📄 Assinaturas e Documentos":"📄 Meus Documentos";
 // painel geral: colaborador não vê KPIs, organograma, custos, indicadores nem gráficos da empresa
 const toggle=(id,show)=>{const el=document.getElementById(id);if(el)el.style.display=show?"":"none";};
 toggle("kpisGerais",!ehFunc&&!ehPJ);toggle("dashGeral",!ehFunc&&!ehPJ);toggle("dash3Geral",!ehFunc&&!ehPJ);toggle("dashComunicados",!ehFunc&&!ehPJ);toggle("graficosGerais",!ehFunc&&!ehPJ);toggle("painelVencimentos",!ehFunc&&!ehPJ);
@@ -2328,7 +2336,7 @@ const txt=document.getElementById("paCtaTxt");
 // Acesso é uma seção separada, só no menu e na sua própria tela.
 const _fi=document.getElementById("fichaInteresse");
 if(paLogado()||(_fi&&_fi.classList.contains("ativa"))){if(cta)cta.style.display="none";return;}
-if(cta)cta.style.display=(perfil==="funcionario"||perfil==="pj")?"none":"";
+if(cta)cta.style.display=(perfil==="funcionario"||perfil==="pj"||perfil==="rh")?"none":"";
 if(btn){
 if(NOVO&&NOVO.status==="aguardando")btn.textContent="⏳ Ver status da minha ficha";
 else if(NOVO&&NOVO.loginCriado)btn.textContent="Continuar meu cadastro →";
