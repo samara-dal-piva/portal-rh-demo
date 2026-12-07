@@ -406,6 +406,12 @@ body.modo-candidato .topo-direita{display:none}
 <label>Sexo</label><select id="paSexo"><option value="">Selecione...</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não informar</option></select>
 <label>Setor (demo — escolha o setor da vaga) *</label><select id="paSetor"><option value="">Selecione...</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
 <label>Função / cargo (demo) *</label><input id="paCargo" placeholder="Ex.: Auxiliar de Produção">
+<label>Você vai usar o transporte gratuito da empresa?</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<label class="pa-opcao" style="flex:1;min-width:150px"><input type="radio" name="paTransporte" value="Sim"> 🚌 Sim, vou usar</label>
+<label class="pa-opcao" style="flex:1;min-width:150px"><input type="radio" name="paTransporte" value="Não"> Não vou usar</label>
+</div>
+<p style="font-size:13px;color:#666">🚌 Observação: o transporte gratuito da empresa passa pelas cidades <b>Descanso</b>, <b>Belmonte</b> e <b>Santa Helena</b> — marque Sim se você vai usar.</p>
 <p id="paErro1" style="color:#b5654a;font-weight:700"></p>
 <button class="acao" onclick="paValidarPasso1()">Continuar para a foto →</button>
 </div></div>
@@ -1233,6 +1239,7 @@ let empresa="sol";
 let FUNC=EMPRESAS.sol.func;
 const CLIMA_AREAS={sol:[{area:"Operações/Produção",clima:7.2},{area:"Comercial/Vendas",clima:9.1},{area:"Administrativo",clima:8.6},{area:"Logística",clima:7.8},{area:"RH",clima:8.9}],horizonte:[{area:"Operações/Produção",clima:7.4},{area:"Comercial/Vendas",clima:8.8},{area:"Administrativo",clima:8.2},{area:"Logística",clima:6.9},{area:"RH",clima:8.5}]};
 const HIERARQUIA_DEMO={sol:"Paulo Andrade — Gerente de Operações",horizonte:"Marina Duarte — Gerente de Operações"};
+const DIRECAO_DEMO={sol:"Ricardo Almeida — Diretor",horizonte:"Fernanda Costa — Diretora"};
 const ALERTAS_DEMO={sol:{atestHoje:"16h",atestMes:"96h",expN:"2",expD:"45 dias: Beatriz Lima (22/12) • 90 dias: Lucas Mendes (19/12)",tempoN:"1",tempoD:"Beatriz Lima — 2 anos em 20/01",assinD:"Contrato de trabalho — Ana Souza • Termo de confidencialidade — LimpSul Serviços LTDA",solicD:"Férias — Ana Souza • Folga — Carlos Silva"},horizonte:{atestHoje:"8h",atestMes:"54h",expN:"1",expD:"90 dias: Sofia Ramos (12/01)",tempoN:"1",tempoD:"Sofia Ramos — 1 ano em 12/01",assinD:"Contrato de trabalho — Juliana Prado • Termo de confidencialidade — Limpeza Horizonte",solicD:"Férias — Juliana Prado • Hora extra — André Luiz"}};
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
@@ -1256,6 +1263,7 @@ let perfil="admin";
 // e de perfil, nem dados da empresa. Sem o parâmetro, abre como antes.
 const PARAMS_CAND=new URLSearchParams(location.search);
 const MODO_CANDIDATO=PARAMS_CAND.get("candidato")!==null||PARAMS_CAND.get("modo")==="candidato"||(location.hash||"").toLowerCase().indexOf("candidato")>=0;
+let AREA_LIBERADA=false;
 const CANDIDATO_PERMITIDO=["fichaInteresse","primeiroAcesso","meuPainel","funcionarios","assinaturas","ponto","treinamentos","beneficios","solicitacoes","comunicados","atestados","folha","feedback","tempo","trilha","aso"];
 // No modo candidato o Primeiro Acesso so eh liberado nesta sessao, depois
 // de aprovado + login criado/entrado. Recarregar o link volta para a ficha.
@@ -1279,11 +1287,11 @@ const sub=document.querySelector(".topbar .sub");if(sub)sub.textContent="Portal 
 mostrar("fichaInteresse");
 }
 let desligamentoAna=false;
-const BLOQ_FUNC=["organograma","admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios","fichaInteresse","trilha","tempo","aniversariantes"];
+const BLOQ_FUNC=["admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios","fichaInteresse","trilha","tempo","aniversariantes"];
 const BLOQ_GESTOR=["configuracoes","controle-acesso"];
 const BLOQ_RH=["consultoria","fichaInteresse","primeiroAcesso"];
 function bloqueado(id){if(perfil==="pj")return !ALVO_PJ.includes(id);if(["pjNotas","pjPagamento","pjDocumentos","meuPainelPJ"].includes(id))return true;if(perfil==="funcionario")return BLOQ_FUNC.includes(id);if(perfil==="gestor")return BLOQ_GESTOR.includes(id);if(perfil==="rh")return BLOQ_RH.includes(id);return false;}
-const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aso","beneficios","comunicados","fale-rh"];
+const ALVO_FUNC=["painel","funcionarios","assinaturas","organograma","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aso","beneficios","comunicados","fale-rh"];
 const ALVO_PJ=["painel","meuPainelPJ","pjNotas","pjPagamento","pjDocumentos","comunicados"];
 const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso","Ficha de interesse"];
 function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
@@ -1295,12 +1303,12 @@ function baixarTermoRescisao(){const e=EMP().eu,emp=EMP().nome,nome=e.nome;const
 
 function validarTermoRescisao(){TERMO_RESCISAO.validado=true;TERMO_RESCISAO.enviado=true;render();mostrar("entrevista");alert("Demo: termo de rescisão validado pelo RH. Pagamento liberado no portal.");}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
-function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
+function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
 if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(perfil==="pj"&&id==="painel")id="meuPainelPJ";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(id==="meuPainelPJ"&&perfil!=="pj")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
 document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||perfil==="pj"||perfil==="rh"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
 function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
-function irDocumentos(btn){mostrar(perfil==="funcionario"?"funcionarios":"assinaturas",btn);}
+function irDocumentos(btn){mostrar("assinaturas",btn);}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
 function statusTag(s){return s==="Entrevista"||s==="Aprovado"?"verde":s==="Novo"||s==="Em análise"?"amarelo":s==="Reprovado"?"rosa":"roxo";}
 function renderCV(){
@@ -1398,7 +1406,7 @@ const ehFunc=perfil==="funcionario";const ehPJ=perfil==="pj";
 // colaborador: sem seletores no topo — login automático, empresa e perfil já definidos
 const perfilBox=document.querySelector(".perfil");if(perfilBox)perfilBox.style.display=(ehFunc||ehPJ||perfil==="rh")?"none":"";
 // menu: colaborador só vê os botões do próprio perfil
-document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="pj"&&!ALVO_PJ.includes(alvo))esconder=true;if(perfil!=="pj"&&ALVO_PJ.includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="pj"&&/abrirPrimeiroAcesso|irDocumentos/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="rh"&&/abrirPrimeiroAcesso/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
+document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="pj"&&!ALVO_PJ.includes(alvo))esconder=true;if(perfil!=="pj"&&["meuPainelPJ","pjNotas","pjPagamento","pjDocumentos"].includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="pj"&&/abrirPrimeiroAcesso|irDocumentos/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="rh"&&/abrirPrimeiroAcesso/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
 // grupo do menu sem nenhum botão visível some também (ex.: RH vazio para o colaborador)
 document.querySelectorAll("nav .menu-grupo").forEach(g=>{let el=g.nextElementSibling,temVisivel=false;while(el&&!el.classList.contains("menu-grupo")){if(el.tagName==="BUTTON"&&el.style.display!=="none")temVisivel=true;el=el.nextElementSibling;}g.style.display=temVisivel?"":"none";});
 // título da tela de perfil: colaborador vê "Meus Dados"; RH/Admin veem "Funcionários"
@@ -1414,8 +1422,8 @@ const rotulosRH={"ponto":"⏰ Ponto","folha":"💰 Folha de Pagamento","benefici
 const rotulosPadrao={"ponto":"⏰ Meu Ponto","folha":"💰 Holerite","beneficios":"💙 Meus Benefícios","solicitacoes":"📋 Minhas Solicitações","treinamentos":"🎓 Meus Treinamentos"};
 document.querySelectorAll("nav button").forEach(b=>{const mm=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);if(!mm)return;const alvo=mm[1];if(rotulosRH[alvo])b.textContent=ehRH?rotulosRH[alvo]:rotulosPadrao[alvo];});
 if(btnPerfil)btnPerfil.textContent=ehFunc?"👤 Meu Perfil / Meus Dados":ehRH?"👥 Colaboradores":"👤 Meu Perfil";
-if(btnDocs)btnDocs.style.display=(ehFunc||ehPJ)?"none":"";
-if(btnDocs&&!ehFunc&&!ehPJ)btnDocs.textContent=ehRH?"📄 Assinaturas e Documentos":"📄 Meus Documentos";
+if(btnDocs)btnDocs.style.display=ehPJ?"none":"";
+if(btnDocs&&!ehPJ)btnDocs.textContent=ehRH?"📄 Assinaturas e Documentos":"📄 Meus Documentos";
 // painel geral: colaborador não vê KPIs, organograma, custos, indicadores nem gráficos da empresa
 const toggle=(id,show)=>{const el=document.getElementById(id);if(el)el.style.display=show?"":"none";};
 toggle("kpisGerais",!ehFunc&&!ehPJ);toggle("dashGeral",!ehFunc&&!ehPJ);toggle("dash3Geral",!ehFunc&&!ehPJ);toggle("cardMeuPortal",perfil!=="rh");toggle("cardMeuDesenv",perfil!=="rh");document.getElementById("dash3Geral").style.gridTemplateColumns=(perfil==="rh")?"1fr":"";toggle("dashComunicados",!ehFunc&&!ehPJ&&perfil!=="rh");toggle("felizBanner",perfil!=="rh");toggle("graficosGerais",!ehFunc&&!ehPJ);toggle("painelVencimentos",!ehFunc&&!ehPJ);
@@ -1424,10 +1432,10 @@ toggle("admitirFotoPainel",!ehFunc); // Admitir com Foto é do RH/Admin — não
 toggle("feriasFunc",ehFunc);toggle("solicGeral",!ehFunc);toggle("docsFunc",ehFunc);toggle("faleRhFunc",true);toggle("minhaTrilha",ehFunc);
 toggle("tabelaPonto",!ehFunc);
 toggle("tabelaFunc",!ehFunc); // A tabela Nome/Área/Cargo/Admissão/Salário não aparece para o colaborador
-// Meu Perfil e Meus Documentos numa tela só (colaborador): os painéis de documentos
-// (dados, envio do contrato e termos aguardando assinatura) aparecem dentro de Funcionários;
-// para RH/Admin/Gestor eles continuam na seção Assinatura Digital.
-(function(){const funcSec=document.getElementById("funcionarios");const asinSec=document.getElementById("assinaturas");const alvo=document.getElementById("admitirFotoPainel");["docsFunc","enviarContrato"].forEach(id=>{const p=document.getElementById(id);if(!p)return;if(ehFunc){if(p.parentElement!==funcSec)funcSec.insertBefore(p,alvo);}else if(p.parentElement!==asinSec)asinSec.appendChild(p);});})();
+// Meus Documentos fica separado de Meu Perfil / Meus Dados (pedido da Samara em
+// 07/12/2026): os painéis de documentos (dados, envio do contrato e termos aguardando
+// assinatura) ficam sempre na seção Assinatura Digital, com item próprio no menu.
+(function(){const asinSec=document.getElementById("assinaturas");["docsFunc","enviarContrato"].forEach(id=>{const p=document.getElementById(id);if(!p)return;if(p.parentElement!==asinSec)asinSec.appendChild(p);});})();
 // feedback: colaborador vê a avaliação recebida; gestor/RH/Admin veem o formulário de avaliação
 const ag=document.getElementById("avaliacaoGestor");
 if(ag){document.getElementById("avaliacaoRecebida").style.display=ehFunc?"block":"none";document.getElementById("avaliacaoForm").style.display=ehFunc?"none":"block";}
@@ -1622,7 +1630,8 @@ document.getElementById("tabPonto").innerHTML=(ehGestor?E.ponto.filter(r=>r.seto
 document.getElementById("tabContratos").innerHTML=(ehGestor?E.contratos.filter(c=>c.area===SETOR_GESTOR()):E.contratos).map(c=>`<tr><td>${c.prest}</td><td>${c.serv}</td><td>${c.venc}</td><td><span class="tag ${c.status==="Ativo"?"verde":"amarelo"}">${c.status}</span></td></tr>`).join("");
 const orgEmoji={"Administrativo":"🏢","Operações/Produção":"🏭","Comercial/Vendas":"🛍️"};
 document.getElementById("orgCols").innerHTML=E.org.map(o=>`<div class="org-col"><b>${orgEmoji[o.nome]||"🏢"} ${o.nome}</b><small>${o.desc}</small>${o.subs.map(s2=>`<div class="subarea">${s2}</div>`).join("")}</div>`).join("");
-document.getElementById("orgLista").innerHTML=(ehGestor?E.orgSecao.filter(o=>o.area===SETOR_GESTOR()):E.orgSecao).map(o=>'<div class="org-area" onclick="orgToggle(this)"><b>'+o.nome+'</b> <span style="color:#8a7364;font-size:13px">▼ ver equipe</span><br>'+o.desc+'<div class="org-pessoas">'+orgPessoasHtml(o.area)+'</div></div>').join("");
+if(ehFunc){const euO=EMP().eu;const cadeiaOrg=[["🏢","Direção",DIRECAO_DEMO[empresa]||"Direção da empresa"],["🏢","Gerência",HIERARQUIA_DEMO[empresa]||"Gerência da empresa"],["👥","Coordenação",(euO.gestor||"A definir pelo RH")+" — Coordenação de "+euO.area],["🙋","Você",euO.nome+" — "+euO.cargo]];document.getElementById("orgLista").innerHTML='<div style="max-width:520px;margin:0 auto">'+cadeiaOrg.map((n,i,a)=>'<div style="background:'+(i===a.length-1?"#f6e8d5":"#fff")+';border:2px solid #e3d3bd;border-radius:14px;padding:12px 16px;text-align:center"><div style="font-size:12px;font-weight:700;color:#8a7364;text-transform:uppercase;letter-spacing:.06em">'+n[0]+" "+n[1]+'</div><div style="font-size:16px;font-weight:700;margin-top:2px">'+n[2]+'</div></div>'+(i<a.length-1?'<div style="text-align:center;font-size:18px;color:#b09a7a;line-height:1.1">⬇</div>':"")).join("")+'</div><p style="text-align:center;font-size:13px;color:#8a7364;margin-top:10px">Resumo da gestão até chegar a você — só nomes e cargos, sem salários. 🔒</p>';}
+else{document.getElementById("orgLista").innerHTML=(ehGestor?E.orgSecao.filter(o=>o.area===SETOR_GESTOR()):E.orgSecao).map(o=>'<div class="org-area" onclick="orgToggle(this)"><b>'+o.nome+'</b> <span style="color:#8a7364;font-size:13px">▼ ver equipe</span><br>'+o.desc+'<div class="org-pessoas">'+orgPessoasHtml(o.area)+'</div></div>').join("");}
 document.getElementById("legendaCustos").innerHTML=E.custos.map(c=>`<li><span class="dot" style="background:${c.cor}"></span><b>${c.setor} ${c.pct}%</b>R$ ${c.valor} mil</li>`).join("");
 document.getElementById("custoTotalMes").textContent="💰 R$ "+(E.folha/1000)+" mil — Total / mês";
 document.getElementById("custoResumoComp").textContent="Salários R$ "+E.custos.reduce((a,c)=>a+Math.round(c.valor*.70),0)+" mil • Horas extras "+E.horas.reduce((a,b)=>a+b.he,0)+"h (R$ "+E.custos.reduce((a,c)=>a+Math.round(c.valor*.05),0)+" mil) • Horas falta "+E.horas.reduce((a,b)=>a+Math.round(b.he*.35),0)+"h • Férias R$ "+E.custos.reduce((a,c)=>a+Math.round(c.valor*.08),0)+" mil • Imposto R$ "+E.custos.reduce((a,c)=>a+(c.valor-Math.round(c.valor*.70)-Math.round(c.valor*.05)-Math.round(c.valor*.08)),0)+" mil";
@@ -1768,7 +1777,7 @@ function renderAtestados(){const eu=EMP().eu;const el=document.getElementById("l
 function enviarAtestado(){const eu=EMP().eu;const data=document.getElementById("atestData").value;const dias=+document.getElementById("atestDias").value||1;if(!data){alert("Demo: escolha a data do atestado.");return;}const fmt=parseISO(data).toLocaleDateString("pt-BR");eu.atestados.unshift({data:fmt,dias:dias,status:"Recebido"});document.getElementById("atestData").value="";renderAtestados();alert("Demo: atestado enviado ao RH. Status: Recebido. O RH vai lançar e o status vai mudar aqui.");}
 function avancarAtestado(i){const a=EMP().eu.atestados[i];if(!a)return;a.status=a.status==="Recebido"?"Aguardando lançamento":"Finalizado";renderAtestados();}
 function renderDocs(){const eu=EMP().eu;if(!eu.documentos)return;const d=eu.documentos;const chk=document.getElementById("docsChecklist");if(chk){const campos=[["Data de nascimento",d.nascimento],["Endereço",d.endereco],["Telefone",d.telefone],["E-mail",d.email],["Selfie",d.selfie],["Contato de emergência — nome",d.emergenciaNome],["Contato de emergência — telefone",d.emergenciaFone],["Nome da mãe",d.mae],["Local de nascimento",d.localNasc],["Escolaridade",d.escolaridade],["Nacionalidade",d.nacionalidade],["Cor",d.cor],["Sexo",d.sexo]];chk.innerHTML="<ul>"+campos.map(([r,v])=>`<li>${v?"✅":"⏳"} <b>${r}:</b> ${v||"falta preencher"}</li>`).join("")+"</ul><p><b>Status no RH:</b> "+d.statusAnalise+"</p>";}const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined)el.value=v;};const conv=d.nascimento?d.nascimento.split("/").reverse().join("-"):"";set("docNasc",conv);set("docEndereco",d.endereco);set("docFone",d.telefone);set("docEmail",d.email);set("docEmergNome",d.emergenciaNome);set("docEmergFone",d.emergenciaFone);set("docMae",d.mae);set("docLocalNasc",d.localNasc);set("docEscolaridade",d.escolaridade);set("docNacionalidade",d.nacionalidade);set("docCor",d.cor);set("docSexo",d.sexo);}
-function abrirAtualizarDados(){mostrar("funcionarios");const c=document.getElementById("docsFormCampos");if(c)c.style.display="";const p=document.getElementById("docsFunc");if(p)p.scrollIntoView({behavior:"smooth",block:"start"});}
+function abrirAtualizarDados(){mostrar("assinaturas");const c=document.getElementById("docsFormCampos");if(c)c.style.display="";const p=document.getElementById("docsFunc");if(p)p.scrollIntoView({behavior:"smooth",block:"start"});}
 function clicarAtualizarDados(){const c=document.getElementById("docsFormCampos");if(c&&c.style.display==="none"){abrirAtualizarDados();}else{salvarDocs();}}
 function salvarDocs(){const eu=EMP().eu;const d=eu.documentos;const g=id=>document.getElementById(id).value.trim();const nasc=document.getElementById("docNasc").value;d.nascimento=nasc?nasc.split("-").reverse().join("/"):"";d.endereco=g("docEndereco");d.telefone=g("docFone");d.email=g("docEmail");const sf=document.getElementById("docSelfie");if(sf&&sf.files&&sf.files.length)d.selfie="Selfie enviada ✅";d.emergenciaNome=g("docEmergNome");d.emergenciaFone=g("docEmergFone");d.mae=g("docMae");d.localNasc=g("docLocalNasc");d.escolaridade=g("docEscolaridade");d.nacionalidade=g("docNacionalidade");d.cor=g("docCor");d.sexo=g("docSexo");d.statusAnalise="Aguardando análise do RH";renderDocs();const c=document.getElementById("docsFormCampos");if(c)c.style.display="none";alert("Demo: seus documentos foram enviados/atualizados. O RH vai analisar — o status aparece aqui.");}
 function escolherDuvida(el,txt){document.querySelectorAll("#faleChips .chip").forEach(c=>c.classList.remove("sel"));el.classList.add("sel");document.getElementById("faleAssunto").value=txt;}
@@ -2043,7 +2052,7 @@ const sec=document.getElementById("primeiroAcesso");if(sec)sec.scrollIntoView({b
 }
 function paLerPasso1(){
 const g=id=>{const el=document.getElementById(id);return el?el.value.trim():"";};
-return {nome:g("paNome"),cpf:g("paCpf"),nasc:g("paNasc"),endereco:g("paEndereco"),fone:g("paFone"),email:g("paEmail"),emergNome:g("paEmergNome"),emergFone:g("paEmergFone"),mae:g("paMae"),localNasc:g("paLocalNasc"),escolaridade:g("paEscolaridade"),nacionalidade:g("paNacionalidade"),cor:g("paCor"),sexo:g("paSexo"),setor:g("paSetor"),cargo:g("paCargo")};
+return {nome:g("paNome"),cpf:g("paCpf"),nasc:g("paNasc"),endereco:g("paEndereco"),fone:g("paFone"),email:g("paEmail"),emergNome:g("paEmergNome"),emergFone:g("paEmergFone"),mae:g("paMae"),localNasc:g("paLocalNasc"),escolaridade:g("paEscolaridade"),nacionalidade:g("paNacionalidade"),cor:g("paCor"),sexo:g("paSexo"),setor:g("paSetor"),cargo:g("paCargo"),transporte:(document.querySelector('input[name="paTransporte"]:checked')||{value:""}).value};
 }
 function paValidarPasso1(){
 const d=paLerPasso1();
@@ -2063,7 +2072,7 @@ paSalvar();paMostrarPasso(2);
 function paPreencherForm(){
 if(!NOVO)return;
 const s=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.value=v;};
-s("paNome",NOVO.nome);s("paCpf",NOVO.cpf);s("paNasc",NOVO.nasc);s("paEndereco",NOVO.endereco);s("paFone",NOVO.fone);s("paEmail",NOVO.email);s("paEmergNome",NOVO.emergNome);s("paEmergFone",NOVO.emergFone);s("paMae",NOVO.mae);s("paLocalNasc",NOVO.localNasc);s("paEscolaridade",NOVO.escolaridade);s("paNacionalidade",NOVO.nacionalidade);s("paCor",NOVO.cor);s("paSexo",NOVO.sexo);s("paSetor",NOVO.setor);s("paCargo",NOVO.cargo);
+s("paNome",NOVO.nome);s("paCpf",NOVO.cpf);s("paNasc",NOVO.nasc);s("paEndereco",NOVO.endereco);s("paFone",NOVO.fone);s("paEmail",NOVO.email);s("paEmergNome",NOVO.emergNome);s("paEmergFone",NOVO.emergFone);s("paMae",NOVO.mae);s("paLocalNasc",NOVO.localNasc);s("paEscolaridade",NOVO.escolaridade);s("paNacionalidade",NOVO.nacionalidade);s("paCor",NOVO.cor);s("paSexo",NOVO.sexo);s("paSetor",NOVO.setor);s("paCargo",NOVO.cargo);if(NOVO.transporte){const rT=document.querySelector('input[name="paTransporte"][value="'+NOVO.transporte+'"]');if(rT)rT.checked=true;}
 if(NOVO.foto){const pv=document.getElementById("paFotoPrevia");if(pv)pv.innerHTML='<img class="pa-foto-prev" src="'+NOVO.foto+'" alt="Prévia da foto">';}
 if(NOVO.disc){const dr=document.getElementById("paDiscResultado");if(dr)dr.innerHTML=paFichaDiscHtml(NOVO.disc);const bc=document.getElementById("paBtnDiscCont");if(bc)bc.style.display="";}
 }
@@ -2099,7 +2108,7 @@ paAtualizarPassoDisc();
 function paMontarResumo(){
 const d=NOVO||{};
 const fmtNasc=d.nasc?d.nasc.split("-").reverse().join("/"):"—";
-const linhas=[["Nome completo",d.nome],["CPF",d.cpf],["Data de nascimento",fmtNasc],["Endereço",d.endereco],["Telefone / WhatsApp",d.fone],["E-mail",d.email],["Contato de emergência",d.emergNome+" — "+d.emergFone],["Nome da mãe",d.mae],["Local de nascimento",d.localNasc],["Escolaridade",d.escolaridade],["Nacionalidade",d.nacionalidade],["Cor",d.cor||"—"],["Sexo",d.sexo||"—"],["Setor",d.setor],["Função / cargo",d.cargo]];
+const linhas=[["Nome completo",d.nome],["CPF",d.cpf],["Data de nascimento",fmtNasc],["Endereço",d.endereco],["Telefone / WhatsApp",d.fone],["E-mail",d.email],["Contato de emergência",d.emergNome+" — "+d.emergFone],["Nome da mãe",d.mae],["Local de nascimento",d.localNasc],["Escolaridade",d.escolaridade],["Nacionalidade",d.nacionalidade],["Cor",d.cor||"—"],["Sexo",d.sexo||"—"],["Setor",d.setor],["Função / cargo",d.cargo],["Transporte gratuito da empresa",d.transporte||"—"]];
 document.getElementById("paResumo").innerHTML=
 (d.foto?'<p><b>Sua foto:</b><br><img class="pa-foto-prev" src="'+d.foto+'" alt="Foto do novo colaborador"></p>':"<p><b>Sua foto:</b> nenhuma foto enviada (dá para enviar depois, no seu perfil).</p>")+
 "<ul>"+linhas.map(l=>"<li><b>"+l[0]+":</b> "+(l[1]||"—")+"</li>").join("")+"</ul>"+
@@ -2313,7 +2322,7 @@ const E=EMPRESAS[NOVO.empresa||empresa]||EMP();
 if(!NOVO_ORIGINAL)NOVO_ORIGINAL={empresa:NOVO.empresa||empresa,eu:E.eu,pessoas:{func:E.pessoas.func,funcCargo:E.pessoas.funcCargo,funcMat:E.pessoas.funcMat}};
 const nascFmt=NOVO.nasc?NOVO.nasc.split("-").reverse().join("/"):"";
 const gestorPorSetor={"Operações/Produção":E.pessoas.gestor,"Comercial/Vendas":((NOVO.empresa||empresa)==="sol"?"Fernanda Alves":"Gestor(a) Comercial"),"RH":E.pessoas.rh};
-const novoEu={nome:NOVO.nome,cargo:NOVO.cargo,matricula:NOVO.matricula||paMatriculaNova(NOVO.empresa),area:NOVO.setor,gestor:gestorPorSetor[NOVO.setor]||"A definir pelo RH",adm:NOVO.adm||"04/12/2026",anos:0,endereco:NOVO.endereco,ferias:"0 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"04/12/2026 a 03/12/2027",feriasDireito:0,he:"0h",falta:"0h",saldo:"+0h",holerites:[],holeritesPorAno:{},ir:"—",irAnos:[],beneficios:"vale-transporte",transporteGratuito:{usa:false,tipo:""},assiduidade:{regra:null,bonus:"R$ 150,00"},meta:null,
+const novoEu={nome:NOVO.nome,cargo:NOVO.cargo,matricula:NOVO.matricula||paMatriculaNova(NOVO.empresa),area:NOVO.setor,gestor:gestorPorSetor[NOVO.setor]||"A definir pelo RH",adm:NOVO.adm||"04/12/2026",anos:0,endereco:NOVO.endereco,ferias:"0 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"04/12/2026 a 03/12/2027",feriasDireito:0,he:"0h",falta:"0h",saldo:"+0h",holerites:[],holeritesPorAno:{},ir:"—",irAnos:[],beneficios:"vale-transporte",transporteGratuito:{usa:NOVO.transporte==="Sim",tipo:NOVO.transporte==="Sim"?"Transporte gratuito da empresa":""},assiduidade:{regra:null,bonus:"R$ 150,00"},meta:null,
 avaliacao:null,
 disc:NOVO.disc,
 documentos:{nascimento:nascFmt,telefone:NOVO.fone,email:NOVO.email,selfie:NOVO.foto?"Selfie enviada ✅":"",emergenciaNome:NOVO.emergNome,emergenciaFone:NOVO.emergFone,mae:NOVO.mae,localNasc:NOVO.localNasc,escolaridade:NOVO.escolaridade,nacionalidade:NOVO.nacionalidade,cor:NOVO.cor,sexo:NOVO.sexo,statusAnalise:"Aguardando análise do RH"},
@@ -2333,7 +2342,7 @@ if(!E.func.some(f=>f.novoTeste&&f.nome===NOVO.nome))E.func.push({nome:NOVO.nome,
 if(!E.tempo.some(t=>t.novoTeste))E.tempo.push({nome:NOVO.nome,area:NOVO.setor,adm:novoEu.adm,anos:0,marco:"🎉 Novo na empresa!",novoTeste:true});
 if(!E.aniv.some(a=>a.novoTeste)){const dia=NOVO.nasc?NOVO.nasc.split("-").reverse().slice(0,2).join("/"):"—";E.aniv.push({dia:dia,nome:NOVO.nome,area:NOVO.setor,nota:"🎂",novoTeste:true});}
 if(!E.aso.some(a=>a.novoTeste))E.aso.push({func:NOVO.nome,area:NOVO.setor,tipo:"Admissional",exame:"04/12/2026",validade:"04/12/2027",medico:"Dra. Helena Costa",status:"Em dia",novoTeste:true});
-if(!silencioso){perfil="funcionario";const sel=document.getElementById("perfil");if(sel)sel.value="funcionario";render();mostrar("meuPainel");}
+if(!silencioso){AREA_LIBERADA=true;document.body.classList.remove("modo-candidato");perfil="funcionario";const sel=document.getElementById("perfil");if(sel)sel.value="funcionario";render();mostrar("meuPainel");}
 else{render();}
 }
 function paRecomecar(){
