@@ -1278,7 +1278,7 @@ function validarTermoRescisao(){TERMO_RESCISAO.validado=true;TERMO_RESCISAO.envi
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
 function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
 if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(perfil==="pj"&&id==="painel")id="meuPainelPJ";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(id==="meuPainelPJ"&&perfil!=="pj")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
-document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
+document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||perfil==="pj"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
 function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
 function irDocumentos(btn){mostrar(perfil==="funcionario"?"funcionarios":"assinaturas",btn);}
@@ -1381,7 +1381,7 @@ const ft=document.getElementById("funcTitulo");if(ft)ft.textContent=ehFunc?"👤
 const btnPerfil=[...document.querySelectorAll("nav button")].find(b=>(b.getAttribute("onclick")||"")==="mostrar('funcionarios',this)");
 const btnDocs=[...document.querySelectorAll("nav button")].find(b=>(b.getAttribute("onclick")||"")==="irDocumentos(this)");
 if(btnPerfil)btnPerfil.textContent=ehFunc?"👤 Meu Perfil / Meus Dados":"👤 Meu Perfil";
-if(btnDocs)btnDocs.style.display=ehFunc?"none":"";
+if(btnDocs)btnDocs.style.display=(ehFunc||ehPJ)?"none":"";
 // painel geral: colaborador não vê KPIs, organograma, custos, indicadores nem gráficos da empresa
 const toggle=(id,show)=>{const el=document.getElementById(id);if(el)el.style.display=show?"":"none";};
 toggle("kpisGerais",!ehFunc&&!ehPJ);toggle("dashGeral",!ehFunc&&!ehPJ);toggle("dash3Geral",!ehFunc&&!ehPJ);toggle("dashComunicados",!ehFunc&&!ehPJ);toggle("graficosGerais",!ehFunc&&!ehPJ);toggle("painelVencimentos",!ehFunc&&!ehPJ);
@@ -2330,7 +2330,7 @@ const txt=document.getElementById("paCtaTxt");
 // Acesso é uma seção separada, só no menu e na sua própria tela.
 const _fi=document.getElementById("fichaInteresse");
 if(paLogado()||(_fi&&_fi.classList.contains("ativa"))){if(cta)cta.style.display="none";return;}
-if(cta)cta.style.display=perfil==="funcionario"?"none":"";
+if(cta)cta.style.display=(perfil==="funcionario"||perfil==="pj")?"none":"";
 if(btn){
 if(NOVO&&NOVO.status==="aguardando")btn.textContent="⏳ Ver status da minha ficha";
 else if(NOVO&&NOVO.loginCriado)btn.textContent="Continuar meu cadastro →";
