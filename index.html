@@ -187,6 +187,7 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
 <button onclick="mostrar('atestados',this)">🩺 Atestados</button>
 <button onclick="mostrar('aso',this)">🏥 ASO — Saúde Ocupacional</button>
+<button onclick="mostrar('fale-rh',this)">🎧 Fale com o RH</button>
 <div class="menu-grupo">Gestão</div>
 <button onclick="mostrar('organograma',this)">🌳 Organograma</button>
 <button onclick="mostrar('indicadores',this)">📊 Indicadores</button>
@@ -347,7 +348,7 @@ body.modo-candidato .topo-direita{display:none}
 <p style="font-size:13px;color:#666;margin:-6px 0 12px">Só os seus números — você não vê as horas de nenhum outro funcionário. 🔒</p>
 <div class="dash" style="grid-template-columns:2fr 1fr">
 <div class="comunicados"><span style="font-size:26px">📣</span><div><b>Comunicados</b> — <span id="comunicadoResumo">Novo treinamento obrigatório sobre Segurança do Trabalho. Acesse agora! 🎓</span></div><span style="margin-left:auto;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('comunicados')">Ver todos →</span></div>
-<div class="fale" onclick="ir('feedback')"><b>🎧 Fale com o RH</b><br><small>Estamos disponíveis para ajudar! 💬</small></div>
+<div class="fale" onclick="ir('fale-rh')"><b>🎧 Fale com o RH</b><br><small>Estamos disponíveis para ajudar! 💬</small></div>
 </div>
 <div id="novoTesteAviso" style="display:none;background:#fdf6ec;border:2px dashed #d9b98a;border-radius:16px;padding:14px 18px;margin:12px 0;font-size:15px">🧪 <b>Teste do primeiro acesso:</b> Este é o painel do novo colaborador cadastrado do zero (demo). Os dados do colaborador anterior não foram apagados — estão guardados. <button class="acao" style="margin-left:8px" onclick="paRecomecar()">🔄 Recomeçar teste do zero</button></div>
 <p style="font-size:13px;color:#666">Login automático como <b id="loginAutoNome">Ana Souza</b> — empresa e perfil já definidos, sem troca aqui. Para sair, use <b>Sair</b> no menu (demo).</p>
@@ -580,23 +581,6 @@ body.modo-candidato .topo-direita{display:none}
 <!-- FEEDBACK -->
 <section id="feedback">
 <h2>💬 Feedback &amp; Clima</h2><p class="sub">Portal de feedback — elogios, sugestões e clima por área.</p>
-<div class="painel" id="faleRhFunc" style="display:none">
-<h3>🎧 Fale com o RH — Criar uma Solicitação / Dúvida</h3>
-<p>Escolha o assunto (ou escreva o seu) e mande a sua dúvida. O RH responde por aqui. 💬</p>
-<div id="faleChips">
-<span class="chip" onclick="escolherDuvida(this,'Férias')">🏖️ Férias</span>
-<span class="chip" onclick="escolherDuvida(this,'Holerite / pagamento')">💰 Holerite / pagamento</span>
-<span class="chip" onclick="escolherDuvida(this,'Ponto / horas')">⏰ Ponto / horas</span>
-<span class="chip" onclick="escolherDuvida(this,'Benefícios')">💙 Benefícios</span>
-<span class="chip" onclick="escolherDuvida(this,'Atestado')">🩺 Atestado</span>
-<span class="chip" onclick="escolherDuvida(this,'Documentos')">📄 Documentos</span>
-<span class="chip" onclick="escolherDuvida(this,'Treinamentos')">🎓 Treinamentos</span>
-<span class="chip" onclick="escolherDuvida(this,'Outro')">✏️ Outro</span>
-</div>
-<label>Assunto</label><select id="faleAssunto"><option>Férias</option><option>Holerite / pagamento</option><option>Ponto / horas</option><option>Benefícios</option><option>Atestado</option><option>Documentos</option><option>Treinamentos</option><option>Outro</option></select>
-<label>Sua dúvida</label><textarea id="faleTexto" rows="3" placeholder="Escreva a sua dúvida aqui..."></textarea>
-<button class="acao" onclick="enviarFaleRh()">Enviar para o RH</button>
-<div id="listaFaleRh" style="margin-top:12px"></div></div>
 <div class="grid">
 <div class="cartao" style="border-top-color:#8fa98a"><div class="emoji">🌟</div><h3>Clima Geral</h3><div class="numero" id="fbClima">8,4 / 10</div><p>Pesquisa de novembro/2026 (demo)</p></div>
 <div class="cartao" style="border-top-color:#c98f7a"><div class="emoji">💬</div><h3>Feedbacks no Mês</h3><div class="numero" id="fbQtd">32</div><p>18 elogios • 14 sugestões</p></div>
@@ -607,21 +591,23 @@ body.modo-candidato .topo-direita{display:none}
 <div id="avaliacaoRecebida">
 <p id="avGestorTxt">O seu gestor avalia você nestes pontos:</p>
 <ul>
-<li>👔 <b>Gestão direta:</b> nota <b>8 / 10</b> ⭐</li>
 <li>🎁 <b>Benefícios:</b> nota <b>7 / 10</b></li>
-<li>🏢 <b>Espaço da empresa:</b> nota <b>8 / 10</b></li>
 <li>🎓 <b>Treinamentos:</b> nota <b>9 / 10</b></li>
-<li>😊 <b>Clima:</b> nota <b>8 / 10</b></li>
+<li>🤝 <b>Comportamento:</b> nota <b>8 / 10</b></li>
+<li>🧠 <b>Conhecimento técnico:</b> nota <b>9 / 10</b></li>
+<li>⏰ <b>Pontualidade:</b> nota <b>9 / 10</b></li>
+<li>📅 <b>Frequência ao trabalho:</b> nota <b>8 / 10</b> <span style="font-size:13px;color:#666">(faltas e atestados: 4h de falta em novembro/2026 • 1 atestado enviado)</span></li>
 </ul>
 <p id="avGestorQuote"><i>—</i></p>
 </div>
 <div id="avaliacaoForm">
 <p><b>Gestor:</b> Avalie o colaborador nestes pontos (demo). Dê uma nota de 0 a 10 em cada item:</p>
-<label>👔 Gestão direta — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
 <label>🎁 Benefícios — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
-<label>🏢 Espaço da empresa — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
 <label>🎓 Treinamentos — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
-<label>😊 Clima — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>🤝 Comportamento — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>🧠 Conhecimento técnico — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>⏰ Pontualidade — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+<label>📅 Frequência ao trabalho (faltas e atestados) — nota (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
 <textarea rows="2" placeholder="Comentário do gestor..."></textarea>
 <button class="acao" onclick="alert('Demo: avaliação do gestor enviada. O colaborador vê a avaliação no portal dele.')">Enviar avaliação do gestor</button>
 </div>
@@ -630,9 +616,9 @@ body.modo-candidato .topo-direita{display:none}
 <p>Veja como está a média do seu setor (<b id="mediaSetorNome">—</b>). Você <b>não vê</b> a nota nem os dados de nenhuma outra pessoa — só a média do grupo. 🔒</p>
 <ul><li>⭐ <b>Sua avaliação de desempenho:</b> <span id="mediaMinhaAval">—</span></li>
 <li>⭐ <b>Média do setor na avaliação:</b> <b id="mediaAvalSetor">—</b> / 10</li>
-<li>😊 <b>Média do setor no clima:</b> <b id="mediaClimaSetor">—</b> / 10</li></ul>
+<li>😊 <b>Média do setor no clima:</b> <b id="mediaClimaSetor">—</b> / 10</li>
+<li>🏢 <b>Média do setor no espaço da empresa:</b> <b>8,0</b> / 10</li></ul>
 <p style="font-size:13px;color:#666">Médias fictícias (demo), calculadas pelo RH. Se a sua nota estiver abaixo da média, converse com o seu gestor — ele pode ajudar no seu desenvolvimento. 🙂</p></div>
-<div class="painel"><h3>✍️ Deixar um Feedback (Demo)</h3><textarea rows="3" placeholder="Escreva um elogio ou sugestão..."></textarea><button class="acao" onclick="alert('Demo: feedback registrado localmente.')">Enviar feedback</button></div>
 </section>
 
 <!-- DESENVOLVIMENTO -->
@@ -772,6 +758,28 @@ body.modo-candidato .topo-direita{display:none}
 <section id="entrevista">
 <h2>🎤 Entrevista de Desligamento</h2><p class="sub" id="entSub"></p>
 <div id="entConteudo"></div>
+</section>
+
+<!-- FALE COM O RH -->
+<section id="fale-rh">
+<h2>🎧 Fale com o RH</h2><p class="sub">Crie uma solicitação ou dúvida — o RH responde por aqui. 💬</p>
+<div class="painel" id="faleRhFunc">
+<h3>🎧 Criar uma Solicitação / Dúvida</h3>
+<p>Escolha o assunto (ou escreva o seu) e mande a sua dúvida. O RH responde por aqui. 💬</p>
+<div id="faleChips">
+<span class="chip" onclick="escolherDuvida(this,'Férias')">🏖️ Férias</span>
+<span class="chip" onclick="escolherDuvida(this,'Holerite / pagamento')">💰 Holerite / pagamento</span>
+<span class="chip" onclick="escolherDuvida(this,'Ponto / horas')">⏰ Ponto / horas</span>
+<span class="chip" onclick="escolherDuvida(this,'Benefícios')">💙 Benefícios</span>
+<span class="chip" onclick="escolherDuvida(this,'Atestado')">🩺 Atestado</span>
+<span class="chip" onclick="escolherDuvida(this,'Documentos')">📄 Documentos</span>
+<span class="chip" onclick="escolherDuvida(this,'Treinamentos')">🎓 Treinamentos</span>
+<span class="chip" onclick="escolherDuvida(this,'Outro')">✏️ Outro</span>
+</div>
+<label>Assunto</label><select id="faleAssunto"><option>Férias</option><option>Holerite / pagamento</option><option>Ponto / horas</option><option>Benefícios</option><option>Atestado</option><option>Documentos</option><option>Treinamentos</option><option>Outro</option></select>
+<label>Sua dúvida</label><textarea id="faleTexto" rows="3" placeholder="Escreva a sua dúvida aqui..."></textarea>
+<button class="acao" onclick="enviarFaleRh()">Enviar para o RH</button>
+<div id="listaFaleRh" style="margin-top:12px"></div></div>
 </section>
 
 <!-- SOLICITAÇÕES AO RH -->
@@ -1216,7 +1224,7 @@ const BLOQ_FUNC=["organograma","admissoes","curriculos","desenvolvimento","consu
 const BLOQ_GESTOR=["configuracoes","controle-acesso"];
 const BLOQ_RH=["consultoria"];
 function bloqueado(id){if(perfil==="funcionario")return BLOQ_FUNC.includes(id);if(perfil==="gestor")return BLOQ_GESTOR.includes(id);if(perfil==="rh")return BLOQ_RH.includes(id);return false;}
-const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aso","beneficios","comunicados"];
+const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aso","beneficios","comunicados","fale-rh"];
 const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso","Ficha de interesse"];
 function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
 let TERMO_RESCISAO={enviado:false,validado:false};
@@ -1306,7 +1314,7 @@ toggle("kpisGerais",!ehFunc);toggle("dashGeral",!ehFunc);toggle("dash3Geral",!eh
 toggle("acessoColaborador",ehFunc);
 toggle("meuPerfilDetalhe",ehFunc);toggle("meuPonto",ehFunc);toggle("treinamentosDisponiveis",false);toggle("enviarContrato",ehFunc);
 toggle("admitirFotoPainel",!ehFunc); // Admitir com Foto é do RH/Admin — não aparece no Meu Perfil do colaborador
-toggle("feriasFunc",ehFunc);toggle("solicGeral",!ehFunc);toggle("docsFunc",ehFunc);toggle("faleRhFunc",ehFunc);toggle("minhaTrilha",ehFunc);
+toggle("feriasFunc",ehFunc);toggle("solicGeral",!ehFunc);toggle("docsFunc",ehFunc);toggle("faleRhFunc",true);toggle("minhaTrilha",ehFunc);
 toggle("tabelaPonto",!ehFunc);
 // feedback: colaborador vê a avaliação recebida; gestor/RH/Admin veem o formulário de avaliação
 const ag=document.getElementById("avaliacaoGestor");
