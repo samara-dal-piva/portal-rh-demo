@@ -318,9 +318,9 @@ body.modo-candidato .topo-direita{display:none}
 <div class="grid" id="cartoes"></div>
 <div class="graficos" id="graficosGerais">
 <div class="card" id="cardCustos"><h3>📊 Custos por Área</h3>
-<div class="donut-wrap"><div class="donut-box"><canvas id="grafCustoDonut"></canvas><p id="custoResumoComp" style="text-align:center;font-size:13px;margin-top:6px"></p>
+<div class="donut-wrap"><div class="donut-box"><canvas id="grafCustoDonut"></canvas>
 </div>
-<ul class="legenda" id="legendaCustos"></ul><p id="custoResumoComp" style="text-align:center;font-size:13px;margin-top:6px"></p>
+<ul class="legenda" id="legendaCustos"></ul>
 </div>
 <p id="custoTotalMes" style="text-align:center;font-weight:800;font-size:18px;margin-top:8px">💰 R$ 412 mil — Total / mês</p>
 <p style="text-align:center;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('custos')">📊 Detalhamento por área →</p><p id="custoResumoComp" style="text-align:center;font-size:13px;margin-top:6px"></p>
@@ -1231,6 +1231,9 @@ itens:[
 };
 let empresa="sol";
 let FUNC=EMPRESAS.sol.func;
+const CLIMA_AREAS={sol:[{area:"Operações/Produção",clima:7.2},{area:"Comercial/Vendas",clima:9.1},{area:"Administrativo",clima:8.6},{area:"Logística",clima:7.8},{area:"RH",clima:8.9}],horizonte:[{area:"Operações/Produção",clima:7.4},{area:"Comercial/Vendas",clima:8.8},{area:"Administrativo",clima:8.2},{area:"Logística",clima:6.9},{area:"RH",clima:8.5}]};
+const HIERARQUIA_DEMO={sol:"Paulo Andrade — Gerente de Operações",horizonte:"Marina Duarte — Gerente de Operações"};
+const ALERTAS_DEMO={sol:{atestHoje:"16h",atestMes:"96h",expN:"2",expD:"45 dias: Beatriz Lima (22/12) • 90 dias: Lucas Mendes (19/12)",tempoN:"1",tempoD:"Beatriz Lima — 2 anos em 20/01",assinD:"Contrato de trabalho — Ana Souza • Termo de confidencialidade — LimpSul Serviços LTDA",solicD:"Férias — Ana Souza • Folga — Carlos Silva"},horizonte:{atestHoje:"8h",atestMes:"54h",expN:"1",expD:"90 dias: Sofia Ramos (12/01)",tempoN:"1",tempoD:"Sofia Ramos — 1 ano em 12/01",assinD:"Contrato de trabalho — Juliana Prado • Termo de confidencialidade — Limpeza Horizonte",solicD:"Férias — Juliana Prado • Hora extra — André Luiz"}};
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -1470,9 +1473,6 @@ const pd=portalDados[perfil];document.getElementById("portalNome").textContent=p
 const kpiFolha=document.getElementById("kpiFolhaValor");if(kpiFolha)kpiFolha.textContent=verSalario()?"R$ "+EMP().folha.toLocaleString("pt-BR")+",00":"🔒 Sigilo";
 // cartões
 const total=EMP().total, folha=EMP().folha;
-const CLIMA_AREAS={sol:[{area:"Operações/Produção",clima:7.2},{area:"Comercial/Vendas",clima:9.1},{area:"Administrativo",clima:8.6},{area:"Logística",clima:7.8},{area:"RH",clima:8.9}],horizonte:[{area:"Operações/Produção",clima:7.4},{area:"Comercial/Vendas",clima:8.8},{area:"Administrativo",clima:8.2},{area:"Logística",clima:6.9},{area:"RH",clima:8.5}]};
-const HIERARQUIA_DEMO={sol:"Paulo Andrade — Gerente de Operações",horizonte:"Marina Duarte — Gerente de Operações"};
-const ALERTAS_DEMO={sol:{atestHoje:"16h",atestMes:"96h",expN:"2",expD:"45 dias: Beatriz Lima (22/12) • 90 dias: Lucas Mendes (19/12)",tempoN:"1",tempoD:"Beatriz Lima — 2 anos em 20/01",assinD:"Contrato de trabalho — Ana Souza • Termo de confidencialidade — LimpSul Serviços LTDA",solicD:"Férias — Ana Souza • Folga — Carlos Silva"},horizonte:{atestHoje:"8h",atestMes:"54h",expN:"1",expD:"90 dias: Sofia Ramos (12/01)",tempoN:"1",tempoD:"Sofia Ramos — 1 ano em 12/01",assinD:"Contrato de trabalho — Juliana Prado • Termo de confidencialidade — Limpeza Horizonte",solicD:"Férias — Juliana Prado • Hora extra — André Luiz"}};
 const cartoes=[
 {emoji:"👥",t:"Funcionários",n:total,d:"87 ativos • 200 é o limite do plano",c:"#a98a7d",m:"funcionários"},
 {emoji:"💰",t:"Folha do mês",n:verSalario()?"R$ 412 mil":"🔒 Sigilo",d:verSalario()?"Competência nov/2026":"Só Admin / RH veem a folha",c:"#c98f7a",m:"folha"},
