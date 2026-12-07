@@ -178,14 +178,15 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('fichaInteresse',this)">📝 Quero me candidatar — Ficha de interesse</button>
 <button onclick="abrirPrimeiroAcesso(this)">🌱 Primeiro acesso — Novo colaborador</button>
 <div class="menu-grupo">Meu Portal</div>
+<button onclick="mostrar('comunicados',this)">📣 Comunicados</button>
 <button onclick="mostrar('funcionarios',this)">👤 Meu Perfil</button>
 <button onclick="mostrar('assinaturas',this)">📄 Meus Documentos</button>
 <button onclick="mostrar('ponto',this)">⏰ Meu Ponto</button>
 <button onclick="mostrar('treinamentos',this)">🎓 Meus Treinamentos</button>
 <button onclick="mostrar('beneficios',this)">💙 Meus Benefícios</button>
 <button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
-<button onclick="mostrar('comunicados',this)">📣 Comunicados</button>
 <button onclick="mostrar('atestados',this)">🩺 Atestados</button>
+<button onclick="mostrar('aso',this)">🏥 ASO — Saúde Ocupacional</button>
 <div class="menu-grupo">Gestão</div>
 <button onclick="mostrar('organograma',this)">🌳 Organograma</button>
 <button onclick="mostrar('indicadores',this)">📊 Indicadores</button>
@@ -202,7 +203,6 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('configuracoes',this)">⚙️ Configurações</button>
 <div class="menu-grupo">Módulos</div>
 <button onclick="mostrar('epi',this)">🦺 Ficha de EPI</button>
-<button onclick="mostrar('aso',this)">🏥 ASO — Saúde Ocupacional</button>
 <button onclick="mostrar('folha',this)">💰 Folha de Pagamento</button>
 <button onclick="mostrar('contratos',this)">📄 Contratos PJ</button>
 <button onclick="mostrar('trilha',this)">🛤️ Trilha de Treinamentos</button>
@@ -708,7 +708,7 @@ body.modo-candidato .topo-direita{display:none}
 <section id="solicitacoes">
 <h2>📅 Solicitações</h2><p class="sub">Folga, férias e hora extra — fluxo: Coordenador → Gerente / Diretor → RH (ok final).</p>
 <div id="feriasFunc" style="display:none">
-<div class="painel"><h3>📋 Minhas Solicitações — Escolha o Tipo</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="acao" id="abaBtnFerias" onclick="solicMostrarAba('ferias')">🏖️ Férias</button><button class="acao" id="abaBtnFolga" onclick="solicMostrarAba('folga')">📅 Folga</button><button class="acao" id="abaBtnHe" onclick="solicMostrarAba('he')">⏰ Hora extra</button></div><p style="font-size:13px;color:#666">Cada pedido vai para o fluxo <b>Coordenador → Gerente/Diretor → RH</b> (ok final). Você acompanha o status aqui. O atestado <b>não</b> entra aqui — ele fica em 🩺 <b>Atestados</b>, logo abaixo de Comunicados no menu.</p></div>
+<div class="painel"><h3>📋 Minhas Solicitações — Escolha o Tipo</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="acao" id="abaBtnFerias" onclick="solicMostrarAba('ferias')">🏖️ Férias</button><button class="acao" id="abaBtnFolga" onclick="solicMostrarAba('folga')">📅 Folga</button><button class="acao" id="abaBtnHe" onclick="solicMostrarAba('he')">⏰ Hora extra</button></div><p style="font-size:13px;color:#666">Cada pedido vai para o fluxo <b>Coordenador → Gerente/Diretor → RH</b> (ok final). Você acompanha o status aqui. O atestado <b>não</b> entra aqui — ele fica em 🩺 <b>Atestados</b> no menu.</p></div>
 <div id="abaFerias">
 <div class="painel"><h3>🏖️ Minhas Férias — Solicitar</h3>
 <p id="ferInfo">Período aquisitivo: 12/03/2025 a 11/03/2026 • Direito: 30 dias • Saldo: 30 dias</p>
@@ -841,7 +841,6 @@ body.modo-candidato .topo-direita{display:none}
 <select id="asoFiltroArea" onchange="renderASO()" style="flex:1;min-width:160px"><option value="">Todas as áreas</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
 </div></div>
 <table id="asoTabela"><thead><tr><th>Funcionário</th><th>Área</th><th>Tipo de ASO</th><th>Exame</th><th>Validade</th><th>Médico</th><th>Status</th></tr></thead><tbody id="tabAso"></tbody></table>
-<p style="margin-top:12px">📋 O ASO faz parte do PCMSO (Programa de Controle Médico de Saúde Ocupacional). Sem ASO em dia, o funcionário não pode ser admitido, nem continuar em função de risco (demo).</p>
 </section>
 
 <!-- TRILHA DE TREINAMENTOS -->
