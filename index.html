@@ -194,13 +194,13 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('custos',this)">💸 Custos por Área</button>
 <button onclick="mostrar('relatorios',this)">📑 Relatórios</button>
 <button onclick="mostrar('treinamentos',this)">🎓 Meus Treinamentos</button>
+<button onclick="mostrar('feedback',this)">✅ Avaliações</button>
 <div class="menu-grupo">RH</div>
 <button onclick="mostrar('vagas',this)">📢 Abertura de Vagas</button>
 <button onclick="mostrar('admissoes',this)">🧲 Recrutamento e Seleção</button>
 <button onclick="mostrar('curriculos',this)">📄 Cadastro de Currículos</button>
 <button onclick="mostrar('disc',this)">🎯 DISC</button>
 <button onclick="mostrar('desenvolvimento',this)">🚀 Desenvolvimento</button>
-<button onclick="mostrar('feedback',this)">✅ Avaliações</button>
 <button onclick="mostrar('controle-acesso',this)">🔐 Controle de Acesso</button>
 <button onclick="mostrar('configuracoes',this)">⚙️ Configurações</button>
 <div class="menu-grupo">Módulos</div>
@@ -211,7 +211,7 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('aniversariantes',this)">🎂 Aniversariantes</button>
 <button onclick="mostrar('solic-rh',this)">📨 Solicitações ao RH</button>
 <button onclick="mostrar('desligamentos',this)">🚪 Desligamentos</button>
-<button onclick="mostrar('entrevista',this)">🎤 Entrevista de Desligamento</button>
+<button onclick="mostrar('entrevista',this)">🎤 Desligamentos/Saída</button>
 <button onclick="mostrar('consultoria',this)">🤝 Consultoria</button>
 <button class="sair" onclick="sairDemo()">🚪 Sair</button>
 </nav>
@@ -332,11 +332,6 @@ body.modo-candidato .topo-direita{display:none}
 </ul>
 <button class="acao" style="width:100%;margin-top:auto" onclick="ir('trilha')">Acessar trilha</button></div>
 </div>
-<div class="horas-grid" id="horasResumo">
-<div class="card"><h3>⏰ Minhas Horas Extras</h3><div id="heResumo"></div><div id="heLista"></div><p style="margin-top:8px;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('ponto')">Ver meu ponto →</p></div>
-<div class="card"><h3>🕐 Minhas Horas Falta</h3><div id="faltaResumo"></div><div id="faltaLista"></div><p style="margin-top:8px;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('ponto')">Ver meu ponto →</p></div>
-</div>
-<p style="font-size:13px;color:#666;margin:-6px 0 12px">Só os seus números — você não vê as horas de nenhum outro funcionário. 🔒</p>
 <div class="dash" style="grid-template-columns:2fr 1fr">
 <div class="comunicados"><span style="font-size:26px">📣</span><div><b>Comunicados</b> — <span id="comunicadoResumo">Novo treinamento obrigatório sobre Segurança do Trabalho. Acesse agora! 🎓</span></div><span style="margin-left:auto;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('comunicados')">Ver todos →</span></div>
 <div class="fale" onclick="ir('fale-rh')"><b>🎧 Fale com o RH</b><br><small>Estamos disponíveis para ajudar! 💬</small></div>
@@ -746,7 +741,7 @@ body.modo-candidato .topo-direita{display:none}
 
 <!-- ENTREVISTA DE DESLIGAMENTO -->
 <section id="entrevista">
-<h2>🎤 Entrevista de Desligamento</h2><p class="sub" id="entSub"></p>
+<h2>🎤 Desligamentos/Saída</h2><p class="sub" id="entSub"></p>
 <div id="entConteudo"></div>
 </section>
 
@@ -1217,14 +1212,14 @@ function bloqueado(id){if(perfil==="funcionario")return BLOQ_FUNC.includes(id);i
 const ALVO_FUNC=["painel","funcionarios","assinaturas","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aso","beneficios","comunicados","fale-rh"];
 const ROTULO_OCULTO_FUNC=["Indicadores","Custos por Área","Relatórios","Recrutamento e Seleção","Controle de Acesso","Configurações","Desenvolvimento","Primeiro acesso","Ficha de interesse"];
 function temDesligamento(){return desligamentoAna||DESL.some(d=>d.nome===EU());}
-let TERMO_RESCISAO={enviado:false,validado:false};
+let TERMO_RESCISAO={enviado:false,validado:false,arquivo:null};
 function termoRescisaoHtml(){const t=TERMO_RESCISAO;const status=t.validado?'<span class="tag verde">✅ Validado pelo RH</span>':t.enviado?'<span class="tag amarelo">⏳ Enviado — aguardando validação do RH</span>':'<span class="tag rosa">⏳ Aguardando envio</span>';const pag=t.validado?'<span class="tag verde">✅ Liberado para pagamento</span>':t.enviado?'<span class="tag amarelo">⏳ Aguardando validação do RH</span>':'<span class="tag rosa">⏳ Aguardando envio do termo assinado</span>';return `<div class="painel"><h3>📄 Termo de Rescisão — Enviar Assinado</h3><p>Envie aqui o seu termo de rescisão assinado (foto ou PDF). Ele vai direto para o RH, que valida o recebimento.</p><p><b>Status do termo:</b> ${status}</p><label><b>Foto ou PDF do termo assinado</b></label><input type="file" id="termoRescArquivo"><button class="acao" style="margin-top:8px" onclick="enviarTermoRescisao()">📤 Enviar termo assinado</button><p id="termoRescMsg" style="font-weight:700"></p><h3 style="margin-top:14px">💰 Pagamento da Rescisão na Conta Salário</h3><p><b>Status do pagamento:</b> ${pag}</p><p style="font-size:13px;color:#666">No portal, o pagamento só aparece como liberado depois que o termo assinado é enviado e validado pelo RH — é o controle interno do processo. ⚠️ <b>Importante:</b> pela lei (CLT art. 477), as verbas rescisórias têm prazo de <b>10 dias após o fim do contrato</b>, e a empresa não pode segurar o pagamento só porque o termo ainda não foi assinado. O RH precisa pagar dentro do prazo, mesmo com o termo pendente.</p></div>`;}
-function enviarTermoRescisao(){TERMO_RESCISAO.enviado=true;const m=document.getElementById("termoRescMsg");if(m)m.textContent="Termo enviado ao RH! Aguardando validação. 🙂";render();mostrar("entrevista");}
+function enviarTermoRescisao(){const arq=document.getElementById("termoRescArquivo");const nome=arq&&arq.files&&arq.files[0]?arq.files[0].name:null;if(!nome){const m=document.getElementById("termoRescMsg");if(m)m.textContent="Escolha a foto ou o PDF do termo assinado antes de enviar. 🙂";return;}TERMO_RESCISAO.enviado=true;TERMO_RESCISAO.arquivo=nome;const m=document.getElementById("termoRescMsg");if(m)m.textContent="Termo enviado ao RH! Aguardando validação. 🙂";render();mostrar("entrevista");}
 function validarTermoRescisao(){TERMO_RESCISAO.validado=true;TERMO_RESCISAO.enviado=true;render();mostrar("entrevista");alert("Demo: termo de rescisão validado pelo RH. Pagamento liberado no portal.");}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
 function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
 if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
-if(perfil==="funcionario"&&id==="entrevista"&&!temDesligamento()){alert("🔒 A entrevista de desligamento só aparece quando um desligamento for gerado para você.");return;}document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
+if(perfil==="funcionario"&&id==="entrevista"&&!temDesligamento()){alert("🔒 A entrevista de desligamento e o envio do termo de rescisão só aparecem quando o RH gerar um desligamento para você.");return;}document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
 function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
@@ -1425,13 +1420,13 @@ ${DESL.slice(0,2).map(d=>`<tr><td>${d.nome}</td><td>${d.tipo}</td><td>8/10</td><
 <input placeholder="Funcionário"><select><option>Motivo da saída: outra oportunidade</option><option>Motivo da saída: salário</option><option>Motivo da saída: clima</option><option>Motivo da saída: mudança de cidade</option><option>Motivo da saída: fim de contrato</option></select>
 <input placeholder="Avaliação da liderança (0 a 10)" type="number" min="0" max="10"><input placeholder="Avaliação do clima (0 a 10)" type="number" min="0" max="10"><textarea rows="2" placeholder="Sugestões do funcionário..."></textarea>
 <button class="acao" onclick="alert('Demo: entrevista registrada localmente, só RH/Admin veem.')">Salvar entrevista</button></div>
-<div class="painel"><h3>📄 Termo de Rescisão — Validação do RH</h3><p><b>Status do termo:</b> ${TERMO_RESCISAO.validado?"✅ Validado":TERMO_RESCISAO.enviado?"⏳ Enviado pelo funcionário — aguardando validação":"⏳ Aguardando envio pelo funcionário"}</p><p><b>Pagamento na conta salário:</b> ${TERMO_RESCISAO.validado?"✅ Liberado para pagamento":"⏳ Aguardando termo validado"}</p><button class="acao" onclick="validarTermoRescisao()">✅ Validar termo recebido (demo)</button><p style="font-size:13px;color:#666">⚠️ Pela lei (CLT art. 477), as verbas rescisórias têm prazo de 10 dias após o fim do contrato — o pagamento não pode ser segurado só porque o termo não foi assinado. Use este controle só para o fechamento do processo no portal.</p></div>
-<div class="painel" id="simPanel"><h3>🧪 Simulação (Demo)</h3><p>Para testar a visão do colaborador: gere um desligamento para o funcionário e depois troque o perfil no topo para <b>Funcionário</b>.</p><button class="acao" onclick="simularDesligamentoAna()">Gerar desligamento (demo)</button></div>`;}
+<div class="painel"><h3>📄 Termo de Rescisão — Validação do RH</h3><p><b>Status do termo:</b> ${TERMO_RESCISAO.validado?"✅ Validado":TERMO_RESCISAO.enviado?"⏳ Enviado pelo funcionário — aguardando validação":"⏳ Aguardando envio pelo funcionário"}</p>${TERMO_RESCISAO.enviado?`<p>📎 <b>Documento enviado pelo funcionário:</b> ${TERMO_RESCISAO.arquivo||"termo-rescisao-assinado (foto/PDF)"} <button class="acao" style="padding:6px 14px;font-size:13px;margin-left:8px" onclick="alert('Demo: na versão real, abriria a foto/PDF do termo assinado enviado pelo funcionário.')">👁️ Ver documento</button></p>`:`<p style="font-size:13px;color:#666">Nenhum documento enviado ainda. O funcionário envia a foto ou o PDF do termo assinado aqui mesmo, na tela de Desligamentos/Saída dele, depois que o RH gerar o desligamento.</p>`}<p><b>Pagamento na conta salário:</b> ${TERMO_RESCISAO.validado?"✅ Liberado para pagamento":"⏳ Aguardando termo validado"}</p><button class="acao" onclick="validarTermoRescisao()">✅ Validar termo recebido (demo)</button><p style="font-size:13px;color:#666">⚠️ Pela lei (CLT art. 477), as verbas rescisórias têm prazo de 10 dias após o fim do contrato — o pagamento não pode ser segurado só porque o termo não foi assinado. Use este controle só para o fechamento do processo no portal.</p></div>
+<div class="painel" id="simPanel"><h3>🏢 Gerar Desligamento pelo RH (Demo)</h3><p>O RH gera o desligamento do funcionário aqui. <b>Só depois disso</b> a entrevista de desligamento e o envio do termo de rescisão são liberados para ele. Para testar a visão do colaborador, gere o desligamento e depois troque o perfil no topo para <b>Funcionário</b>.</p><button class="acao" onclick="simularDesligamentoAna()">Gerar desligamento pelo RH (demo)</button></div>`;}
 else if(ehFunc&&temDeslAna){entHtml=`<div class="painel"><h3>🎤 Sua Entrevista de Desligamento — ${EU()}</h3><p>Um desligamento foi gerado para você. Responda a entrevista abaixo — só o RH vê as suas respostas (demo).</p><label>Motivo da saída</label><select><option>Outra oportunidade</option><option>Salário</option><option>Clima</option><option>Mudança de cidade</option><option>Fim de contrato</option></select><label>Avaliação da liderança (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10"><label>Avaliação do clima (0 a 10)</label><input type="number" min="0" max="10" placeholder="Nota de 0 a 10"><textarea rows="2" placeholder="Sugestões..."></textarea><button class="acao" onclick="alert('Demo: sua entrevista foi enviada ao RH.')">Enviar minha entrevista</button></div>${termoRescisaoHtml()}`;}
-else if(ehFunc){entHtml=`<div class="painel"><h3>🔒 Entrevista de Desligamento</h3><p>Nenhum desligamento foi gerado para você, por isso a entrevista não está disponível. Ela só aparece aqui quando o RH gerar o seu desligamento.</p></div>`;}
+else if(ehFunc){entHtml=`<div class="painel"><h3>🔒 Desligamentos/Saída</h3><p>Nenhum desligamento foi gerado para você, por isso a entrevista não está disponível. A entrevista e o envio do termo de rescisão <b>só são liberados quando o RH gerar o seu desligamento</b>.</p></div>`;}
 else{entHtml=`<div class="painel"><h3>🔒 Conteúdo Sigiloso</h3><p>Troque o perfil no topo para RH, Admin ou Direção para ver as entrevistas (demo).</p></div>`;}
 document.getElementById("entConteudo").innerHTML=entHtml;
-const sp=document.getElementById("simPanel");if(sp)sp.innerHTML=`<h3>🧪 Simulação (Demo)</h3><p>Para testar a visão do colaborador: gere um desligamento para ${EU()} e depois troque o perfil no topo para <b>Funcionário — ${EU()}</b>.</p><button class="acao" onclick="simularDesligamentoAna()">Gerar desligamento de ${EU()} (demo)</button>`;
+const sp=document.getElementById("simPanel");if(sp)sp.innerHTML=`<h3>🏢 Gerar Desligamento pelo RH (Demo)</h3><p>O RH gera o desligamento de ${EU()} aqui. <b>Só depois disso</b> a entrevista e o envio do termo de rescisão são liberados para ele. Depois, troque o perfil no topo para <b>Funcionário — ${EU()}</b> para testar a visão do colaborador.</p><button class="acao" onclick="simularDesligamentoAna()">Gerar desligamento de ${EU()} pelo RH (demo)</button>`;
 
 // solicitações ao RH
 const areaDe=n=>{const f=FUNC.find(x=>x.nome===n);return f?f.area:"";};
