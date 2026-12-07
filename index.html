@@ -2241,6 +2241,9 @@ tc.textContent=ehNovoLib?"Você ainda não concluiu nenhum treinamento — comec
 }
 }
 
+// Link direto para um perfil: ?perfil=funcionario abre só o portal do
+// colaborador; ?perfil=rh / gestor / direcao / admin abrem esses perfis.
+(function(){const p=(new URLSearchParams(location.search)).get("perfil");if(p&&["admin","rh","gestor","direcao","funcionario"].includes(p)){perfil=p;const sel=document.getElementById("perfil");if(sel)sel.value=p;}})();
 render();
 grafico("grafCustoDonut","doughnut",["Operações","Comercial","Administrativo","Logística","RH"],[148,96,74,61,33],["#a98a7d","#8fa98a","#c99a86","#d9a679","#e0a98f"]);
 grafico("grafCusto","bar",["Operações","Comercial","Administrativo","Logística","RH"],[148,96,74,61,33],"#a98a7d");
