@@ -184,9 +184,9 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('ponto',this)">⏰ Meu Ponto</button>
 <button onclick="mostrar('folha',this)">💰 Holerite</button>
 <button onclick="mostrar('beneficios',this)">💙 Meus Benefícios</button>
-<button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
 <button onclick="mostrar('atestados',this)">🩺 Atestados</button>
 <button onclick="mostrar('aso',this)">🏥 ASO — Saúde Ocupacional</button>
+<button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
 <button onclick="mostrar('fale-rh',this)">🎧 Fale com o RH</button>
 <div class="menu-grupo">Gestão</div>
 <button onclick="mostrar('organograma',this)">🌳 Organograma</button>
@@ -1293,6 +1293,8 @@ const ehFunc=perfil==="funcionario";
 const perfilBox=document.querySelector(".perfil");if(perfilBox)perfilBox.style.display=ehFunc?"none":"";
 // menu: colaborador só vê os botões do próprio perfil
 document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
+// grupo do menu sem nenhum botão visível some também (ex.: RH vazio para o colaborador)
+document.querySelectorAll("nav .menu-grupo").forEach(g=>{let el=g.nextElementSibling,temVisivel=false;while(el&&!el.classList.contains("menu-grupo")){if(el.tagName==="BUTTON"&&el.style.display!=="none")temVisivel=true;el=el.nextElementSibling;}g.style.display=temVisivel?"":"none";});
 // painel geral: colaborador não vê KPIs, organograma, custos, indicadores nem gráficos da empresa
 const toggle=(id,show)=>{const el=document.getElementById(id);if(el)el.style.display=show?"":"none";};
 toggle("kpisGerais",!ehFunc);toggle("dashGeral",!ehFunc);toggle("dash3Geral",!ehFunc);toggle("dashComunicados",!ehFunc);toggle("graficosGerais",!ehFunc);toggle("painelVencimentos",!ehFunc);
@@ -1324,7 +1326,7 @@ const portalDados={admin:["Samara Dal Piva","Dona / Gestão","Matrícula: Admin"
 document.getElementById("mpNome").textContent=eu.nome;document.getElementById("mpCargo").textContent=eu.cargo;document.getElementById("mpMatricula").textContent="Matrícula: "+eu.matricula;
 document.getElementById("mpSetor").textContent="Setor: "+eu.area+" • Função: "+eu.cargo;
 document.getElementById("mpAdmissao").innerHTML="Admitida em "+eu.adm+" • <b>"+tempoEmpresaTxt(eu.adm)+"</b>";
-const mpTm=document.getElementById("mpTempoMedia");if(mpTm)mpTm.innerHTML=tempoMediaIndicadores();
+const mpTm=document.getElementById("mpTempoMedia");if(mpTm)mpTm.innerHTML=tempoMediaIndicadores(true);
 const anivB=document.getElementById("anivMesBanner");if(anivB){const meuAniv2=(EMP().aniv||[]).find(a=>a.nome===EU());const hojeAniv=meuAniv2&&meuAniv2.dia==="04/12";anivB.innerHTML=meuAniv2?('<div class="feliz" style="margin:10px 0">🎂 '+(hojeAniv?"<b>Hoje é o seu aniversário! Parabéns! 🎉</b>":"<b>Feliz aniversário! 🎉</b>")+'</div>'):"";}
 const msN=document.getElementById("mediaSetorNome");if(msN)msN.textContent=eu.area;const msA=document.getElementById("mediaAvalSetor");if(msA)msA.textContent=(EMP().mediaSetorAval||"7,8").replace(".",",");const msC=document.getElementById("mediaClimaSetor");if(msC)msC.textContent=(EMP().equipe?EMP().equipe.clima:"8,1 / 10");const msM=document.getElementById("mediaMinhaAval");if(msM)msM.textContent=eu.avaliacao?("nota "+eu.avaliacao.nota+" / 10 • "+eu.avaliacao.periodo+" • avaliador: "+eu.avaliacao.avaliador):"Você ainda não tem avaliação — a primeira acontece depois da experiência. 🙂";
 const av=eu.avaliacao;const mpAv=document.getElementById("mpAvaliacao");if(mpAv&&av)mpAv.innerHTML=`⭐ <b>Minha avaliação de desempenho:</b> nota <b>${av.nota} / 10</b> • ${av.periodo} • avaliador: ${av.avaliador}`;else if(mpAv)mpAv.innerHTML=`⭐ <b>Você ainda não tem avaliação de desempenho.</b> A primeira acontece depois do período de experiência. 🙂`;
@@ -1524,7 +1526,7 @@ function mediaTempoValores(){const eu=EMP().eu;const lista=TEMPO||[];const fmt=a
 function mediaTempoTxt(){const v=mediaTempoValores();if(!v.empresa)return "";return "No seu setor ("+v.area+"): <b>"+v.setor+"</b> em média • Na empresa: <b>"+v.empresa+"</b> em média";}
 // Tempo médio de empresa como indicador: dois cartões com número grande,
 // um para o setor e um para a empresa — só a média, sem dados de ninguém.
-function tempoMediaIndicadores(){const v=mediaTempoValores();const card=(rotulo,valor,icone)=>'<div style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:16px;padding:12px;text-align:center;flex:1;min-width:160px"><div style="font-size:22px">'+icone+'</div><div style="font-size:24px;font-weight:800;color:#3d2f28;margin:4px 0 2px;line-height:1.15">'+valor+'</div><div style="font-size:13px;color:#666">'+rotulo+'</div></div>';return '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0">'+card("Tempo médio no seu setor ("+v.area+")",v.setor,"🏭")+card("Tempo médio na empresa",v.empresa,"🏢")+'</div><p style="font-size:13px;color:#666">📊 Indicador — só a média. Você não vê o tempo de empresa de nenhuma outra pessoa. 🔒</p>';}
+function tempoMediaIndicadores(compacto){const v=mediaTempoValores();const pad=compacto?"8px":"12px";const iconePx=compacto?"18px":"22px";const numPx=compacto?"19px":"24px";const rotPx=compacto?"12px":"13px";const gap=compacto?"8px":"12px";const card=(rotulo,valor,icone)=>'<div style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:14px;padding:'+pad+';text-align:center;flex:1;min-width:140px"><div style="font-size:'+iconePx+'">'+icone+'</div><div style="font-size:'+numPx+';font-weight:800;color:#3d2f28;margin:2px 0;line-height:1.15">'+valor+'</div><div style="font-size:'+rotPx+';color:#666">'+rotulo+'</div></div>';return '<div style="display:flex;gap:'+gap+';flex-wrap:wrap;margin:8px 0">'+card("Tempo médio no seu setor ("+v.area+")",v.setor,"🏭")+card("Tempo médio na empresa",v.empresa,"🏢")+'</div><p style="font-size:12px;color:#666">📊 Indicador — só a média. Você não vê o tempo de empresa de nenhuma outra pessoa. 🔒</p>';}
 const QUIZ_TREIN=[
 {chave:"Integração",titulo:"Integração",perguntas:[
 {q:"O que você deve fazer ao chegar, antes do primeiro dia de trabalho?",o:["Começar sozinho na máquina","Conhecer a empresa, as regras, o setor e a segurança com o gestor","Ir direto para o refeitório","Esperar sem falar com ninguém"],c:1},
