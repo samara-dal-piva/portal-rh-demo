@@ -331,15 +331,15 @@ body.modo-candidato .topo-direita{display:none}
 <li onclick="ir('atestados')">🩺 Meus Atestados <span>›</span></li>
 </ul>
 <button class="acao" style="margin-top:12px" onclick="alert('Demo: na versão real, abriria a atualização de dados.')">✏️ Atualizar dados</button></div>
-<div class="card"><h3>🏆 Meu Desenvolvimento <span class="link" onclick="ir('trilha')">Ver todos →</span></h3>
-<div class="anel"><div><span style="font-size:24px">75%</span><small>Conclusão<br>da Trilha</small></div></div>
-<ul class="check">
+<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><h3>🏆 Meu Desenvolvimento <span class="link" onclick="ir('trilha')">Ver todos →</span></h3>
+<div class="anel" style="width:150px;height:150px;margin:14px auto"><div style="width:116px;height:116px"><span style="font-size:28px">75%</span><small>Conclusão<br>da Trilha</small></div></div>
+<ul class="check" style="line-height:2.6;font-size:15px">
 <li>✅ Liderança na Prática</li>
 <li>✅ Gestão de Pessoas</li>
 <li>🔵 Comunicação Assertiva</li>
 <li>⬜ Inteligência Emocional</li>
 </ul>
-<button class="acao" style="width:100%;margin-top:12px" onclick="ir('trilha')">Acessar trilha</button></div>
+<button class="acao" style="width:100%" onclick="ir('trilha')">Acessar trilha</button></div>
 </div>
 <div class="horas-grid" id="horasResumo">
 <div class="card"><h3>⏰ Minhas Horas Extras</h3><div id="heResumo"></div><div id="heLista"></div><p style="margin-top:8px;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('ponto')">Ver meu ponto →</p></div>
@@ -1538,7 +1538,7 @@ function mediaTempoValores(){const eu=EMP().eu;const lista=TEMPO||[];const fmt=a
 function mediaTempoTxt(){const v=mediaTempoValores();if(!v.empresa)return "";return "No seu setor ("+v.area+"): <b>"+v.setor+"</b> em média • Na empresa: <b>"+v.empresa+"</b> em média";}
 // Tempo médio de empresa como indicador: dois cartões com número grande,
 // um para o setor e um para a empresa — só a média, sem dados de ninguém.
-function tempoMediaIndicadores(){const v=mediaTempoValores();const card=(rotulo,valor,icone)=>'<div style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:16px;padding:16px;text-align:center;flex:1;min-width:160px"><div style="font-size:26px">'+icone+'</div><div style="font-size:28px;font-weight:800;color:#3d2f28;margin:6px 0 2px">'+valor+'</div><div style="font-size:13px;color:#666">'+rotulo+'</div></div>';return '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0">'+card("Tempo médio no seu setor ("+v.area+")",v.setor,"🏭")+card("Tempo médio na empresa",v.empresa,"🏢")+'</div><p style="font-size:13px;color:#666">📊 Indicador — só a média. Você não vê o tempo de empresa de nenhuma outra pessoa. 🔒</p>';}
+function tempoMediaIndicadores(){const v=mediaTempoValores();const card=(rotulo,valor,icone)=>'<div style="background:#fbf3e8;border:2px solid #e2d3c0;border-radius:16px;padding:12px;text-align:center;flex:1;min-width:160px"><div style="font-size:22px">'+icone+'</div><div style="font-size:24px;font-weight:800;color:#3d2f28;margin:4px 0 2px;line-height:1.15">'+valor+'</div><div style="font-size:13px;color:#666">'+rotulo+'</div></div>';return '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0">'+card("Tempo médio no seu setor ("+v.area+")",v.setor,"🏭")+card("Tempo médio na empresa",v.empresa,"🏢")+'</div><p style="font-size:13px;color:#666">📊 Indicador — só a média. Você não vê o tempo de empresa de nenhuma outra pessoa. 🔒</p>';}
 const QUIZ_TREIN=[
 {chave:"Integração",titulo:"Integração",perguntas:[
 {q:"O que você deve fazer ao chegar, antes do primeiro dia de trabalho?",o:["Começar sozinho na máquina","Conhecer a empresa, as regras, o setor e a segurança com o gestor","Ir direto para o refeitório","Esperar sem falar com ninguém"],c:1},
