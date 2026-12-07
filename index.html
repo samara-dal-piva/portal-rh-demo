@@ -1370,7 +1370,7 @@ document.getElementById("logoNome").textContent=EMP().emoji+" "+EMP().nome;
 document.getElementById("badgeEmpresa").textContent="✨ Dados Demonstrativos — Empresa Fictícia “"+EMP().nome+"” • "+EMP().total+" Funcionários";
 const ehFunc=perfil==="funcionario";const ehPJ=perfil==="pj";
 // colaborador: sem seletores no topo — login automático, empresa e perfil já definidos
-const perfilBox=document.querySelector(".perfil");if(perfilBox)perfilBox.style.display=(ehFunc||ehPJ)?"none":"";
+const perfilBox=document.querySelector(".perfil");if(perfilBox)perfilBox.style.display=(ehFunc||ehPJ||perfil==="rh")?"none":"";
 // menu: colaborador só vê os botões do próprio perfil
 document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="pj"&&!ALVO_PJ.includes(alvo))esconder=true;if(perfil!=="pj"&&ALVO_PJ.includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="pj"&&/abrirPrimeiroAcesso|irDocumentos/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="rh"&&/abrirPrimeiroAcesso/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
 // grupo do menu sem nenhum botão visível some também (ex.: RH vazio para o colaborador)
