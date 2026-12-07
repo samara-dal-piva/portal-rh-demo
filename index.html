@@ -1695,8 +1695,30 @@ if(NOVO&&NOVO.status==="aprovado"&&!NOVO.loginCriado){liberarPAcandidato();mostr
 if(NOVO&&NOVO.status==="aprovado"&&NOVO.loginCriado){liberarPAcandidato();mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
 mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);
 }
+function candidatoAprovado(){return !!((FICHA&&FICHA.status==="aprovado")||(NOVO&&(NOVO.status==="aprovado"||NOVO.status==="liberado"||NOVO.loginCriado))||(typeof paLogado==="function"&&paLogado()));}
 function atualizarFluxo(){
 let etapa=1;
+// Etapas 3, 4 e 5 só aparecem quando o candidato for aprovado — antes
+// disso, na ficha de interesse, ele só vê as etapas 1 e 2.
+const aprovado=candidatoAprovado();
+document.querySelectorAll(".fluxo").forEach(function(fx){
+let prevStep=null;
+Array.from(fx.children).forEach(function(ch){
+if(ch.classList&&ch.classList.contains("fluxo-passo")){
+const n=+ch.dataset.etapa;
+ch.style.display=(!aprovado&&n>=3)?"none":"";
+prevStep=n;
+}else if(ch.textContent&&ch.textContent.trim()==="→"){
+ch.style.display=(!aprovado&&prevStep&&prevStep>=2)?"none":"";
+}
+});
+const p=fx.nextElementSibling;
+if(p&&p.tagName==="P"){
+p.textContent=aprovado?"Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado), depois o cadastro de senha e login, depois o primeiro acesso e, por fim, a área do colaborador.":"Siga as etapas na ordem, sem pular nenhuma: primeiro a ficha de interesse com o DISC, depois o status da candidatura (Aguardando, depois Aprovado ou Reprovado).";
+}
+});
+const bc=document.querySelector("#barraCandidato span");
+if(bc)bc.textContent=aprovado?" — 1 Ficha de interesse → 2 Status → 3 Login e senha → 4 Primeiro acesso → 5 Área do colaborador":" — 1 Ficha de interesse → 2 Status";
 if(NOVO&&NOVO.status==="liberado")etapa=5;
 else if(NOVO&&(NOVO.status==="aguardando"))etapa=4;
 else if(NOVO&&NOVO.status==="rascunho")etapa=4;
