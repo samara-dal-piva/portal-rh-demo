@@ -175,14 +175,14 @@ body.modo-candidato .topo-direita{display:none}
 <nav id="menu">
 <div class="menu-grupo">Início</div>
 <button class="ativo" onclick="mostrar('painel',this)">🏠 Início</button>
+<button onclick="mostrar('comunicados',this)">📣 Comunicados</button>
 <button onclick="mostrar('fichaInteresse',this)">📝 Quero me candidatar — Ficha de interesse</button>
 <button onclick="abrirPrimeiroAcesso(this)">🌱 Primeiro acesso — Novo colaborador</button>
 <div class="menu-grupo">Meu Portal</div>
-<button onclick="mostrar('comunicados',this)">📣 Comunicados</button>
 <button onclick="mostrar('funcionarios',this)">👤 Meu Perfil</button>
 <button onclick="mostrar('assinaturas',this)">📄 Meus Documentos</button>
 <button onclick="mostrar('ponto',this)">⏰ Meu Ponto</button>
-<button onclick="mostrar('treinamentos',this)">🎓 Meus Treinamentos</button>
+<button onclick="mostrar('folha',this)">💰 Holerite</button>
 <button onclick="mostrar('beneficios',this)">💙 Meus Benefícios</button>
 <button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
 <button onclick="mostrar('atestados',this)">🩺 Atestados</button>
@@ -193,6 +193,7 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('indicadores',this)">📊 Indicadores</button>
 <button onclick="mostrar('custos',this)">💸 Custos por Área</button>
 <button onclick="mostrar('relatorios',this)">📑 Relatórios</button>
+<button onclick="mostrar('treinamentos',this)">🎓 Meus Treinamentos</button>
 <div class="menu-grupo">RH</div>
 <button onclick="mostrar('vagas',this)">📢 Abertura de Vagas</button>
 <button onclick="mostrar('admissoes',this)">🧲 Recrutamento e Seleção</button>
@@ -204,7 +205,6 @@ body.modo-candidato .topo-direita{display:none}
 <button onclick="mostrar('configuracoes',this)">⚙️ Configurações</button>
 <div class="menu-grupo">Módulos</div>
 <button onclick="mostrar('epi',this)">🦺 Ficha de EPI</button>
-<button onclick="mostrar('folha',this)">💰 Holerite</button>
 <button onclick="mostrar('contratos',this)">📄 Contratos PJ</button>
 <button onclick="mostrar('trilha',this)">🛤️ Trilha de Treinamentos</button>
 <button onclick="mostrar('tempo',this)">🏅 Tempo de Empresa</button>
@@ -318,6 +318,9 @@ body.modo-candidato .topo-direita{display:none}
 <div class="dash" style="grid-template-columns:1fr 1fr">
 <div class="card"><h3>👤 Meu Portal</h3>
 <div style="display:flex;gap:14px;align-items:center"><div class="avatar" id="mpAvatar" style="width:72px;height:72px;font-size:38px">👩</div><div><b id="mpNome">Ana Souza</b><br><small id="mpCargo">Auxiliar de Produção</small><br><span class="tag roxo" id="mpMatricula">Matrícula: 1024</span><br><small id="mpSetor">Setor: Operações/Produção</small><br><small id="mpAdmissao">Admitida em 12/03/2022 • <b id="mpTempo">4 anos e 8 meses de empresa</b></small><br><small id="mpTempoMedia"></small></div></div>
+<div id="mpAvaliacao" style="margin-top:12px;background:#fbf3e8;border-radius:12px;padding:10px 12px;font-size:14px">⭐ <b>Minha avaliação de desempenho:</b> nota <b>8,0 / 10</b> • 2º semestre/2026 • avaliador: Marcos Vieira</div>
+<div id="mpTrilhaResumo" style="margin-top:8px;font-size:14px">🛤️ Minha trilha: Auxiliar de Produção — 3 de 8 treinamentos concluídos</div>
+<div id="mpDiscResumo" style="margin-top:8px;background:#fbf3e8;border-radius:12px;padding:10px 12px;font-size:14px">🎯 <b>Meu Perfil DISC:</b> I — Influência</div>
 <ul class="portal-links">
 <li onclick="ir('folha')">📄 Meu Holerite <span>›</span></li>
 <li onclick="ir('solicitacoes')">🗓️ Minhas Férias <span>›</span></li>
@@ -336,10 +339,7 @@ body.modo-candidato .topo-direita{display:none}
 <li>🔵 Comunicação Assertiva</li>
 <li>⬜ Inteligência Emocional</li>
 </ul>
-<button class="acao" style="width:100%;margin-top:12px" onclick="ir('trilha')">Acessar trilha</button>
-<div id="mpAvaliacao" style="margin-top:12px;background:#fbf3e8;border-radius:12px;padding:10px 12px;font-size:14px">⭐ <b>Minha avaliação de desempenho:</b> nota <b>8,0 / 10</b> • 2º semestre/2026 • avaliador: Marcos Vieira</div>
-<div id="mpTrilhaResumo" style="margin-top:8px;font-size:14px">🛤️ Minha trilha: Auxiliar de Produção — 3 de 8 treinamentos concluídos</div>
-<div id="mpDiscResumo" style="margin-top:8px;background:#fbf3e8;border-radius:12px;padding:10px 12px;font-size:14px">🎯 <b>Meu Perfil DISC:</b> I — Influência</div></div>
+<button class="acao" style="width:100%;margin-top:12px" onclick="ir('trilha')">Acessar trilha</button></div>
 </div>
 <div class="horas-grid" id="horasResumo">
 <div class="card"><h3>⏰ Minhas Horas Extras</h3><div id="heResumo"></div><div id="heLista"></div><p style="margin-top:8px;color:#9c6644;font-weight:700;cursor:pointer" onclick="ir('ponto')">Ver meu ponto →</p></div>
@@ -969,7 +969,7 @@ sol:{
 {titulo:"📢 Horário de funcionamento no Natal",data:"24/12/2026",local:"Toda a empresa",texto:"No dia 24/12/2026 o expediente vai até as 12h. No dia 25/12/2026 a empresa estará fechada."}],
 pessoas:{rh:"Patrícia Rocha",gestor:"Marcos Vieira",gestorSetor:"Operações/Produção",direcao:"Diretora Geral",func:"Ana Souza",funcCargo:"Auxiliar de Produção",funcMat:"1024"},
  equipe:{total:32,he:"142h",abs:"3,1%",rot:"1,2%",desl:1,contrat:5,clima:"8,1 / 10",feedbacks:9},
- eu:{nome:"Ana Souza",cargo:"Auxiliar de Produção",matricula:"1024",area:"Operações/Produção",gestor:"Marcos Vieira",adm:"12/03/2022",anos:4,endereco:"Rua das Flores, 123 — Centro — São Miguel do Oeste/SC — CEP 89900-000",ferias:"30 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"12/03/2025 a 11/03/2026",feriasDireito:30,he:"18h",falta:"4h",saldo:"+6h",holerites:["novembro/2026","outubro/2026","setembro/2026"],holeritesPorAno:{2026:["novembro","outubro","setembro","agosto","julho","junho"],2025:["dezembro","novembro","outubro"]},reajustes:[{data:"12/03/2022",tipo:"Admissão",cargo:"Auxiliar de Produção Júnior",salario:2200,det:"Admissão na empresa"},{data:"01/03/2023",tipo:"Reajuste anual",cargo:"Auxiliar de Produção Júnior",salario:2380,det:"Dissídio da categoria"},{data:"01/08/2024",tipo:"Mudança de função",cargo:"Auxiliar de Produção",salario:2590,det:"Promoção para Auxiliar de Produção"},{data:"01/03/2025",tipo:"Reajuste anual",cargo:"Auxiliar de Produção",salario:2840,det:"Dissídio da categoria — salário atual"}],ir:"Declaração de IR 2026",irAnos:[2025,2024],beneficios:"vale-transporte • vale-refeição • plano odontológico",transporteGratuito:{usa:true,tipo:"Fretado da empresa (gratuito)"},assiduidade:{regra:null,bonus:"R$ 150,00"},meta:{descricao:"Produção do mês — setor Operações/Produção",meta:100,atingido:82,unidade:"%",bonus:"R$ 200,00 se bater a meta",status:"Em andamento"},
+ eu:{nome:"Ana Souza",cargo:"Auxiliar de Produção",matricula:"1024",area:"Operações/Produção",gestor:"Marcos Vieira",adm:"12/03/2022",anos:4,endereco:"Rua das Flores, 123 — Centro — São Miguel do Oeste/SC — CEP 89900-000",ferias:"30 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"12/03/2025 a 11/03/2026",feriasDireito:30,he:"18h",falta:"4h",saldo:"+6h",holerites:["novembro/2026","outubro/2026","setembro/2026"],holeritesPorAno:{2026:["novembro","outubro","setembro","agosto","julho","junho"],2025:["dezembro","novembro","outubro"]},reajustes:[{data:"12/03/2022",tipo:"Admissão",cargo:"Auxiliar de Produção Júnior",salario:2200,det:"Admissão na empresa"},{data:"01/03/2023",tipo:"Reajuste anual",cargo:"Auxiliar de Produção Júnior",salario:2380,det:"Dissídio da categoria"},{data:"01/08/2024",tipo:"Mudança de função",cargo:"Auxiliar de Produção",salario:2590,det:"Promoção para Auxiliar de Produção"},{data:"01/03/2025",tipo:"Reajuste anual",cargo:"Auxiliar de Produção",salario:2840,det:"Dissídio da categoria — salário atual"}],ir:"Declaração de IR 2026",irAnos:[2025,2024],beneficios:"vale-transporte",transporteGratuito:{usa:true,tipo:"Fretado da empresa (gratuito)"},assiduidade:{regra:null,bonus:"R$ 150,00"},meta:{descricao:"Produção do mês — setor Operações/Produção",meta:100,atingido:82,unidade:"%",bonus:"R$ 200,00 se bater a meta",status:"Em andamento"},
 avaliacao:{nota:"8,0",periodo:"2º semestre/2026",avaliador:"Marcos Vieira"},
 disc:{predominante:"I — Influência",tracos:"Comunicativa, animada e otimista; gosta de trabalhar com pessoas e de tarefas variadas.",comunica:"Prefere conversas diretas e animadas, com exemplos práticos. Gosta de ser ouvida e de receber reconhecimento.",trabalhaMelhor:"Em equipe, com rotina variada, contato com pessoas e metas claras.",atencao:"Precisa de atenção a prazos e a detalhes — vale conferir a lista antes de entregar."},
 documentos:{nascimento:"08/12/1994",telefone:"(49) 98811-4455",email:"ana.souza@exemplo.com",selfie:"Enviada em 12/03/2022 ✅",emergenciaNome:"Maria Souza",emergenciaFone:"",mae:"Maria Souza",localNasc:"São Miguel do Oeste/SC",escolaridade:"Ensino médio completo",nacionalidade:"Brasileira",cor:"",sexo:"Feminino",statusAnalise:"Aguardando análise do RH"},
@@ -1081,7 +1081,7 @@ horizonte:{
 {titulo:"🎓 Novo treinamento obrigatório sobre Segurança do Trabalho",data:"Inscrições até 15/12/2026",local:"Sala de treinamentos / online",texto:"Novo treinamento obrigatório sobre Segurança do Trabalho para todos os funcionários. São 2 horas, presencial na sala de treinamentos ou online pelo portal. Quem não fizer até 15/12/2026 será avisado pelo RH."}],
 pessoas:{rh:"Fernanda Lopes",gestor:"André Luiz",gestorSetor:"Operações/Produção",direcao:"Diretor Geral",func:"Juliana Prado",funcCargo:"Auxiliar de Produção",funcMat:"2041"},
  equipe:{total:22,he:"98h",abs:"2,8%",rot:"1,0%",desl:1,contrat:3,clima:"7,9 / 10",feedbacks:7},
- eu:{nome:"Juliana Prado",cargo:"Auxiliar de Produção",matricula:"2041",area:"Operações/Produção",gestor:"André Luiz",adm:"14/02/2023",anos:3,endereco:"Av. Central, 456 — Centro — Chapecó/SC — CEP 89801-000",ferias:"30 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"14/02/2025 a 13/02/2026",feriasDireito:30,he:"14h",falta:"2h",saldo:"+4h",holerites:["novembro/2026","outubro/2026","setembro/2026"],holeritesPorAno:{2026:["novembro","outubro","setembro","agosto","julho","junho"],2025:["dezembro","novembro","outubro"]},reajustes:[{data:"14/02/2023",tipo:"Admissão",cargo:"Auxiliar de Produção Júnior",salario:2100,det:"Admissão na empresa"},{data:"01/03/2024",tipo:"Reajuste anual",cargo:"Auxiliar de Produção Júnior",salario:2280,det:"Dissídio da categoria"},{data:"01/09/2024",tipo:"Mudança de função",cargo:"Auxiliar de Produção",salario:2450,det:"Promoção para Auxiliar de Produção"},{data:"01/03/2025",tipo:"Reajuste anual",cargo:"Auxiliar de Produção",salario:2650,det:"Dissídio da categoria — salário atual"}],ir:"Declaração de IR 2026",irAnos:[2025,2024],beneficios:"vale-transporte • vale-refeição • plano de saúde",transporteGratuito:{usa:true,tipo:"Vale-transporte gratuito da empresa"},assiduidade:{regra:"Sem faltas injustificadas e sem atrasos no mês",bonus:"R$ 150,00"},meta:{descricao:"Produção do mês — setor Operações/Produção",meta:100,atingido:100,unidade:"%",bonus:"R$ 200,00 se bater a meta",status:"Batida"},
+ eu:{nome:"Juliana Prado",cargo:"Auxiliar de Produção",matricula:"2041",area:"Operações/Produção",gestor:"André Luiz",adm:"14/02/2023",anos:3,endereco:"Av. Central, 456 — Centro — Chapecó/SC — CEP 89801-000",ferias:"30 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"14/02/2025 a 13/02/2026",feriasDireito:30,he:"14h",falta:"2h",saldo:"+4h",holerites:["novembro/2026","outubro/2026","setembro/2026"],holeritesPorAno:{2026:["novembro","outubro","setembro","agosto","julho","junho"],2025:["dezembro","novembro","outubro"]},reajustes:[{data:"14/02/2023",tipo:"Admissão",cargo:"Auxiliar de Produção Júnior",salario:2100,det:"Admissão na empresa"},{data:"01/03/2024",tipo:"Reajuste anual",cargo:"Auxiliar de Produção Júnior",salario:2280,det:"Dissídio da categoria"},{data:"01/09/2024",tipo:"Mudança de função",cargo:"Auxiliar de Produção",salario:2450,det:"Promoção para Auxiliar de Produção"},{data:"01/03/2025",tipo:"Reajuste anual",cargo:"Auxiliar de Produção",salario:2650,det:"Dissídio da categoria — salário atual"}],ir:"Declaração de IR 2026",irAnos:[2025,2024],beneficios:"vale-transporte • plano de saúde",transporteGratuito:{usa:true,tipo:"Vale-transporte gratuito da empresa"},assiduidade:{regra:"Sem faltas injustificadas e sem atrasos no mês",bonus:"R$ 150,00"},meta:{descricao:"Produção do mês — setor Operações/Produção",meta:100,atingido:100,unidade:"%",bonus:"R$ 200,00 se bater a meta",status:"Batida"},
 avaliacao:{nota:"7,5",periodo:"2º semestre/2026",avaliador:"André Luiz"},
 disc:{predominante:"S — Estabilidade",tracos:"Calma, constante e confiável; gosta de rotina, de previsibilidade e de ajudar a equipe.",comunica:"Prefere conversas calmas e claras, com tempo para pensar. Não gosta de pressão nem de mudanças de última hora.",trabalhaMelhor:"Com rotina definida, tarefas bem explicadas e um ambiente tranquilo e colaborativo.",atencao:"Precisa de atenção a mudanças repentinas — vale avisar com antecedência quando algo mudar."},
 documentos:{nascimento:"11/12/1998",telefone:"(49) 97711-4455",email:"juliana.prado@exemplo.com",selfie:"Enviada em 14/02/2023 ✅",emergenciaNome:"Carlos Prado",emergenciaFone:"(49) 97722-5566",mae:"Ana Prado",localNasc:"Chapecó/SC",escolaridade:"Ensino médio completo",nacionalidade:"Brasileira",cor:"Branca",sexo:"Feminino",statusAnalise:"Aprovado pelo RH"},
@@ -1592,7 +1592,7 @@ function solicitarHe(){const eu=EMP().eu;eu.heSolic=eu.heSolic||[];const data=do
    - eu.meta {descricao, meta, atingido, unidade, bonus, status} = meta lançada pelo RH
      (depois o RH poderá lançar a meta, conectar com o sistema de cada empresa,
      com planilha ou lançar manual); se meta for null, mostra "Aguardando meta do RH". */
-function renderBeneficios(){const eu=EMP().eu;const el=document.getElementById("benConteudo");if(!el)return;if(perfil!=="funcionario"){el.innerHTML=`<div class="painel"><h3>💙 Benefícios Oferecidos (Demo)</h3><ul><li>🎁 Vale-transporte</li><li>🍽️ Vale-refeição</li><li>🦷 Plano odontológico</li><li>🏥 Plano de saúde (a partir de 6 meses)</li><li>🎂 Day off de aniversário</li></ul><p style="font-size:13px;color:#666">O RH lança depois, por funcionário: transporte gratuito, regras de assiduidade e meta (ou conecta com o sistema/planilha da empresa).</p></div>`;return;}
+function renderBeneficios(){const eu=EMP().eu;const el=document.getElementById("benConteudo");if(!el)return;if(perfil!=="funcionario"){el.innerHTML=`<div class="painel"><h3>💙 Benefícios Oferecidos (Demo)</h3><ul><li>🎁 Vale-transporte</li><li>🏥 Plano de saúde (a partir de 6 meses)</li><li>🎂 Day off de aniversário</li></ul><p style="font-size:13px;color:#666">O RH lança depois, por funcionário: transporte gratuito, regras de assiduidade e meta (ou conecta com o sistema/planilha da empresa).</p></div>`;return;}
 const tr=eu.transporteGratuito||{usa:false,tipo:""};
 const transpHtml=tr.usa?('<li>🚌 <b>Transporte gratuito: Sim</b> — '+tr.tipo+'</li>'):('<li>🚌 <b>Transporte gratuito: Não</b> — você não usa transporte gratuito. Se precisar, fale com o RH. 🙂</li>');
 const MES_VIGENTE="novembro/2026";
@@ -1604,9 +1604,9 @@ const regMes=(eu.faltaMensal||[]).find(m=>m.mes===chaveSel)||{falta:0,motivo:"�
 const vigente=chaveSel===MES_VIGENTE;
 let assidHtml="";
 const as=eu.assiduidade||{regra:null,bonus:"—"};
-if(vigente){assidHtml='<li>🎖️ <b>Bônus de assiduidade — '+chaveSel+':</b> <span class="tag amarelo">⏳ Aguardando</span><br><small>Mês vigente, ainda não fechou. Até agora: '+regMes.falta+'h de falta — '+regMes.motivo+'</small></li>';}
-else if(regMes.falta===0){assidHtml='<li>🎖️ <b>Bônus de assiduidade — '+chaveSel+':</b> <span class="tag verde">✅ Sim, recebeu</span><br><small>Sem faltas neste mês.</small></li>';}
-else{assidHtml='<li>🎖️ <b>Bônus de assiduidade — '+chaveSel+':</b> <span class="tag rosa">❌ Não, não recebeu</span><br><small>'+regMes.falta+'h de falta — '+regMes.motivo+'</small></li>';}
+if(vigente){assidHtml='<li>🎖️ <b>Bônus de assiduidade — '+chaveSel+':</b> <span class="tag amarelo">⏳ Aguardando</span><br><small>Bônus: <b>'+as.bonus+'</b> • mês vigente, ainda não fechou. Até agora: '+regMes.falta+'h de falta — '+regMes.motivo+'</small></li>';}
+else if(regMes.falta===0){assidHtml='<li>🎖️ <b>Bônus de assiduidade — '+chaveSel+':</b> <span class="tag verde">✅ Sim, recebeu</span><br><small>Bônus: <b>'+as.bonus+'</b> — recebido ✅ • sem faltas neste mês.</small></li>';}
+else{assidHtml='<li>🎖️ <b>Bônus de assiduidade — '+chaveSel+':</b> <span class="tag rosa">❌ Não, não recebeu</span><br><small>Bônus: <b>'+as.bonus+'</b> — não recebido • '+regMes.falta+'h de falta — '+regMes.motivo+'</small></li>';}
 if(!as.regra)assidHtml+='<li><small>Regras do bônus ainda não cadastradas pelo RH — na demo, sem faltas no mês = recebeu.</small></li>';
 const mt=eu.meta;let metaHtml="";
 if(!mt){metaHtml='<li>🎯 <b>Meta:</b> <span class="tag amarelo">⏳ Aguardando meta do RH</span><br><small>O RH ainda não lançou a sua meta.</small></li>';}
@@ -2176,7 +2176,7 @@ const E=EMPRESAS[NOVO.empresa||empresa]||EMP();
 if(!NOVO_ORIGINAL)NOVO_ORIGINAL={empresa:NOVO.empresa||empresa,eu:E.eu,pessoas:{func:E.pessoas.func,funcCargo:E.pessoas.funcCargo,funcMat:E.pessoas.funcMat}};
 const nascFmt=NOVO.nasc?NOVO.nasc.split("-").reverse().join("/"):"";
 const gestorPorSetor={"Operações/Produção":E.pessoas.gestor,"Comercial/Vendas":((NOVO.empresa||empresa)==="sol"?"Fernanda Alves":"Gestor(a) Comercial"),"RH":E.pessoas.rh};
-const novoEu={nome:NOVO.nome,cargo:NOVO.cargo,matricula:NOVO.matricula||paMatriculaNova(NOVO.empresa),area:NOVO.setor,gestor:gestorPorSetor[NOVO.setor]||"A definir pelo RH",adm:NOVO.adm||"04/12/2026",anos:0,endereco:NOVO.endereco,ferias:"0 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"04/12/2026 a 03/12/2027",feriasDireito:0,he:"0h",falta:"0h",saldo:"+0h",holerites:[],holeritesPorAno:{},ir:"—",irAnos:[],beneficios:"vale-transporte • vale-refeição",transporteGratuito:{usa:false,tipo:""},assiduidade:{regra:null,bonus:"R$ 150,00"},meta:null,
+const novoEu={nome:NOVO.nome,cargo:NOVO.cargo,matricula:NOVO.matricula||paMatriculaNova(NOVO.empresa),area:NOVO.setor,gestor:gestorPorSetor[NOVO.setor]||"A definir pelo RH",adm:NOVO.adm||"04/12/2026",anos:0,endereco:NOVO.endereco,ferias:"0 dias de saldo",feriasProx:"ainda não marcada",feriasAquisitivo:"04/12/2026 a 03/12/2027",feriasDireito:0,he:"0h",falta:"0h",saldo:"+0h",holerites:[],holeritesPorAno:{},ir:"—",irAnos:[],beneficios:"vale-transporte",transporteGratuito:{usa:false,tipo:""},assiduidade:{regra:null,bonus:"R$ 150,00"},meta:null,
 avaliacao:null,
 disc:NOVO.disc,
 documentos:{nascimento:nascFmt,telefone:NOVO.fone,email:NOVO.email,selfie:NOVO.foto?"Selfie enviada ✅":"",emergenciaNome:NOVO.emergNome,emergenciaFone:NOVO.emergFone,mae:NOVO.mae,localNasc:NOVO.localNasc,escolaridade:NOVO.escolaridade,nacionalidade:NOVO.nacionalidade,cor:NOVO.cor,sexo:NOVO.sexo,statusAnalise:"Aguardando análise do RH"},
