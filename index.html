@@ -1749,12 +1749,13 @@ function renderEpiMatriz(){
  +'<table><thead><tr><th>Setor</th><th>Função</th><th>EPI</th><th>CA</th><th>Qtde.</th></tr></thead><tbody>'
  +(obs.length?obs.map(function(o,i){return '<tr><td>'+o.setor+'</td><td>'+o.funcao+'</td><td>'+o.epi+'</td><td>'+o.ca+'</td><td>'+o.qtde+'</td></tr>';}).join(""):'<tr><td colspan="5">Nenhum EPI obrigatório cadastrado ainda.</td></tr>')
  +'</tbody></table>'
- +'<div style="margin-top:12px;border-top:1px solid #ead9c2;padding-top:10px"><b>🆕 Fichas geradas automaticamente nas admissões</b> <span style="font-size:12px;color:#6b543a">(quando a admissão é feita no módulo de candidatos, a ficha nasce aqui sozinha e o almoxarifado é avisado — não precisa gerar à mão)</span><div id="epiAvisosAlmox" style="margin-top:8px"></div></div></div>';
+ +'<div style="margin-top:12px;border-top:1px solid #ead9c2;padding-top:10px"><b>🆕 Fichas geradas automaticamente nas admissões</b> <span style="font-size:12px;color:#6b543a">(quando a admissão é feita no módulo de candidatos, a ficha nasce aqui sozinha e o almoxarifado é avisado — não precisa gerar à mão)</span><div id="epiAvisosAlmox" style="margin-top:8px"></div><div id="epiAvisosRH" style="margin-top:10px"></div></div></div>';
  renderEpiAvisos();
 }
 function renderEpiAvisos(){
  const el=document.getElementById("epiAvisosAlmox");if(!el)return;const nomes=Object.keys(EPI_FICHAS_GERADAS);
  el.innerHTML=nomes.length?nomes.map(function(n){const p=epiPendentes(n);return p.length?('🔔 <b>'+n+'</b> — ficha gerada em '+EPI_FICHAS_GERADAS[n]+' • '+p.length+' EPI(s) obrigatório(s) aguardando entrega <button class="acao" onclick="epiAvisarAlmox(\''+n+'\')">📲 Avisar o almoxarifado</button>'):('✔ <b>'+n+'</b> — todos os EPIs obrigatórios já foram entregues.');}).join('<br>'):'Nenhuma ficha de admissão gerada ainda.';
+ renderEpiAvisosRH();
 }
 function epiAvisarAlmox(n){
  const p=epiPendentes(n);const f=FUNC.find(function(y){return y.nome===n;});
@@ -1846,6 +1847,35 @@ function epiAbrirForm(){
  if(!f){alert("Demo: primeiro busque e escolha a pessoa no campo de busca.");return;}
  const c=document.getElementById("epiFormCampos");if(c)c.style.display="";
  epiSugestoes();
+}
+
+function epiBannerAlmox(){
+ const pa=epiPendentesAlmox();const tr=epiTrocas();
+ let h='📱 <b>Tela do almoxarifado</b> — aqui voce so registra as entregas de EPI. Quem recebe assina com o rosto na camera.';
+ h+='<div style="margin-top:8px">📅 <b>Entregas da semana:</b></div>';
+ if(!pa.length&&!tr.length)h+='<div>✔ nenhuma entrega pendente nesta semana.</div>';
+ pa.forEach(function(x){h+='<div style="margin-top:4px">🆕 <b>'+x.nome+'</b> ('+(x.f?x.f.cargo:'')+' • '+(x.f?x.f.area:'')+') — toque no EPI para entregar: '+x.pend.map(function(o){return '<button type="button" class="acao" onclick="epiRetirar(\''+x.nome+'\',\''+o.epi+'\')">'+o.epi+'</button>';}).join(' ')+'</div>';});
+ tr.forEach(function(t){h+='<div style="margin-top:4px">🔄 <b>'+t.func+'</b> — trocar ('+t.rotulo+'): <button type="button" class="acao" onclick="epiRetirar(\''+t.func+'\',\''+t.epi+'\')">'+t.epi+'</button></div>';});
+ if(pa.length||tr.length)h+='<div style="margin-top:8px"><button class="acao" onclick="epiAvisarSemana()">📲 Avisar no WhatsApp que tem essas entregas</button></div>';
+ return '<div class="painel" style="background:#e8f5e3">'+h+'</div>';
+}
+function epiAvisarSemana(){
+ const pa=epiPendentesAlmox();const tr=epiTrocas();
+ const linhas=['Olá! Entregas de EPI desta semana:'];
+ pa.forEach(function(x){linhas.push('🆕 '+x.nome+' ('+(x.f?x.f.cargo:'')+') — '+x.pend.map(function(o){return o.epi;}).join(', '));});
+ tr.forEach(function(t){linhas.push('🔄 '+t.func+' — trocar o '+t.epi+' ('+t.rotulo+')');});
+ window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(linhas.join('\n')),'_blank');
+}
+function epiAvisosRH(){
+ const linhas=[];
+ epiTrocas().forEach(function(t){linhas.push('🔄 <b>'+t.func+'</b> — trocar o '+t.epi.toLowerCase()+' ('+t.rotulo+')');});
+ EPI.filter(function(x){return !x.facial&&/aguardando/i.test(x.ass||"");}).forEach(function(x){linhas.push('✍️ <b>'+x.func+'</b> — falta assinar a entrega do '+x.epi.toLowerCase()+' (entregue em '+x.entrega+') — este aviso só sai quando assinar');});
+ Object.keys(EPI_FICHAS_GERADAS).forEach(function(n){if(!EPI_TERMO[n])linhas.push('✍️ <b>'+n+'</b> — falta assinar o Termo de admissão da ficha de EPI — este aviso só sai quando assinar');});
+ return linhas;
+}
+function renderEpiAvisosRH(){
+ const el=document.getElementById("epiAvisosRH");if(!el)return;const l=epiAvisosRH();
+ el.innerHTML='<b>🔔 Avisos para o RH:</b><br>'+(l.length?l.join('<br>'):'✔ nenhum aviso no momento.');
 }
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
@@ -2275,7 +2305,7 @@ const gestaoEPI=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
 const pe136=document.getElementById("epiEntrega");if(pe136)pe136.style.display=(gestaoEPI||perfil==="almox")?"":"none";
 const bf136=document.getElementById("epiBuscaFicha");if(bf136)bf136.style.display=gestaoEPI?"":"none";
 renderEpiMatriz();
-if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL){const pa=epiPendentesAlmox();g136.innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Tela do almoxarifado</b> — aqui voce so registra as entregas de EPI. Quem recebe assina com o rosto na camera.'+(pa.length?'<div style="margin-top:8px">🆕 <b>Novas admissões para entregar:</b><br>'+pa.map(function(x){return '• <b>'+x.nome+'</b> ('+(x.f?x.f.cargo:'')+' • '+(x.f?x.f.area:'')+') — toque no EPI para entregar: '+x.pend.map(function(o){return '<button type="button" class="acao" onclick="epiRetirar(\''+x.nome+'\',\''+o.epi+'\')">'+o.epi+'</button>';}).join(' ');}).join('<br>')+'</div>':'')+(function(){const tr=epiTrocas();return tr.length?'<div style="margin-top:8px">⚠️ <b>EPIs para trocar:</b><br>'+tr.map(function(t){return '• '+t.epi+' de <b>'+t.func+'</b> — '+t.rotulo;}).join('<br>')+'</div>':'';})()+'</div>';}mostrar('epi');}
+if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL){const pa=epiPendentesAlmox();g136.innerHTML=epiBannerAlmox()}mostrar('epi');}
 }
 function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:id==="grafSexo"?["#cf8ba0","#86a8c0"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil"||id==="grafSexo"||id==="grafEscol"||id==="grafIdade")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
