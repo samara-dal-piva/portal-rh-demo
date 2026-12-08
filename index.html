@@ -994,8 +994,13 @@ canvas{max-width:100%!important}
 <section id="epi">
 <h2>🦺 Ficha de EPI</h2><p class="sub" id="epiSub"></p>
 <div class="painel" style="background:#fef3c7" id="epiAlerta"></div>
-<table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th></tr></thead><tbody id="tabEpi"></tbody></table>
-<div class="painel"><h3>➕ Registrar Entrega de EPI (Demo)</h3><input placeholder="Funcionário"><input placeholder="EPI (ex.: capacete, luva, bota)"><input placeholder="Nº do CA"><input type="date"><button class="acao" onclick="alert('Demo: entrega de EPI registrada. O funcionário assina a ficha no portal.')">Registrar entrega</button></div>
+<div id="epiGestao"></div>
+<table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th><th>Ficha</th></tr></thead><tbody id="tabEpi"></tbody></table>
+<div class="painel" id="epiEntrega"><h3>📦 Nova entrega de EPI — Almoxarifado</h3><p class="sub">Quem recebe assina com o rosto, na câmera do celular do almoxarifado — igual ao sistema atual de vocês.</p>
+<input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off"><datalist id="epiFuncLista"></datalist>
+<input id="epiNome" placeholder="EPI (ex.: capacete, luva, bota)"><input id="epiCA" placeholder="Nº do CA"><input id="epiTam" placeholder="Tamanho"><input id="epiQtde" type="number" value="1" min="1" style="max-width:90px">
+<select id="epiMotivo"><option>Entrega</option><option>Troca</option><option>Devolução</option></select>
+<button class="acao" onclick="epiAbrirFacial('entrega')">📸 Registrar com assinatura facial</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div>
 </section>
 
 <!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
@@ -1660,6 +1665,49 @@ let ASO_NOVO_OK="";
 function asoNovaAdmissao(){const nomeEl=document.getElementById("asoNovoNome");const nome=nomeEl?(nomeEl.value||"").trim():"";if(!nome){alert("Demo: preencha o nome do novo colaborador.");return;}const setor=document.getElementById("asoNovoSetor").value;const dInp=document.getElementById("asoNovoData");const data=dInp&&dInp.value?asoFmtInput(dInp.value):"08/12/2026";const val=asoParseData(data);val.setFullYear(val.getFullYear()+1);const E=EMP();E.aso.unshift({func:nome,area:setor,tipo:"Demissional",exame:"—",validade:"—",medico:"—",status:"Pendente"});E.aso.unshift({func:nome,area:setor,tipo:"Admissional",exame:data,validade:asoFmtData(val),medico:"Dra. Helena Costa",status:"Em dia"});ASO_NOVO_OK="Criados para "+nome+": ASO admissional em "+data+" (válido até "+asoFmtData(val)+") e ASO demissional já criado, pendente.";render();mostrar("aso");}
 function renderAgendaExames(){const el=document.getElementById("comAgendaExames");if(!el)return;if(!(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor")){el.innerHTML="";return;}const E=EMP();let itens=Object.keys(ASO_AGENDA).map(function(func){const ag=ASO_AGENDA[func];const a=(E.aso||[]).find(function(x){return x.func===func});return {func:func,data:ag.data,hora:ag.hora,tipo:ag.tipo,area:a?a.area:""};});if(perfil==="gestor")itens=itens.filter(function(x){return x.area===SETOR_GESTOR();});itens.sort(function(x,y){const d=asoParseData(x.data)-asoParseData(y.data);if(d)return d;return x.hora<y.hora?-1:1;});el.innerHTML='<div class="painel"><h3>📅 Agenda de exames agendados</h3>'+(itens.length?'<table><thead><tr><th>Data</th><th>Horário</th><th>Colaborador</th><th>Tipo de exame</th><th>Local</th></tr></thead><tbody>'+itens.map(function(x){return '<tr><td><b>'+x.data+'</b></td><td>'+x.hora+'</td><td>'+x.func+'</td><td>'+x.tipo+'</td><td>UNO — São Miguel do Oeste</td></tr>';}).join("")+'</tbody></table>':'<p style="font-size:13.5px">Nenhum exame agendado por enquanto. Os agendamentos feitos no módulo ASO aparecem aqui.</p>')+'</div>';}
 function renderAsoAlertasCom(){const el=document.getElementById("comAsoAlertas");if(!el)return;if(!(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor")){el.innerHTML="";return;}const escopo=perfil==="gestor"?ASO.filter(function(a){return a.area===SETOR_GESTOR();}):ASO;const venc=escopo.filter(function(a){return a.status==="Vencido";});const av=escopo.filter(function(a){return a.status==="A vencer";});if(!venc.length&&!av.length){el.innerHTML="";return;}const partes=[];if(venc.length)partes.push(venc.map(function(a){return a.func+" (vencido em "+a.validade+")";}).join("; "));if(av.length)partes.push(av.map(function(a){return a.func+" vence em "+a.validade;}).join("; "));el.innerHTML='<div class="painel" style="background:#fef3c7"><b>⚠️ Alertas de vencimento:</b> '+partes.join("; ")+' — ver no módulo ASO.</div>';}
+
+let EPI_TERMO={};let EPI_FACIAL=null;let EPI_FICHA=null;
+function epiCod(txt){let h=7;for(let i=0;i<txt.length;i++){h=(h*31+txt.charCodeAt(i)+i*13)%1000003;}return "ITI-"+h.toString(36).toUpperCase().padStart(6,"0");}
+function epiStamp(func,extra){return {data:"08/12/2026",hora:"16:30",cod:epiCod(func+"|"+extra+"|epi")};}
+function epiCarimbo(o){return "🤳 Assinatura facial<br><span style='font-size:11px;color:#6b543a'>"+o.data+" às "+o.hora+" • cód. "+o.cod+"</span>";}
+function epiAbrirFacial(modo){
+ if(modo==="entrega"){const func=document.getElementById("epiFunc").value.trim();const epi=document.getElementById("epiNome").value.trim();if(!func||!epi){alert("Demo: escolha o funcionário e o EPI para registrar a entrega.");return;}
+  EPI_FACIAL={modo:"entrega",func:func,dados:{epi:epi,ca:document.getElementById("epiCA").value.trim()||"—",tam:document.getElementById("epiTam").value.trim()||"Único",qtde:document.getElementById("epiQtde").value||"1",motivo:document.getElementById("epiMotivo").value}};}
+ else{EPI_FACIAL={modo:"termo",func:EPI_FICHA};}
+ const g=document.getElementById("epiGestao");if(!g||!EPI_FACIAL)return;
+ g.innerHTML='<div class="painel" style="background:#eef7ee;border:2px dashed #7ba05b;text-align:center"><h3 style="margin:2px 0 6px">📸 Assinatura facial — '+EPI_FACIAL.func+'</h3><div style="font-size:64px;line-height:1.1">🤳</div><p style="margin:6px auto;max-width:520px">No celular do almoxarifado: a pessoa olha pra câmera e o sistema confere o rosto com a foto do cadastro dela (a selfie da admissão). Bateu o rosto, a '+(EPI_FACIAL.modo==="termo"?"assinatura do Termo":"entrega")+' fica registrada com data, hora e código de validação.</p><label style="display:block;margin:6px 0">Selfie da pessoa (demo): <input type="file" id="epiSelfie" accept="image/*"></label><button class="acao" onclick="epiConfirmarFacial()">✔ Confirmar identidade e assinar</button> <button class="acao" onclick="epiCancelarFacial()">Cancelar</button></div>';
+ g.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function epiCancelarFacial(){EPI_FACIAL=null;if(EPI_FICHA)epiAbrirFicha(EPI_FICHA);else document.getElementById("epiGestao").innerHTML="";}
+function epiConfirmarFacial(){
+ if(!EPI_FACIAL)return;const m=EPI_FACIAL;
+ if(m.modo==="entrega"){const f=FUNC.find(function(y){return y.nome===m.func;});EPI.unshift({func:m.func,area:f?f.area:"Operações/Produção",epi:m.dados.epi,ca:m.dados.ca,tam:m.dados.tam,qtde:m.dados.qtde,motivo:m.dados.motivo,entrega:"08/12/2026",troca:"—",ass:"🤳 Facial",facial:epiStamp(m.func,m.dados.epi)});}
+ else{EPI_TERMO[m.func]=epiStamp(m.func,"termo");}
+ EPI_FACIAL=null;render();mostrar('epi');
+ if(m.modo==="termo")epiAbrirFicha(m.func);
+ else document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">✔ Entrega registrada e assinada com o rosto por <b>'+m.func+'</b> — já está na ficha de EPI dela, com data, hora e código de validação.</div>';
+}
+function epiAbrirFicha(func){
+ EPI_FICHA=func;const E=EMP();const f=FUNC.find(function(y){return y.nome===func;});const ehEu=f&&E.eu&&f.nome===E.eu.nome;
+ const mat=ehEu?E.eu.matricula:("10"+(30+(func.length*7)%60));const cargo=f?f.cargo:"—";const adm=f?f.adm:"—";
+ const termo=EPI_TERMO[func];
+ const linhas=EPI.filter(function(x){return x.func===func;});
+ const linhasHtml=linhas.length?linhas.map(function(x){return "<tr><td>"+x.entrega+"</td><td>"+(x.dev||"—")+"</td><td>"+x.ca+"</td><td>"+(x.qtde||1)+"</td><td>"+x.epi+"</td><td>"+(x.motivo||"Entrega")+"</td><td>"+(x.facial?epiCarimbo(x.facial):x.ass)+"</td></tr>";}).join(""):'<tr><td colspan="7">Nenhuma entrega registrada ainda.</td></tr>';
+ document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#fffdf8"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">📋 Ficha de EPI — '+func+'</h3><button class="acao" onclick="EPI_FICHA=null;document.getElementById(\'epiGestao\').innerHTML=\'\'">✕ Fechar ficha</button></div>'
+ +'<p style="margin:8px 0"><b>'+E.nome+'</b> • Nome: <b>'+func+'</b> • Função: '+cargo+' • Matrícula: '+mat+' • Admissão: '+adm+'</p>'
+ +'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:stretch"><div style="flex:1;min-width:280px;border:1px solid #ead9c2;border-radius:10px;padding:10px 12px"><b>Termo</b><p style="font-size:12.5px;margin:6px 0">DECLARO ter recebido o(s) Equipamento(s) de Proteção Individual — EPIs abaixo especificados, nos termos dos arts. 166 e 167 da CLT (Lei nº 6.514/77), objetivando a proteção da minha integridade física. COMPROMETO-ME a utilizá-los sempre para os fins a que se destinam, responsabilizando-me por sua guarda, conservação e devolução ao SESMT em qualquer estado que se encontre o equipamento, sendo possível a retirada ou troca de EPI sempre que necessário.</p></div>'
+ +'<div style="width:210px;border:1px solid #ead9c2;border-radius:10px;padding:10px 12px;text-align:center"><b>Assinatura do Termo</b><div style="margin-top:8px">'+(termo?epiCarimbo(termo):'Ainda não assinado.<br><button class="acao" style="margin-top:6px" onclick="epiAbrirFacial(\'termo\')">📸 Assinar com o rosto (admissão)</button>')+'</div></div></div>'
+ +'<table style="margin-top:12px"><thead><tr><th>Entrega</th><th>Devolução</th><th>CA nº</th><th>Qtde.</th><th>Equipamento</th><th>Motivo</th><th>Assinatura</th></tr></thead><tbody>'+linhasHtml+'</tbody></table>'
+ +'<p style="font-size:12px;color:#6b543a;margin-top:8px">Documento assinado eletronicamente (demo) — cada assinatura facial fica registrada com data, hora e código de validação, como no OnSafety.</p></div>';
+ document.getElementById("epiGestao").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function epiModoAlmox(on){
+ document.querySelectorAll("section").forEach(function(sec){sec.style.display=on?(sec.id==="epi"?"":"none"):"";});
+ const tb=document.getElementById("tabEpi").closest("table");if(tb)tb.style.display=on?"none":"";
+ const al=document.getElementById("epiAlerta");if(al)al.style.display=on?"none":"";
+ if(on){document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Modo almoxarifado:</b> esta é a tela que ele vê no celular — só as entregas de EPI, nada mais do portal. <button class="acao" onclick="epiModoAlmox(false)">↩ Voltar à tela completa</button></div>';document.getElementById("epiEntrega").scrollIntoView({behavior:"smooth",block:"start"});}
+ else{document.getElementById("epiGestao").innerHTML="";render();mostrar('epi');}
+}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -2036,7 +2084,8 @@ let epiLista=EPI;
 if(perfil==="funcionario")epiLista=EPI.filter(e=>e.func===EU());
 if(perfil==="gestor")epiLista=EPI.filter(e=>e.area===SETOR_GESTOR());
 document.getElementById("epiSub").textContent=perfil==="funcionario"?"Sua ficha de EPI — só você vê os seus EPIs.":perfil==="gestor"?"EPIs da sua equipe (Operações).":"Fichas de EPI de todos os funcionários (demo). RH, Admin e Direção veem tudo.";
-document.getElementById("tabEpi").innerHTML=epiLista.map(e=>`<tr><td>${e.func}</td><td>${e.epi}</td><td>${e.ca}</td><td>${e.tam}</td><td>${e.entrega}</td><td>${e.troca}</td><td>${e.ass}</td></tr>`).join("");
+document.getElementById("tabEpi").innerHTML=epiLista.map(e=>`<tr><td>${e.func}</td><td>${e.epi}</td><td>${e.ca}</td><td>${e.tam}</td><td>${e.entrega}</td><td>${e.troca}</td><td>${e.facial?epiCarimbo(e.facial):e.ass}</td><td><button class="acao" onclick="epiAbrirFicha('${e.func}')">📋 Ficha</button></td></tr>`).join("");
+const dlEpi=document.getElementById("epiFuncLista");if(dlEpi)dlEpi.innerHTML=FUNC.map(function(f){return '<option value="'+f.nome+'">';}).join("");
 document.getElementById("epiAlerta").innerHTML="<b>⚠️ Alertas de vencimento / troca:</b> "+epiLista.slice(0,2).map(e=>"o "+e.epi.toLowerCase()+" de "+e.func+" (troca: "+e.troca+")").join("; ")+". O RH é avisado automaticamente (demo).";
 // ASO — filtrado por perfil, com filtros de tipo/status/área
 renderASO();
