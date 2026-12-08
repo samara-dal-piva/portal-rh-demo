@@ -258,6 +258,7 @@ canvas{max-width:100%!important}
 <button onclick="mostrar('funcionarios',this)">👤 Meu Perfil</button>
 <button onclick="irDocumentos(this)">📄 Meus Documentos</button>
 <button onclick="mostrar('ponto',this)">⏰ Meu Ponto</button>
+<button onclick="mostrar('gestaoPonto',this)">⏱️ Gestão Ponto</button>
 <button onclick="mostrar('folha',this)">💰 Holerite</button>
 <button onclick="mostrar('beneficios',this)">💙 Meus Benefícios</button>
 <button onclick="mostrar('atestados',this)">🩺 Atestados</button>
@@ -664,6 +665,16 @@ canvas{max-width:100%!important}
 <table id="tabelaPonto"><thead><tr><th>Setor</th><th>Horas extras (mês)</th><th>Absenteísmo</th><th>Saldo de horas</th></tr></thead><tbody id="tabPonto"></tbody></table>
 <!-- Frase do gestor removida em 07/12/2026 a pedido da Samara: volta quando cadastrarmos gestor/líder/coordenador. Texto: "Como funcionário, você vê só as suas horas extras e o seu saldo. Como gestor, você vê os indicadores da sua equipe." -->
 </section>
+<!-- GESTÃO PONTO (RH) -->
+<section id="gestaoPonto">
+<h2>⏱️ Gestão Ponto</h2><p class="sub">Tudo do ponto num só lugar: atestados, faltas e horas extras. O RH aceita aqui, entra na fila e é ajustado no <b>Secullum</b>. Folgas e férias só chegam aqui <b>depois de todas as autorizações</b> (gestor → superior/diretor → RH).</p>
+<div id="gpAtestados"></div>
+<div id="gpFila"></div>
+<div id="gpSolic"></div>
+<div id="gpRecibos"></div>
+<div id="gpResumo"></div>
+</section>
+
 
 <!-- CONTRATOS -->
 <section id="contratos">
@@ -870,6 +881,7 @@ canvas{max-width:100%!important}
 <div class="painel"><h3>📋 Meus Agendamentos com o RH — Status</h3><p>O RH confirma o horário — você acompanha o status aqui.</p><div id="agendStatusList"></div></div>
 </div>
 </div>
+<div id="solicGestor" style="display:none"></div>
 <div id="solicGeral">
 <div class="painel"><h3>Nova Solicitação (Demo)</h3>
 <select><option>Férias</option><option>Folga</option><option>Hora extra</option></select>
@@ -1439,6 +1451,65 @@ function publicarParabensAuto(){const E=EMP();const td=(E.tempo||[]).filter(t=>t
 function publicarComunicado(){const t=document.getElementById("comNovoTitulo").value.trim(),x=document.getElementById("comNovoTexto").value.trim(),pub=document.getElementById("comNovoPublico").value;if(!t||!x){alert("Preencha o título e o texto do comunicado.");return;}comNovos().unshift({tipo:"comunicado",titulo:"📣 "+t,texto:x,local:pub,data:"08/12/2026"});document.getElementById("comNovoTitulo").value="";document.getElementById("comNovoTexto").value="";renderComunicados();const fb=document.getElementById("comFeedback");if(fb)fb.textContent="✅ Comunicado publicado no portal e enviado para o grupo oficial da empresa no WhatsApp (demo).";}
 function montarParabens(){const nome=document.getElementById("parabFunc").value;const f=FUNC.find(function(x){return x.nome===nome});if(!f)return;const anos=anosDeCasa(f.adm);document.getElementById("parabTexto").value="Parabéns, "+nome.split(" ")[0]+"! 🎉 Hoje você completa "+anos+" anos de empresa. Obrigado por fazer parte da nossa história!";}
 function publicarParabens(){const nome=document.getElementById("parabFunc").value;const f=FUNC.find(function(x){return x.nome===nome});if(!f)return;const anos=anosDeCasa(f.adm);const txt=document.getElementById("parabTexto").value.trim();comNovos().unshift({tipo:"parabens",titulo:"🎉 "+nome+" completa "+anos+" anos de empresa!",texto:txt,local:f.area,data:"08/12/2026"});renderComunicados();const fb=document.getElementById("comFeedback");if(fb)fb.textContent="✅ Parabéns publicado no portal de "+nome.split(" ")[0]+", enviado no WhatsApp dele(a) e nos grupos oficiais da empresa (demo).";}
+const GP={atest:{},fila:[],solic:{},recibos:{}};
+function gpSetorDe(nome){const f=(FUNC||[]).find(function(x){return x.nome===nome});if(f)return f.area;const d=[].concat(EMP().heDetalhe||[],EMP().faltaDetalhe||[],EMP().atestDetalhe||[]).find(function(x){return x.nome===nome});return d?d.setor:"—";}
+function gpAceitarAtest(nome,setor){GP.atest[nome]=true;GP.fila.push({txt:"Atestado — "+nome+" ("+setor+")",ok:false});renderGestaoPonto();}
+function gpOkFinal(nome,tipo,periodo){GP.solic[nome]="lancado";GP.fila.push({txt:tipo+" — "+nome+" ("+periodo+")",ok:false});renderGestaoPonto();}
+function gpAjustado(i){GP.fila[i].ok=true;renderGestaoPonto();}
+function gpRecibo(i,acao){const r=GP.recibos[i]||{};if(acao==="pub")r.pub=true;if(acao==="env"){r.pub=true;r.env=true;}GP.recibos[i]=r;renderGestaoPonto();}
+function gpAprovarGestor(nome){GP.solic[nome]="aprovadoGestor";renderSolicGestor();}
+function renderGestaoPonto(){
+ const E=EMP();const at=document.getElementById("gpAtestados");if(!at)return;
+ const lista=[...(E.atestDetalhe||[])].sort(function(a,b){return a.setor.localeCompare(b.setor)||b.horas-a.horas});
+ let h='<div class="painel"><h3>🩺 Atestados recebidos — por setor</h3><p style="font-size:13px;color:#8a7364">Enviados pelos colaboradores no portal. Ao aceitar, o atestado entra na fila de ajustes do Secullum.</p>';
+ let setorAtual="";
+ lista.forEach(function(x){if(x.setor!==setorAtual){setorAtual=x.setor;h+='<p style="font-weight:800;margin:12px 0 4px;color:#7a4a21">'+setorAtual+'</p>';}
+  const aceito=GP.atest[x.nome];
+  h+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:170px"><b>'+x.nome+'</b><br><small style="color:#8a7364">'+x.funcao+'</small></span><span style="flex:1;min-width:180px">'+x.motivo+' — <b>'+x.horas+'h</b></span>'+(aceito?'<span class="tag verde">✅ Aceito — na fila do Secullum</span>':'<button class="acao" onclick="gpAceitarAtest(\''+x.nome+'\',\''+x.setor+'\')">✔ Aceitar atestado</button>')+'</div>';});
+ h+='</div>';at.innerHTML=h;
+ const fl=document.getElementById("gpFila");
+ let h2='<div class="painel"><h3>🔄 Fila de ajustes — Secullum</h3>';
+ if(!GP.fila.length)h2+='<p style="font-size:13.5px;color:#8a7364">Nenhum ajuste pendente. Aceite um atestado ou dê o ok final numa folga/férias para entrar aqui.</p>';
+ GP.fila.forEach(function(f,i){h2+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1">'+f.txt+'</span>'+(f.ok?'<span class="tag verde">✔ Ajustado no Secullum</span>':'<button class="acao" onclick="gpAjustado('+i+')">Marcar como ajustado no Secullum</button>')+'</div>';});
+ h2+='</div>';fl.innerHTML=h2;
+ const so=document.getElementById("gpSolic");
+ let h3='<div class="painel"><h3>📅 Folgas e férias — depois de todas as autorizações</h3><p style="font-size:13px;color:#8a7364">Fluxo: colaborador → gestor → superior/diretor → <b>RH (ok final)</b>. Pedidos vindos da <b>Direção</b> chegam direto ao RH, sem passar pelo gestor. O RH só lança no ponto o que já passou por todas as etapas.</p>';
+ (E.solicDetalhe||[]).forEach(function(x){const st=GP.solic[x.nome]==="lancado"?"lancado":x.status;
+  let acao='';
+  if(GP.solic[x.nome]==="lancado")acao='<span class="tag verde">✅ Ok final do RH — lançado no ponto</span>';
+  else if(x.status==="Aguardando RH")acao='<button class="acao" onclick="gpOkFinal(\''+x.nome+'\',\''+x.tipo+'\',\''+x.periodo+'\')">✔ Dar ok final e lançar no ponto</button>';
+  else if(x.status==="Aguardando gestor")acao='<span style="font-size:12.5px;color:#8a7364">⏳ Aguardando o gestor — o RH lança só depois de todas as autorizações</span>';
+  else acao='<span style="font-size:12.5px;color:#8a7364">⏳ Aguardando superior/diretor</span>';
+  h3+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:170px"><b>'+x.nome+'</b><br><small style="color:#8a7364">'+gpSetorDe(x.nome)+'</small></span><span style="flex:1;min-width:170px"><b>'+x.tipo+'</b> — '+x.periodo+'<br><small style="color:#8a7364">'+st+'</small></span>'+acao+'</div>';});
+ h3+='</div>';so.innerHTML=h3;
+ const rc=document.getElementById("gpRecibos");
+ const recs=[{n:"Holerites — competência nov/2026"},{n:"Guia FGTS — nov/2026"},{n:"Guia INSS — nov/2026"},{n:"DARF IRRF — nov/2026"}];
+ let h4='<div class="painel"><h3>🧾 Recibos da Contabilidade</h3><p style="font-size:13px;color:#8a7364">A contabilidade envia os recibos, o RH publica aqui no portal e envia ao Financeiro para pagamento.</p>';
+ recs.forEach(function(r,i){const st=GP.recibos[i]||{};
+  const txt=st.env?"✈️ Enviado ao Financeiro para pagamento":st.pub?"📌 Publicado no portal":"📥 Recebido da contabilidade";
+  h4+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1"><b>'+r.n+'</b><br><small style="color:#8a7364">'+txt+'</small></span>'+(st.env?'':'<button class="acao" onclick="gpRecibo('+i+',\'pub\')">Publicar recibo</button><button class="acao" onclick="gpRecibo('+i+',\'env\')">✈️ Enviar ao Financeiro</button>')+'</div>';});
+ h4+='</div>';rc.innerHTML=h4;
+ const rs=document.getElementById("gpResumo");
+ let h5='<div class="painel"><h3>⏰ Horas extras e faltas — resumo por setor</h3><table><thead><tr><th>Setor</th><th>Horas extras (mês)</th><th>Absenteísmo</th></tr></thead><tbody>';
+ (E.horas||[]).forEach(function(x){h5+='<tr><td><b>'+x.setor+'</b></td><td>'+x.he+'h</td><td>'+String(x.abs).replace(".",",")+'%</td></tr>';});
+ h5+='</tbody></table><p style="font-size:13px;color:#8a7364;margin-top:8px">Os ajustes aceitos nesta tela são lançados no Secullum Ponto Web — é lá que a apuração oficial acontece.</p></div>';
+ rs.innerHTML=h5;
+}
+function renderSolicGestor(){
+ const box=document.getElementById("solicGestor");if(!box)return;
+ if(perfil!=="gestor"){box.style.display="none";box.innerHTML="";return;}
+ const E=EMP();const setor=E.pessoas.gestorSetor;
+ const equipe=(E.solicDetalhe||[]).filter(function(x){return gpSetorDe(x.nome)===setor});
+ let h='<div class="painel"><h3>📋 Solicitações da minha equipe — '+setor+'</h3><p style="font-size:13px;color:#8a7364">Você vê <b>só a sua equipe</b>. Fluxo: colaborador → <b>você (gestor)</b> → superior → RH (ok final). Pedidos da Direção vão direto ao RH.</p>';
+ if(!equipe.length)h+='<p>Nenhuma solicitação da sua equipe no momento.</p>';
+ equipe.forEach(function(x){const aprov=GP.solic[x.nome]==="aprovadoGestor";
+  let acao='';
+  if(aprov)acao='<span class="tag verde">✅ Aprovado por você — encaminhado ao superior/RH</span>';
+  else if(x.status==="Aguardando gestor")acao='<button class="acao" onclick="gpAprovarGestor(\''+x.nome+'\')">✔ Aprovar e encaminhar</button>';
+  else acao='<span style="font-size:12.5px;color:#8a7364">'+x.status+'</span>';
+  h+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:160px"><b>'+x.nome+'</b></span><span style="flex:1;min-width:160px"><b>'+x.tipo+'</b> — '+x.periodo+'</span>'+acao+'</div>';});
+ h+='</div>';box.innerHTML=h;box.style.display="";
+}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -1485,8 +1556,8 @@ const sub=document.querySelector(".topbar .sub");if(sub)sub.textContent="Portal 
 mostrar("fichaInteresse");
 }
 let desligamentoAna=false;
-const BLOQ_FUNC=["admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios","fichaInteresse","trilha","tempo","aniversariantes"];
-const BLOQ_GESTOR=["configuracoes","controle-acesso"];
+const BLOQ_FUNC=["admissoes","curriculos","desenvolvimento","consultoria","contratos","desligamentos","solic-rh","vagas","epi","disc","configuracoes","controle-acesso","indicadores","custos","relatorios","fichaInteresse","trilha","tempo","aniversariantes","gestaoPonto"];
+const BLOQ_GESTOR=["configuracoes","controle-acesso","gestaoPonto"];
 const BLOQ_RH=["consultoria","fichaInteresse","primeiroAcesso"];
 function bloqueado(id){if(perfil==="pj")return !ALVO_PJ.includes(id);if(["pjNotas","pjPagamento","pjDocumentos","meuPainelPJ"].includes(id))return true;if(perfil==="funcionario")return BLOQ_FUNC.includes(id);if(perfil==="gestor")return BLOQ_GESTOR.includes(id);if(perfil==="rh")return BLOQ_RH.includes(id);return false;}
 const ALVO_FUNC=["painel","funcionarios","assinaturas","organograma","ponto","treinamentos","folha","solicitacoes","atestados","entrevista","feedback","aso","beneficios","comunicados","fale-rh"];
@@ -1859,7 +1930,7 @@ const fbC=document.getElementById("fbClima"),fbQ=document.getElementById("fbQtd"
 if(fbC){fbC.textContent=ehGestor?EMP().equipe.clima:EMP().climaGeral;fbQ.textContent=ehGestor?EMP().equipe.feedbacks:EMP().feedbacks;fbM.textContent=ehGestor?SETOR_GESTOR():EMP().melhorArea;}
 if(ehFunc){document.getElementById("folhaConteudo").innerHTML=folhaFuncHtml();}
 renderHoras();renderFerias();renderSolicitacoes();renderAtestados();renderDocs();renderFaleRh();renderComunicados();renderTrilha();renderBeneficios();atualizarPaCta();
-}
+renderGestaoPonto();renderSolicGestor();}
 function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
    Tudo que o colaborador vê/usa (férias, atestado, documentos, holerites,
