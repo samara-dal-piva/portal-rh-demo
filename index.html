@@ -85,18 +85,18 @@ h2{font-size:26px;margin:10px 0 4px}
 .cartao h3{font-size:16px;margin:8px 0 4px}
 .cartao .numero{font-size:30px;font-weight:800;color:var(--ig-roxo)}
 .cartao p{font-size:13px;color:#666}
-.graficos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.graficos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin:12px 0}
 .grafico{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .grafico h3{margin-bottom:12px;font-size:17px}
 #graficosGerais{grid-template-columns:1fr 1fr;align-items:stretch}
 #graficosGerais>div{display:flex;flex-direction:column;padding:18px}
-#graficosGerais .donut-box{max-width:170px;height:170px}
+#graficosGerais .donut-box{max-width:150px;height:150px}
 #graficosGerais .legenda{font-size:12.5px;gap:5px 12px;line-height:1.35}
 #graficosGerais .legenda b{display:inline}
 #graficosGerais>div{padding:14px 16px}
 #graficosGerais h3{font-size:16px;margin-bottom:8px}
-#graficosGerais .grafico canvas{max-height:200px}
-#cardCustos canvas{max-height:170px}
+#graficosGerais .grafico canvas{max-height:170px}
+#cardCustos canvas{max-height:150px}
 @media(max-width:760px){#graficosGerais{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 th,td{padding:11px 12px;text-align:left;font-size:14px;border-bottom:1px solid #eee}
@@ -377,11 +377,15 @@ canvas{max-width:100%!important}
 </div>
 <div class="grafico" id="grafCustoCard"><h3>💸 Custo por Área (R$ / Mês)</h3><canvas id="grafCusto"></canvas></div>
 <div class="grafico" id="grafHorasCard"><h3>⏰ Horas Extras e Absenteísmo por Setor</h3><canvas id="grafHoras"></canvas></div>
-<div class="grafico" id="grafRotCard" style="display:flex;flex-direction:column;justify-content:flex-start"><h3>🔄 Rotatividade por Trimestre (%)</h3><div style="width:100%;max-width:560px;margin:0 auto"><canvas id="grafRot"></canvas></div></div>
-<div class="grafico"><h3>💰 Folha por Competência (R$ Mil)</h3><canvas id="grafFolha"></canvas></div>
+
+
 <div class="grafico"><h3>🎯 Funil de Contratação</h3><canvas id="grafFunil"></canvas></div>
 <div class="grafico"><h3>😊 Clima e Feedback</h3><div id="climaLinhas"></div><p id="climaResumo" style="font-size:14px;margin-top:10px;line-height:1.55"></p></div>
-<div class="grafico" id="cardHorasSetor"><h3>⏰ Horas por Setor — onde mais pesa</h3><div id="horasSetorCorpo"></div></div>
+<div class="grafico" id="cardHESetor"><h3>⏰ Horas Extras por Setor</h3><div id="heSetorCorpo"></div></div>
+<div class="grafico" id="cardFaltaSetor"><h3>🚫 Faltas por Setor</h3><div id="faltaSetorCorpo"></div></div>
+<div class="grafico" id="cardAtestSetor"><h3>🩺 Atestados por Setor</h3><div id="atestSetorCorpo"></div></div>
+<div class="grafico"><h3>💰 Folha por Competência (R$ Mil)</h3><canvas id="grafFolha"></canvas></div>
+<div class="grafico" id="grafRotCard" style="display:flex;flex-direction:column;justify-content:flex-start"><h3>🔄 Rotatividade por Trimestre (%)</h3><div style="width:100%;max-width:560px;margin:0 auto"><canvas id="grafRot"></canvas></div></div>
 </div>
 <div class="painel" id="painelVencimentos"><h3>📌 Vencimentos e Férias Próximos</h3>
 <ul id="listaVencimentos"></ul></div>
@@ -1660,7 +1664,7 @@ renderMeuPonto();
 }
 if(ehGestor){const eq2=EMP().equipe;document.getElementById("resumoGestor").innerHTML=`<h3>👨‍💼 Resumo da Sua Equipe — ${SETOR_GESTOR()} 🔒</h3><p>Você vê <b>só a sua área (${SETOR_GESTOR()})</b>. Você <b>não vê</b> outras áreas, salários de outros gestores, a folha da empresa nem indicadores de outras áreas.</p><ul><li>👥 <b>Equipe:</b> ${eq2.total} colaboradores</li><li>⏰ <b>Horas extras da equipe:</b> ${eq2.he} neste mês</li><li>📉 <b>Absenteísmo da equipe:</b> ${eq2.abs}</li><li>🔄 <b>Rotatividade da equipe:</b> ${eq2.rot}</li><li>🚪 <b>Desligamentos da equipe:</b> ${eq2.desl} em andamento</li><li>💬 <b>Clima da equipe:</b> ${eq2.clima}</li></ul>`;}
 const pd=portalDados[perfil];document.getElementById("portalNome").textContent=pd[0];document.getElementById("portalCargo").textContent=pd[1];document.getElementById("portalMatricula").textContent=pd[2];document.getElementById("portalAvatar").textContent=pd[3];
-const kpiFolha=document.getElementById("kpiFolhaValor");if(kpiFolha)kpiFolha.textContent=verSalario()?"R$ "+EMP().folha.toLocaleString("pt-BR")+",00":"🔒 Sigilo";const iaN=document.getElementById("indAdmNum");if(iaN)iaN.textContent=EMP().contrat;const idN=document.getElementById("indDeslNum");if(idN)idN.textContent=DESL.length;const fv=document.getElementById("kpiFolhaVar");if(fv)fv.textContent=verSalario()?("Ano: R$ "+(EMP().folha*12).toLocaleString("pt-BR")+" • Média: R$ "+EMP().folha.toLocaleString("pt-BR")+"/mês"):"🔒 Sigilo";if(!ehGestor){const bv=document.getElementById("kpiBenefVar");if(bv)bv.textContent="Ano: R$ "+(EMP().beneficios*12).toLocaleString("pt-BR")+" • Média: R$ "+EMP().beneficios.toLocaleString("pt-BR")+"/mês";const iv=document.getElementById("kpiImpostoVar");if(iv){const imp=EMP().custos.reduce((a,c)=>a+(c.valor-Math.round(c.valor*.70)-Math.round(c.valor*.05)-Math.round(c.valor*.08)),0)*1000;iv.textContent="Ano: R$ "+(imp*12).toLocaleString("pt-BR")+" • Média: R$ "+imp.toLocaleString("pt-BR")+"/mês";}const hs=document.getElementById("horasSetorCorpo");if(hs){const EX=EMP();const motivoDe=function(lista,setor){const x=(lista||[]).find(function(y){return y.setor===setor});return x?x.motivo:"—";};const agg=function(lista,campo){const m={};(lista||[]).forEach(function(x){m[x.setor]=(m[x.setor]||0)+x[campo]});return Object.keys(m).map(function(k){return {setor:k,total:m[k]}}).sort((a,b)=>b.total-a.total).slice(0,3);};const linB=function(r,valor,max,cor,motivo){const pct=max>0?Math.round(valor/max*100):0;return '<div style="padding:7px 0;border-bottom:1px solid #f0e6da"><div style="display:flex;align-items:center;gap:10px"><span style="width:150px;min-width:150px"><b>'+r+'</b></span><div style="flex:1;background:#f3e9dc;border-radius:99px;height:12px;overflow:hidden"><div style="width:'+pct+'%;background:'+cor+';height:12px;border-radius:99px"></div></div><b style="white-space:nowrap">'+valor+'h</b></div><div style="margin-left:160px"><small style="color:#8a7364">'+motivo+'</small></div></div>';};const heT=[...EX.horas].sort((a,b)=>b.he-a.he).slice(0,3);const faT=agg(EX.faltaDetalhe,"mes");const atT=agg(EX.atestDetalhe,"horas");const maxHe=Math.max.apply(null,heT.map(function(x){return x.he}));const maxFa=Math.max.apply(null,faT.map(function(x){return x.total}));const maxAt=Math.max.apply(null,atT.map(function(x){return x.total}));hs.innerHTML='<h4 style="margin:6px 0 2px">⏰ Horas extras</h4>'+heT.map(function(x){return linB(x.setor,x.he,maxHe,"#d9a679",motivoDe(EX.heDetalhe,x.setor))}).join("")+'<h4 style="margin:12px 0 2px">🚫 Faltas</h4>'+faT.map(function(x){return linB(x.setor,x.total,maxFa,"#b5654a",motivoDe(EX.faltaDetalhe,x.setor))}).join("")+'<h4 style="margin:12px 0 2px">🩺 Atestados</h4>'+atT.map(function(x){return linB(x.setor,x.total,maxAt,"#8fa98a",motivoDe(EX.atestDetalhe,x.setor))}).join("");}}
+const kpiFolha=document.getElementById("kpiFolhaValor");if(kpiFolha)kpiFolha.textContent=verSalario()?"R$ "+EMP().folha.toLocaleString("pt-BR")+",00":"🔒 Sigilo";const iaN=document.getElementById("indAdmNum");if(iaN)iaN.textContent=EMP().contrat;const idN=document.getElementById("indDeslNum");if(idN)idN.textContent=DESL.length;const fv=document.getElementById("kpiFolhaVar");if(fv)fv.textContent=verSalario()?("Ano: R$ "+(EMP().folha*12).toLocaleString("pt-BR")+" • Média: R$ "+EMP().folha.toLocaleString("pt-BR")+"/mês"):"🔒 Sigilo";if(!ehGestor){const bv=document.getElementById("kpiBenefVar");if(bv)bv.textContent="Ano: R$ "+(EMP().beneficios*12).toLocaleString("pt-BR")+" • Média: R$ "+EMP().beneficios.toLocaleString("pt-BR")+"/mês";const iv=document.getElementById("kpiImpostoVar");if(iv){const imp=EMP().custos.reduce((a,c)=>a+(c.valor-Math.round(c.valor*.70)-Math.round(c.valor*.05)-Math.round(c.valor*.08)),0)*1000;iv.textContent="Ano: R$ "+(imp*12).toLocaleString("pt-BR")+" • Média: R$ "+imp.toLocaleString("pt-BR")+"/mês";}const EX=EMP();const motivoDe=function(lista,setor){const x=(lista||[]).find(function(y){return y.setor===setor});return x?x.motivo:"—";};const agg=function(lista,campo){const m={};(lista||[]).forEach(function(x){m[x.setor]=(m[x.setor]||0)+x[campo]});return Object.keys(m).map(function(k){return {setor:k,total:m[k]}}).sort((a,b)=>b.total-a.total).slice(0,3);};const linB=function(r,valor,max,cor,motivo){const pct=max>0?Math.round(valor/max*100):0;return '<div style="padding:6px 0;border-bottom:1px solid #f0e6da"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b>'+r+'</b><b style="white-space:nowrap">'+valor+'h</b></div><div style="background:#f3e9dc;border-radius:99px;height:11px;overflow:hidden;margin-top:4px"><div style="width:'+pct+'%;background:'+cor+';height:11px;border-radius:99px"></div></div><small style="color:#8a7364">'+motivo+'</small></div>';};const heC=document.getElementById("heSetorCorpo");if(heC){const l1=[...EX.horas].sort((a,b)=>b.he-a.he).slice(0,3);const m1=Math.max.apply(null,l1.map(function(x){return x.he}));heC.innerHTML=l1.map(function(x){return linB(x.setor,x.he,m1,"#d9a679",motivoDe(EX.heDetalhe,x.setor))}).join("");}const faC=document.getElementById("faltaSetorCorpo");if(faC){const l2=agg(EX.faltaDetalhe,"mes");const m2=Math.max.apply(null,l2.map(function(x){return x.total}));faC.innerHTML=l2.map(function(x){return linB(x.setor,x.total,m2,"#b5654a",motivoDe(EX.faltaDetalhe,x.setor))}).join("");}const atC=document.getElementById("atestSetorCorpo");if(atC){const l3=agg(EX.atestDetalhe,"horas");const m3=Math.max.apply(null,l3.map(function(x){return x.total}));atC.innerHTML=l3.map(function(x){return linB(x.setor,x.total,m3,"#8fa98a",motivoDe(EX.atestDetalhe,x.setor))}).join("");}}
 // cartões
 const total=EMP().total, folha=EMP().folha;
 const cartoes=[
