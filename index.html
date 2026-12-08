@@ -1462,6 +1462,7 @@ function gpAceitarAtest(nome,setor){GP.atest[nome]=true;gpFilaAdd("Atestado — 
 function gpOkFinal(nome,tipo,periodo){GP.solic[nome]="lancado";gpFilaAdd(tipo+" — "+nome+" ("+periodo+")");}
 function gpAjustado(i){GP.fila[i].ok=true;renderGestaoPonto();}
 function gpRecibo(i,acao){const r=GP.recibos[i]||{};if(acao==="pub")r.pub=true;if(acao==="env"){r.pub=true;r.env=true;}GP.recibos[i]=r;renderGestaoPonto();}
+function gpEnviarWhats(){window.open("https://wa.me/?text="+encodeURIComponent(GP.comunicado||""),"_blank");}
 function gpCopiarComunicado(){const t=GP.comunicado||"";const m=document.getElementById("gpCopMsg");const ok=function(){if(m)m.textContent="✅ Copiado! É só colar no grupo de gestão.";};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){if(m)m.textContent="Não consegui copiar sozinho — selecione o texto acima e copie.";});}else if(m){m.textContent="Selecione o texto acima e copie.";}}
 function gpAprovarGestor(nome){GP.solic[nome]="aprovadoGestor";renderSolicGestor();}
 function renderGestaoPonto(){
@@ -1535,7 +1536,7 @@ function renderGestaoPonto(){
   L.push("*Férias:*");
   if(ferias.length)ferias.forEach(function(x){L.push("• "+x.nome+" — "+x.periodo)});else L.push("• Ninguém de férias no momento");
   GP.comunicado=L.join("\n");
-  cm.innerHTML='<div class="painel"><h3>📣 Comunicado do dia — grupos de gestão (WhatsApp)</h3><p style="font-size:13px;color:#8a7364">Gerado automaticamente quando o RH alinha tudo nesta tela: faltantes sem bater o ponto, atestados, afastamentos e férias — no mesmo formato do comunicado diário do ponto. É só copiar e enviar nos grupos de gestão.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;line-height:1.55">'+GP.comunicado.replace(/\*(.*?)\*/g,'<b>$1</b>')+'</div><button class="acao" style="margin-top:10px" onclick="gpCopiarComunicado()">📋 Copiar comunicado</button> <span id="gpCopMsg" style="font-weight:700"></span></div>';
+  cm.innerHTML='<div class="painel"><h3>📣 Comunicado do dia — grupos de gestão (WhatsApp)</h3><p style="font-size:13px;color:#8a7364">Gerado automaticamente quando o RH alinha tudo nesta tela: faltantes sem bater o ponto, atestados, afastamentos e férias — no mesmo formato do comunicado diário do ponto. É só copiar e enviar nos grupos de gestão.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;line-height:1.55">'+GP.comunicado.replace(/\*(.*?)\*/g,'<b>$1</b>')+'</div><button class="acao" style="margin-top:10px" onclick="gpCopiarComunicado()">📋 Copiar comunicado</button> <button class="acao" style="margin-top:10px" onclick="gpEnviarWhats()">📲 Enviar no WhatsApp</button> <span id="gpCopMsg" style="font-weight:700"></span></div>';
  }
 }
 function renderSolicGestor(){
