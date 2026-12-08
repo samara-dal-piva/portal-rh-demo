@@ -670,6 +670,7 @@ canvas{max-width:100%!important}
 <!-- GESTÃO PONTO (RH) -->
 <section id="gestaoPonto">
 <h2>⏱️ Gestão Ponto</h2><p class="sub">Tudo do ponto num só lugar: atestados, faltas e horas extras. O RH aceita aqui, entra na fila e é ajustado no <b>Secullum</b>. Folgas e férias só chegam aqui <b>depois de todas as autorizações</b> (gestor → superior/diretor → RH).</p>
+<div id="gpSync"></div>
 <div id="gpAtestados"></div>
 <div id="gpFila"></div>
 <div id="gpSolic"></div>
@@ -1462,11 +1463,15 @@ function gpAceitarAtest(nome,setor){GP.atest[nome]=true;gpFilaAdd("Atestado — 
 function gpOkFinal(nome,tipo,periodo){GP.solic[nome]="lancado";gpFilaAdd(tipo+" — "+nome+" ("+periodo+")");}
 function gpAjustado(i){GP.fila[i].ok=true;renderGestaoPonto();}
 function gpRecibo(i,acao){const r=GP.recibos[i]||{};if(acao==="pub")r.pub=true;if(acao==="env"){r.pub=true;r.env=true;}GP.recibos[i]=r;renderGestaoPonto();}
+function gpSincronizar(){GP.sync="sincronizando";renderGestaoPonto();setTimeout(function(){const d=new Date();GP.sync=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");renderGestaoPonto();},900);}
 function gpEnviarWhats(){window.open("https://wa.me/?text="+encodeURIComponent(GP.comunicado||""),"_blank");}
 function gpCopiarComunicado(){const t=GP.comunicado||"";const m=document.getElementById("gpCopMsg");const ok=function(){if(m)m.textContent="✅ Copiado! É só colar no grupo de gestão.";};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){if(m)m.textContent="Não consegui copiar sozinho — selecione o texto acima e copie.";});}else if(m){m.textContent="Selecione o texto acima e copie.";}}
 function gpAprovarGestor(nome){GP.solic[nome]="aprovadoGestor";renderSolicGestor();}
 function renderGestaoPonto(){
  const E=EMP();const at=document.getElementById("gpAtestados");if(!at)return;
+ const sy=document.getElementById("gpSync");
+ if(sy){const heTot=(E.horas||[]).reduce(function(a,b){return a+b.he},0);const nAt=(E.atestDetalhe||[]).length;
+  sy.innerHTML='<div class="painel" style="background:#f3e7d3"><h3>🔄 Sincronização com o Secullum — automática</h3><p style="font-size:13.5px">O portal <b>busca os dados do sistema de ponto</b> e atualiza tudo sozinho: ⏰ horas extras • 🚫 faltas • 🩺 atestados • 📉 absenteísmo. Indicadores, nomes do dia e o comunicado usam sempre os dados mais recentes — e o que o RH aceita aqui volta pro Secullum como ajuste.</p><p style="font-size:13.5px">⏰ Horas extras no mês: <b>'+heTot+'h</b> &nbsp;•&nbsp; 🩺 Atestados ativos: <b>'+nAt+'</b> &nbsp;•&nbsp; Última sincronização: <b>'+(GP.sync==="sincronizando"?"sincronizando agora...":"hoje às "+(GP.sync||"09:02"))+'</b></p>'+(GP.sync==="sincronizando"?'<span style="font-size:12.5px;color:#8a7364">🔄 Buscando dados do Secullum...</span>':'<button class="acao" onclick="gpSincronizar()">🔄 Sincronizar agora</button>')+'</div>';}
  const lista=[...(E.atestDetalhe||[])].sort(function(a,b){return a.setor.localeCompare(b.setor)||b.horas-a.horas});
  let h='<div class="painel"><h3>🩺 Atestados recebidos — por setor</h3><p style="font-size:13px;color:#8a7364">Enviados pelos colaboradores no portal. Ao aceitar, o atestado entra na fila de ajustes do Secullum.</p>';
  let setorAtual="";
