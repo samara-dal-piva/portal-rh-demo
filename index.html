@@ -1001,10 +1001,9 @@ canvas{max-width:100%!important}
 <!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
 <section id="aso">
 <h2>🏥 ASO — Atestado de Saúde Ocupacional</h2><p class="sub" id="asoSub"></p>
-<div id="asoGestao"></div>
-<div class="painel" style="background:#fdf6ec"><b>📜 Regra do ASO:</b> o ASO tem uma data de validade. Se faltar mais de 30 dias, está <b>Em dia</b>. Se faltar 30 dias ou menos, aparece <b>Vence em X dias</b>. Depois da data de vencimento, a empresa tem <b>30 dias para regularizar</b> (fazer o novo exame) — nesse período aparece <b>Em período de regularização</b>. Só depois desses 30 dias o ASO fica <b>Vencido</b>. Quando chega um ASO novo, a validade atualiza aqui.</div>
-<div id="asoMeu"></div>
 <div class="painel" id="asoAlertasPainel" style="background:#fef3c7"><b>⚠️ Alertas de vencimento:</b> <span id="asoAlertas"></span></div>
+<div id="asoGestao"></div>
+<div id="asoMeu"></div>
 <div class="painel" id="asoRegistro"><h3>➕ Registrar Novo ASO (Demo)</h3>
 <input id="asoFunc" placeholder="Funcionário">
 <select id="asoTipoForm"><option>Admissional</option><option>Periódico</option><option>Demissional</option><option>Retorno ao trabalho</option><option>Mudança de função</option></select>
@@ -1021,6 +1020,7 @@ canvas{max-width:100%!important}
 <select id="asoFiltroArea" onchange="renderASO()" style="flex:1;min-width:160px"><option value="">Todas as áreas</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
 </div></div>
 <table id="asoTabela"><thead><tr><th>Funcionário</th><th>Área</th><th>Tipo de ASO</th><th>Exame</th><th>Validade</th><th>Médico</th><th>Status</th></tr></thead><tbody id="tabAso"></tbody></table>
+<div class="painel" style="background:#fdf6ec"><b>📜 Regra do ASO:</b> o ASO tem uma data de validade. Se faltar mais de 30 dias, está <b>Em dia</b>. Se faltar 30 dias ou menos, aparece <b>Vence em X dias</b>. Depois da data de vencimento, a empresa tem <b>30 dias para regularizar</b> (fazer o novo exame) — nesse período aparece <b>Em período de regularização</b>. Só depois desses 30 dias o ASO fica <b>Vencido</b>. Quando chega um ASO novo, a validade atualiza aqui.</div>
 </section>
 
 <!-- TRILHA DE TREINAMENTOS -->
