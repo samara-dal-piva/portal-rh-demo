@@ -103,9 +103,9 @@ h2{font-size:26px;margin:10px 0 4px}
 #climaResumo{margin-bottom:auto}
 #graficosGerais canvas{margin-top:auto;margin-bottom:auto}
 #graficosGerais h3{text-align:center}
-#rotLinhas,#climaLinhas,#heSetorCorpo,#faltaSetorCorpo,#atestSetorCorpo{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
+#rotLinhas,#climaLinhas,#heSetorCorpo,#faltaSetorCorpo,#atestSetorCorpo{display:flex;flex-direction:column;justify-content:center;gap:9px;flex:1}
 #cardCustos .donut-wrap{flex:1;align-items:center}
-#graficosGerais #grafFolha,#graficosGerais #grafFunil{max-height:230px}
+#graficosGerais #grafFolha,#graficosGerais #grafFunil{max-height:200px}
 @media(max-width:760px){#graficosGerais{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 th,td{padding:11px 12px;text-align:left;font-size:14px;border-bottom:1px solid #eee}
@@ -1857,7 +1857,7 @@ if(fbC){fbC.textContent=ehGestor?EMP().equipe.clima:EMP().climaGeral;fbQ.textCon
 if(ehFunc){document.getElementById("folhaConteudo").innerHTML=folhaFuncHtml();}
 renderHoras();renderFerias();renderSolicitacoes();renderAtestados();renderDocs();renderFaleRh();renderComunicados();renderTrilha();renderBeneficios();atualizarPaCta();
 }
-function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
+function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
    Tudo que o colaborador vê/usa (férias, atestado, documentos, holerites,
    ASO, avaliação, treinamentos, Fale com o RH, horas) vive em EMP().eu —
