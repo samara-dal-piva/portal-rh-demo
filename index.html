@@ -1005,7 +1005,7 @@ canvas{max-width:100%!important}
 <div id="asoGestao"></div>
 <div id="asoMeu"></div>
 <div class="painel" id="asoRegistro"><h3>➕ Registrar Novo ASO (Demo)</h3>
-<input id="asoFunc" placeholder="Funcionário">
+<input id="asoFunc" placeholder="Digite o nome do funcionário..." list="asoFuncLista" autocomplete="off"><datalist id="asoFuncLista"></datalist>
 <select id="asoTipoForm"><option>Admissional</option><option>Periódico</option><option>Demissional</option><option>Retorno ao trabalho</option><option>Mudança de função</option></select>
 <label>Data do exame</label><input id="asoExame" type="date">
 <label>Validade do ASO</label><input id="asoValidade" type="date">
@@ -1753,7 +1753,7 @@ document.getElementById("cvLgpd").checked=false;document.getElementById("cvVaga"
 renderCV();alert("Demo: currículo de "+nome+" cadastrado no banco de talentos (só neste navegador).");
 }
 function asoTag(s){return s==="Em dia"||s==="Feito"?"verde":s==="A vencer"||s==="Agendado"||s==="Pendente"?"amarelo":"rosa";}
-function renderASO(){
+function renderASO(){const dlAso=document.getElementById("asoFuncLista");if(dlAso)dlAso.innerHTML=FUNC.map(function(f){return '<option value="'+f.nome+'">';}).join("");
 const el=document.getElementById("tabAso");if(!el)return;
 const ehFaso=perfil==="funcionario";
 ["asoRegistro","asoFiltros","asoTabela","asoAlertasPainel"].forEach(id=>{const el2=document.getElementById(id);if(el2)el2.style.display=ehFaso?"none":"";});
@@ -1780,7 +1780,7 @@ function adicionarASO(){
 const func=document.getElementById("asoFunc").value.trim();
 if(!func){alert("Demo: preencha o nome do funcionário.");return;}
 const fmt=d=>d?d.split("-").reverse().join("/"):"—";
-ASO.unshift({func:func,area:(perfil==="gestor"?SETOR_GESTOR():"Operações/Produção"),tipo:document.getElementById("asoTipoForm").value,exame:fmt(document.getElementById("asoExame").value),validade:document.getElementById("asoTipoForm").value==="Demissional"?"—":fmt(document.getElementById("asoValidade").value),medico:document.getElementById("asoMedico").value.trim()||"—",status:document.getElementById("asoStatusForm").value});
+ASO.unshift({func:func,area:(FUNC.find(function(y){return y.nome===func;})||{}).area||(perfil==="gestor"?SETOR_GESTOR():"Operações/Produção"),tipo:document.getElementById("asoTipoForm").value,exame:fmt(document.getElementById("asoExame").value),validade:document.getElementById("asoTipoForm").value==="Demissional"?"—":fmt(document.getElementById("asoValidade").value),medico:document.getElementById("asoMedico").value.trim()||"—",status:document.getElementById("asoStatusForm").value});
 document.getElementById("asoFunc").value="";document.getElementById("asoMedico").value="";
 renderASO();alert("Demo: ASO de "+func+" registrado (só neste navegador).");
 }
