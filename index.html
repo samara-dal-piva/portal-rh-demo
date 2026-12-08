@@ -996,6 +996,7 @@ canvas{max-width:100%!important}
 <div class="painel" style="background:#fef3c7" id="epiAlerta"></div>
 <div id="epiGestao"></div>
 <div class="painel" id="epiBuscaFicha"><h3>🔎 Baixar a ficha de EPI de um funcionário</h3><input id="epiBuscaNome" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off"><button class="acao" onclick="epiBaixarFicha()">⬇️ Baixar ficha</button></div>
+<div id="epiMatriz"></div>
 <table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th><th>Ficha</th></tr></thead><tbody id="tabEpi"></tbody></table>
 <div class="painel" id="epiEntrega"><h3>📦 Nova entrega de EPI — Almoxarifado</h3><p class="sub">Quem recebe assina com o rosto, na câmera do celular do almoxarifado — igual ao sistema atual de vocês.</p>
 <input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off"><datalist id="epiFuncLista"></datalist>
@@ -1697,7 +1698,9 @@ function epiFichaHtml(func,modo){
  const d=epiDadosFunc(func);const termo=EPI_TERMO[func];
  const linhas=EPI.filter(function(x){return x.func===func;});
  const assCel=function(x){return epiCarimboFoto(epiFacialDe(x),x.func);};
- const linhasHtml=linhas.length?linhas.map(function(x){return "<tr><td>"+x.entrega+"</td><td>"+(x.dev||"—")+"</td><td>"+x.ca+"</td><td>"+(x.qtde||1)+"</td><td style='text-align:left'>"+x.epi.toUpperCase()+(x.tam&&x.tam!=="Único"?"<br><span style='font-size:11px'>Tamanho: "+x.tam+"</span>":"")+"</td><td>"+(x.motivo||"Entrega")+"</td><td>"+assCel(x)+"</td></tr>";}).join(""):'<tr><td colspan="7">Nenhuma entrega registrada ainda.</td></tr>';
+ const linhasEnt=linhas.map(function(x){return "<tr><td>"+x.entrega+"</td><td>"+(x.dev||"—")+"</td><td>"+x.ca+"</td><td>"+(x.qtde||1)+"</td><td style='text-align:left'>"+x.epi.toUpperCase()+(x.tam&&x.tam!=="Único"?"<br><span style='font-size:11px'>Tamanho: "+x.tam+"</span>":"")+"</td><td>"+(x.motivo||"Entrega")+"</td><td>"+assCel(x)+"</td></tr>";}).join("");
+ const pend=epiPendentes(func);const pendHtml=pend.map(function(o){return "<tr><td>—</td><td>—</td><td>"+o.ca+"</td><td>"+o.qtde+"</td><td style='text-align:left'>"+o.epi.toUpperCase()+"<br><span style='font-size:11px'>Uso obrigatório — "+(o.funcao==="Todos do setor"?"todo o setor":o.funcao)+"</span></td><td>Obrigatório</td><td>⏳ Aguardando entrega</td></tr>";}).join("");
+ const linhasHtml=(linhas.length||pend.length)?linhasEnt+pendHtml:'<tr><td colspan="7">Nenhuma entrega registrada ainda.</td></tr>';
  const termoCel=termo?epiCarimboFoto(termo,func):(modo==="arquivo"?'<span style="display:inline-block;border:1.5px dashed #999;border-radius:8px;padding:8px 10px;color:#555">🤳 Assinatura facial digital<br><span style="font-size:10.5px">aguardando a assinatura da admissão</span></span>':"Ainda não assinado.<br><button class='acao' style='margin-top:6px' onclick='epiAbrirFacial(\"termo\")'>📸 Assinar com o rosto (admissão)</button>");
  const f2=FUNC.find(function(y){return y.nome===func;});const dd=f2?demoDadosColab(f2):null;const ehEu2=f2&&EMP().eu&&f2.nome===EMP().eu.nome;
  const dadosHtml=dd?('<table style="width:100%;border-collapse:collapse;margin-top:-1px;font-size:12.5px"><tr><td style="border:1px solid #999;padding:5px 7px;width:22%"><span style="font-size:10.5px;color:#555">CPF</span><br>'+dd.cpf+'</td><td style="border:1px solid #999;padding:5px 7px;width:22%"><span style="font-size:10.5px;color:#555">RG</span><br>'+dd.rg+'</td><td style="border:1px solid #999;padding:5px 7px;width:22%"><span style="font-size:10.5px;color:#555">Data de nascimento</span><br>'+dd.nasc+'</td><td style="border:1px solid #999;padding:5px 7px;width:34%"><span style="font-size:10.5px;color:#555">Setor</span><br>'+(f2?f2.area:"—")+'</td></tr><tr><td style="border:1px solid #999;padding:5px 7px"><span style="font-size:10.5px;color:#555">Função</span><br>'+(f2?f2.cargo:"—")+'</td><td style="border:1px solid #999;padding:5px 7px"><span style="font-size:10.5px;color:#555">Endereço</span><br>'+(ehEu2?EMP().eu.endereco:dd.endereco)+'</td><td style="border:1px solid #999;padding:5px 7px"><span style="font-size:10.5px;color:#555">Telefone (WhatsApp)</span><br>'+dd.tel+'</td><td style="border:1px solid #999;padding:5px 7px"><span style="font-size:10.5px;color:#555">E-mail</span><br>'+dd.email+'</td></tr></table>'):'';
@@ -1730,6 +1733,45 @@ function epiModoAlmox(on){
  const al=document.getElementById("epiAlerta");if(al)al.style.display=on?"none":"";const bf=document.getElementById("epiBuscaFicha");if(bf)bf.style.display=on?"none":"";
  if(on){document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Modo almoxarifado:</b> esta é a tela que ele vê no celular — só as entregas de EPI, nada mais do portal. <button class="acao" onclick="epiModoAlmox(false)">↩ Voltar à tela completa</button></div>';document.getElementById("epiEntrega").scrollIntoView({behavior:"smooth",block:"start"});}
  else{document.getElementById("epiGestao").innerHTML="";render();mostrar('epi');}
+}
+
+let EPI_OBRIG={sol:[{setor:"Operações/Produção",funcao:"Todos do setor",epi:"Botina de segurança",ca:"CA 9876",qtde:1},{setor:"Operações/Produção",funcao:"Auxiliar de Produção",epi:"Protetor auricular",ca:"CA 12345",qtde:1},{setor:"Operações/Produção",funcao:"Auxiliar de Produção",epi:"Capacete de segurança",ca:"CA 45678",qtde:1},{setor:"Operações/Produção",funcao:"Auxiliar de Produção",epi:"Óculos de proteção",ca:"CA 56789",qtde:1},{setor:"Operações/Produção",funcao:"Operador",epi:"Luva de segurança",ca:"CA 23456",qtde:1},{setor:"Operações/Produção",funcao:"Operador",epi:"Protetor auricular",ca:"CA 12345",qtde:1},{setor:"Logística",funcao:"Motorista",epi:"Colete refletivo",ca:"CA 34567",qtde:1},{setor:"Qualidade",funcao:"Inspetor de Qualidade",epi:"Óculos de proteção",ca:"CA 56789",qtde:1}],horizonte:[{setor:"Operações/Produção",funcao:"Todos do setor",epi:"Botina de segurança",ca:"CA 9876",qtde:1},{setor:"Operações/Produção",funcao:"Todos do setor",epi:"Protetor auricular",ca:"CA 12345",qtde:1}]};
+let EPI_FICHAS_GERADAS={"Pedro Santos":"08/12/2026"};
+function epiObrigDe(){return EPI_OBRIG[empresa]||[];}
+function epiObrigPara(f){if(!f)return [];return epiObrigDe().filter(function(o){return o.setor===f.area&&(o.funcao===f.cargo||o.funcao==="Todos do setor");});}
+function epiPendentes(func){const f=FUNC.find(function(y){return y.nome===func;});const obs=epiObrigPara(f);const entregues=EPI.filter(function(x){return x.func===func;}).map(function(x){return x.epi.toLowerCase();});return obs.filter(function(o){return !entregues.includes(o.epi.toLowerCase());});}
+function epiPendentesAlmox(){return Object.keys(EPI_FICHAS_GERADAS).map(function(n){return {nome:n,pend:epiPendentes(n),f:FUNC.find(function(y){return y.nome===n;})};}).filter(function(x){return x.pend.length>0;});}
+function renderEpiMatriz(){
+ const el=document.getElementById("epiMatriz");if(!el)return;
+ if(!(perfil==="admin"||perfil==="rh"||perfil==="direcao")){el.innerHTML="";return;}
+ const obs=epiObrigDe();const areas=[...new Set(FUNC.map(function(f){return f.area;}))];const cargos=[...new Set(FUNC.map(function(f){return f.cargo;}))];
+ el.innerHTML='<div class="painel"><h3>🦺 EPIs obrigatórios por setor e função — dos laudos de segurança</h3><p class="sub">É aqui que essa informação fica. Quando a pessoa é aprovada e cadastrada no portal, a ficha de EPI dela nasce com estes EPIs como "aguardando entrega", e o almoxarifado é avisado para entregar e colher a assinatura facial dela.</p>'
+ +'<table><thead><tr><th>Setor</th><th>Função</th><th>EPI</th><th>CA</th><th>Qtde.</th><th></th></tr></thead><tbody>'
+ +(obs.length?obs.map(function(o,i){return '<tr><td>'+o.setor+'</td><td>'+o.funcao+'</td><td>'+o.epi+'</td><td>'+o.ca+'</td><td>'+o.qtde+'</td><td><button class="acao" onclick="epiObrigRemover('+i+')">✕</button></td></tr>';}).join(""):'<tr><td colspan="6">Nenhum EPI obrigatório cadastrado ainda.</td></tr>')
+ +'</tbody></table>'
+ +'<div style="margin-top:10px"><select id="epiObSetor">'+areas.map(function(a){return '<option>'+a+'</option>';}).join("")+'</select> <input id="epiObFuncao" placeholder="Função (ou Todos do setor)" list="epiCargosLista"><datalist id="epiCargosLista">'+cargos.map(function(c){return '<option value="'+c+'">';}).join("")+'<option value="Todos do setor"></datalist> <input id="epiObNome" placeholder="EPI obrigatório"> <input id="epiObCA" placeholder="CA"> <input id="epiObQtde" type="number" value="1" min="1" style="max-width:80px"> <button class="acao" onclick="epiObrigAdd()">➕ Adicionar</button></div>'
+ +'<div style="margin-top:12px;border-top:1px solid #ead9c2;padding-top:10px"><b>🆕 Gerar ficha de admissão (demo):</b> <input id="epiNovoFunc" placeholder="Nome do novo contratado..." list="epiFuncLista" autocomplete="off"> <button class="acao" onclick="epiGerarFicha()">Gerar ficha e avisar o almoxarifado</button><div id="epiAvisosAlmox" style="margin-top:8px"></div></div></div>';
+ renderEpiAvisos();
+}
+function renderEpiAvisos(){
+ const el=document.getElementById("epiAvisosAlmox");if(!el)return;const nomes=Object.keys(EPI_FICHAS_GERADAS);
+ el.innerHTML=nomes.length?nomes.map(function(n){const p=epiPendentes(n);return p.length?('🔔 <b>'+n+'</b> — ficha gerada em '+EPI_FICHAS_GERADAS[n]+' • '+p.length+' EPI(s) obrigatório(s) aguardando entrega <button class="acao" onclick="epiAvisarAlmox(\''+n+'\')">📲 Avisar o almoxarifado</button>'):('✔ <b>'+n+'</b> — todos os EPIs obrigatórios já foram entregues.');}).join('<br>'):'Nenhuma ficha de admissão gerada ainda.';
+}
+function epiObrigAdd(){
+ const epi=document.getElementById("epiObNome").value.trim();if(!epi){alert("Demo: informe o EPI obrigatório.");return;}
+ epiObrigDe().push({setor:document.getElementById("epiObSetor").value,funcao:document.getElementById("epiObFuncao").value.trim()||"Todos do setor",epi:epi,ca:document.getElementById("epiObCA").value.trim()||"—",qtde:document.getElementById("epiObQtde").value||"1"});
+ renderEpiMatriz();
+}
+function epiObrigRemover(i){epiObrigDe().splice(i,1);renderEpiMatriz();}
+function epiGerarFicha(){
+ const n=document.getElementById("epiNovoFunc").value.trim();
+ if(!n||!FUNC.some(function(f){return f.nome===n;})){alert("Demo: escolha o novo contratado da lista.");return;}
+ EPI_FICHAS_GERADAS[n]="08/12/2026";renderEpiMatriz();epiAbrirFicha(n);
+}
+function epiAvisarAlmox(n){
+ const p=epiPendentes(n);const f=FUNC.find(function(y){return y.nome===n;});
+ const msg="Nova admissão: "+n+" ("+(f?f.cargo:"")+" • "+(f?f.area:"")+") inicia e precisa receber os EPIs obrigatórios: "+p.map(function(o){return o.epi;}).join(", ")+". A ficha dela já foi gerada no portal — é só entregar e colher a assinatura facial na tela do almoxarifado.";
+ window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(msg),"_blank");
 }
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
@@ -2157,7 +2199,8 @@ renderGestaoPonto();renderSolicGestor();renderAssinGestao();renderAssinAviso();a
 const gestaoEPI=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
 const pe136=document.getElementById("epiEntrega");if(pe136)pe136.style.display=(gestaoEPI||perfil==="almox")?"":"none";
 const bf136=document.getElementById("epiBuscaFicha");if(bf136)bf136.style.display=gestaoEPI?"":"none";
-if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL)g136.innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Tela do almoxarifado</b> — aqui voce so registra as entregas de EPI. Quem recebe assina com o rosto na camera.</div>';mostrar('epi');}
+renderEpiMatriz();
+if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL){const pa=epiPendentesAlmox();g136.innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Tela do almoxarifado</b> — aqui voce so registra as entregas de EPI. Quem recebe assina com o rosto na camera.'+(pa.length?'<div style="margin-top:8px">🆕 <b>Novas admissões para entregar:</b><br>'+pa.map(function(x){return '• <b>'+x.nome+'</b> ('+(x.f?x.f.cargo:'')+' • '+(x.f?x.f.area:'')+') — '+x.pend.map(function(o){return o.epi;}).join(', ');}).join('<br>')+'</div>':'')+'</div>';}mostrar('epi');}
 }
 function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:id==="grafSexo"?["#cf8ba0","#86a8c0"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil"||id==="grafSexo"||id==="grafEscol"||id==="grafIdade")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
