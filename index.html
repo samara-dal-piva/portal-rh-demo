@@ -112,7 +112,7 @@ h2{font-size:26px;margin:10px 0 4px}
 #grafRotCard #rotLinhas{flex:1;margin-top:0;justify-content:center}
 #rotLinhas,#climaLinhas,#heSetorCorpo,#faltaSetorCorpo,#atestSetorCorpo{display:flex;flex-direction:column;justify-content:center;gap:2px;flex:1}
 #cardCustos .donut-wrap{flex:1;align-items:center}
-#graficosGerais #grafFolha,#graficosGerais #grafFunil,#graficosGerais #grafSexo,#graficosGerais #grafEscol{max-height:200px}
+#graficosGerais #grafFolha,#graficosGerais #grafFunil,#graficosGerais #grafSexo,#graficosGerais #grafEscol,#graficosGerais #grafIdade{max-height:200px}
 @media(max-width:760px){#graficosGerais{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 th,td{padding:11px 12px;text-align:left;font-size:14px;border-bottom:1px solid #eee}
@@ -401,7 +401,8 @@ canvas{max-width:100%!important}
 <div class="grafico" id="cardHESetor"><h3>⏰ Horas Extras por Setor</h3><div id="heSetorCorpo"></div></div>
 <div class="grafico" id="cardFaltaSetor"><h3>🚫 Faltas por Setor</h3><div id="faltaSetorCorpo"></div></div>
 <div class="grafico" id="cardAtestSetor"><h3>🩺 Atestados por Setor</h3><div id="atestSetorCorpo"></div></div>
-<div class="grafico"><h3>👥 Colaboradores por Sexo</h3><canvas id="grafSexo"></canvas></div>
+<div class="grafico"><h3>👥 Colaboradores por Sexo</h3><canvas id="grafSexo"></canvas><p id="sexoLegenda" style="text-align:center;font-size:13px;margin:6px 0 0"></p></div>
+<div class="grafico"><h3>🎂 Colaboradores por Faixa Etária</h3><canvas id="grafIdade"></canvas></div>
 <div class="grafico"><h3>🎓 Escolaridade dos Colaboradores</h3><canvas id="grafEscol"></canvas></div>
 <div class="grafico"><h3>🎯 Funil de Contratação</h3><canvas id="grafFunil"></canvas></div> <div class="grafico"><h3>💰 Folha por Competência (R$ Mil)</h3><canvas id="grafFolha"></canvas></div>
 
@@ -1121,7 +1122,7 @@ sol:{
  nome:"Sol & Cia",emoji:"🌈",total:87,folha:412000,beneficios:52400,contrat:12,direcao:{nome:"Helena Prado",cargo:"Diretora Geral (CEO)"},deslTotal:4,
  custos:[{setor:"Operações/Produção",pct:36,valor:148,cor:"#a98a7d"},{setor:"Comercial/Vendas",pct:23,valor:96,cor:"#8fa98a"},{setor:"Administrativo",pct:18,valor:74,cor:"#c99a86"},{setor:"Logística",pct:15,valor:61,cor:"#d9a679"},{setor:"RH",pct:8,valor:33,cor:"#e0a98f"}],
  horas:[{setor:"Operações/Produção",he:142,abs:3.1},{setor:"Comercial/Vendas",he:88,abs:2.4},{setor:"Logística",he:97,abs:4.2},{setor:"Administrativo",he:46,abs:1.8},{setor:"Financeiro",he:37,abs:1.2}],
- rot:[2.4,2.1,1.9,1.8],folhaMes:[398,402,405,409,412],sexo:[38,49],escolRot:["Fundamental","Médio","Técnico","Superior","Pós-graduação"],escol:[12,41,14,16,4],funil:[120,64,28,9,5],clima:[72,19,9],
+ rot:[2.4,2.1,1.9,1.8],folhaMes:[398,402,405,409,412],sexo:[38,49],idadeRot:["18–24","25–34","35–44","45–54","55+"],idade:[14,31,24,13,5],escolRot:["Fundamental","Médio","Técnico","Superior","Pós-graduação"],escol:[12,41,14,16,4],funil:[120,64,28,9,5],clima:[72,19,9],
  climaGeral:"8,4 / 10",feedbacks:32,melhorArea:"Comercial/Vendas",mediaSetorAval:"7,8",
  hoje:"🎂 Hoje é aniversário de Ana Souza (3 anos de empresa) e de Lucas Mendes! Parabéns! 🎉",
  vencimentos:["Contrato PJ de LimpSul Serviços LTDA vence em <b>18/12/2026</b> — renovar ou encerrar.","Experiência de Beatriz Lima termina em <b>22/12/2026</b>.","5 funcionários de férias em dezembro; 3 afastamentos ativos.","PCMSO e PGR da empresa fictícia: revisão anual em janeiro/2027."],
@@ -1253,7 +1254,7 @@ horizonte:{
  nome:"Grupo Horizonte",emoji:"🌅",total:54,folha:268000,beneficios:33900,contrat:8,direcao:{nome:"Ricardo Tavares",cargo:"Diretor Geral (CEO)"},deslTotal:3,
  custos:[{setor:"Operações/Produção",pct:36,valor:96,cor:"#a98a7d"},{setor:"Comercial/Vendas",pct:23,valor:62,cor:"#8fa98a"},{setor:"Administrativo",pct:18,valor:48,cor:"#c99a86"},{setor:"Logística",pct:14,valor:38,cor:"#d9a679"},{setor:"RH",pct:9,valor:24,cor:"#e0a98f"}],
  horas:[{setor:"Operações/Produção",he:98,abs:2.8},{setor:"Comercial/Vendas",he:54,abs:2.1},{setor:"Logística",he:61,abs:3.6},{setor:"Administrativo",he:32,abs:1.5},{setor:"Financeiro",he:26,abs:1.1}],
- rot:[2.1,1.9,1.7,1.5],folhaMes:[258,261,264,266,268],sexo:[29,25],escolRot:["Fundamental","Médio","Técnico","Superior","Pós-graduação"],escol:[6,24,9,12,3],funil:[86,44,19,7,4],clima:[68,22,10],
+ rot:[2.1,1.9,1.7,1.5],folhaMes:[258,261,264,266,268],sexo:[29,25],idadeRot:["18–24","25–34","35–44","45–54","55+"],idade:[9,19,15,8,3],escolRot:["Fundamental","Médio","Técnico","Superior","Pós-graduação"],escol:[6,24,9,12,3],funil:[86,44,19,7,4],clima:[68,22,10],
  climaGeral:"7,9 / 10",feedbacks:21,melhorArea:"Operações/Produção",mediaSetorAval:"7,6",
  hoje:"🎂 Hoje é aniversário de André Luiz! Parabéns! 🎉",
  vencimentos:["Contrato PJ de Limpeza Horizonte vence em <b>10/01/2027</b> — renovar ou encerrar.","Experiência de Sofia Ramos termina em <b>12/01/2027</b>.","3 funcionários de férias em dezembro; 2 afastamentos ativos.","PCMSO e PGR: revisão anual em fevereiro/2027."],
@@ -1629,6 +1630,7 @@ function assAssinarEu(){const E=EMP();const i=(E.assinPend||[]).findIndex(functi
 function assBloquear(quem,doc,bloq){const chave=quem+"|"+doc;if(bloq){ASSIN_BLOQ[chave]=true;}else{delete ASSIN_BLOQ[chave];}renderAssinGestao();}
 function assAplicarBloqueio(){if(perfil!=="funcionario")return;const r=assNivelEu();if(r.nivel===0)return;const parcial=["solicitacoes","folha","fale-rh"];document.querySelectorAll("nav button").forEach(function(b){const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);if(!m)return;const alvo=m[1];if(r.nivel===2&&!["meuPainel","assinaturas"].includes(alvo))b.style.display="none";if(r.nivel===1&&parcial.includes(alvo))b.style.display="none";});if(r.nivel===2){const proibidas=["solicitacoes","folha","funcionarios","treinamentos","ponto","fale-rh","comunicados","desenvolvimento","disc"];const aberta=proibidas.find(function(id){const el=document.getElementById(id);return el&&getComputedStyle(el).display!=="none";});if(aberta)mostrar("meuPainel");}}
 function renderAssinAviso(){const box=document.getElementById("assinAviso");if(!box)return;if(perfil!=="funcionario"){box.innerHTML="";return;}const r=assNivelEu();if(!r.docs.length){box.innerHTML="";return;}const linhas=r.docs.map(function(x){return '<p style="font-size:14px">📄 <b>'+x.doc+'</b> — aguardando há '+x.dias+' dias.</p>';}).join("");if(r.nivel===2){box.innerHTML='<div class="painel" style="background:#fdecec;border:2px solid #d9534f"><h3>🔒 Seu acesso está pausado</h3>'+linhas+'<p style="font-size:13.5px">Você tem documento importante aguardando assinatura. Assine para liberar o seu portal:</p><button class="acao" onclick="assAssinarEu()">✍️ Assinar agora (Gov.br)</button></div>';return;}if(r.nivel===1){box.innerHTML='<div class="painel" style="background:#fdecec;border:1px solid #e5a3a3"><h3>⚠️ Você tem documento aguardando sua assinatura</h3>'+linhas+'<p style="font-size:13.5px">🔒 Solicitações, Holerite e Fale com o RH estão bloqueados até você assinar.</p><button class="acao" onclick="mostrar(\'assinaturas\')">✍️ Assinar agora</button></div>';return;}box.innerHTML='<div class="painel" style="background:#fdecec;border:1px solid #e5a3a3"><h3>⚠️ Você tem documento aguardando sua assinatura</h3>'+linhas+'<p style="font-size:13.5px">Assine para manter tudo em dia.</p><button class="acao" onclick="mostrar(\'assinaturas\')">✍️ Assinar agora</button></div>';}
+function sexoLegenda(){const el=document.getElementById("sexoLegenda");if(!el)return;const E=EMP();const t=E.sexo[0]+E.sexo[1];el.innerHTML="<span style=\"color:#cf8ba0\">●</span> Feminino <b>"+E.sexo[0]+" ("+Math.round(E.sexo[0]/t*100)+"%)</b> &nbsp; <span style=\"color:#86a8c0\">●</span> Masculino <b>"+E.sexo[1]+" ("+Math.round(E.sexo[1]/t*100)+"%)</b>";}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -1643,7 +1645,7 @@ function EU(){return EMP().pessoas.func;}
 function SETOR_GESTOR(){return EMP().pessoas.gestorSetor;}
 const CHARTS={};
 function trocarEmpresa(){desligamentoAna=false;empresa=document.getElementById("empresa").value;const E=EMP();FUNC=E.func;DESL=E.desl;SOLIC_RH=E.solicRh;VAGAS=E.vagas;CURRICULOS=E.curriculos;ANIV=E.aniv;TEMPO=E.tempo;EPI=E.epi;ASO=E.aso;TRILHAS=E.trilhas;const P=E.pessoas;const op=document.querySelectorAll("#perfil option");op[1].textContent="RH — "+P.rh;op[2].textContent="Gestor — "+P.gestor+" ("+P.gestorSetor+")";op[3].textContent="Direção — "+P.direcao;op[4].textContent="Funcionário — "+P.func;render();renderASO();renderCV();atualizarGraficos();}
-function atualizarGraficos(){const E=EMP();const set=(id,labels,dados)=>{const c=CHARTS[id];if(!c)return;c.data.labels=labels;c.data.datasets[0].data=dados;c.update();};set("grafCustoDonut",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafCusto",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafHoras",E.horas.map(x=>x.setor),E.horas.map(x=>x.he));set("grafRot",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafFolha",["Jul","Ago","Set","Out","Nov"],E.folhaMes);set("grafFunil",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],E.funil);set("grafSexo",["Feminino","Masculino"],E.sexo);set("grafEscol",E.escolRot,E.escol);set("grafClima",CLIMA_AREAS[empresa].map(a=>a.area),CLIMA_AREAS[empresa].map(a=>a.clima));set("grafRot2",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafClima2",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);}
+function atualizarGraficos(){const E=EMP();const set=(id,labels,dados)=>{const c=CHARTS[id];if(!c)return;c.data.labels=labels;c.data.datasets[0].data=dados;c.update();};set("grafCustoDonut",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafCusto",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafHoras",E.horas.map(x=>x.setor),E.horas.map(x=>x.he));set("grafRot",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafFolha",["Jul","Ago","Set","Out","Nov"],E.folhaMes);set("grafFunil",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],E.funil);set("grafSexo",["Feminino","Masculino"],E.sexo);set("grafEscol",E.escolRot,E.escol);set("grafIdade",E.idadeRot,E.idade);sexoLegenda();set("grafClima",CLIMA_AREAS[empresa].map(a=>a.area),CLIMA_AREAS[empresa].map(a=>a.clima));set("grafRot2",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafClima2",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);}
 
 let perfil="admin";
 // Modo candidato (?candidato=1 ou #candidato): abre direto no fluxo do
@@ -2050,7 +2052,7 @@ if(fbC){fbC.textContent=ehGestor?EMP().equipe.clima:EMP().climaGeral;fbQ.textCon
 if(ehFunc){document.getElementById("folhaConteudo").innerHTML=folhaFuncHtml();}
 renderHoras();renderFerias();renderSolicitacoes();renderAtestados();renderDocs();renderFaleRh();renderComunicados();renderTrilha();renderBeneficios();atualizarPaCta();
 renderGestaoPonto();renderSolicGestor();renderAssinGestao();renderAssinAviso();assAplicarBloqueio();alinharNumeros(document);}
-function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil"||id==="grafSexo"||id==="grafEscol")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
+function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:id==="grafSexo"?["#cf8ba0","#86a8c0"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil"||id==="grafSexo"||id==="grafEscol"||id==="grafIdade")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
    Tudo que o colaborador vê/usa (férias, atestado, documentos, holerites,
    ASO, avaliação, treinamentos, Fale com o RH, horas) vive em EMP().eu —
@@ -2832,8 +2834,9 @@ grafico("grafHoras","bar",["Operações","Comercial","Logística","Administrativ
 const rotPlugin={id:"rotVal",afterDatasetsDraw:function(ch){const ctx=ch.ctx;ctx.save();ctx.font="bold 13px Inter";ctx.fillStyle="#7a4a21";ctx.textAlign="center";ch.getDatasetMeta(0).data.forEach(function(b,i){ctx.fillText(ch.data.datasets[0].data[i].toFixed(1).replace(".",",")+"%",b.x,b.y-6);});ctx.restore();}};if(document.getElementById("grafRot"))CHARTS["grafRot"]=new Chart(document.getElementById("grafRot"),{type:"bar",data:{labels:["1º tri","2º tri","3º tri","4º tri"],datasets:[{data:[2.4,2.1,1.9,1.8],backgroundColor:"#8fa98a",borderRadius:8,maxBarThickness:64}]},options:{responsive:true,maintainAspectRatio:true,aspectRatio:2,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,suggestedMax:2.9,ticks:{callback:function(v){return v.toFixed(1).replace(".",",")+"%";}}}}},plugins:[rotPlugin]});
 grafico("grafFolha","bar",["Jul","Ago","Set","Out","Nov"],[398,402,405,409,412],"#c98f7a");
 grafico("grafFunil","bar",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],[120,64,28,9,5],"#b09a7a");
-grafico("grafSexo","bar",["Feminino","Masculino"],[38,49],"#c98f7a");
+grafico("grafSexo","doughnut",["Feminino","Masculino"],[38,49],"#c98f7a");
 grafico("grafEscol","bar",["Fundamental","Médio","Técnico","Superior","Pós-graduação"],[12,41,14,16,4],"#8fa98a");
+grafico("grafIdade","bar",["18–24","25–34","35–44","45–54","55+"],[14,31,24,13,5],"#d9b98a");sexoLegenda();
 /* Clima sem gráfico (lote 39): valores em linhas, preenchidos no render */
 grafico("grafRot2","line",["1º tri","2º tri","3º tri","4º tri"],[2.4,2.1,1.9,1.8],"#8fa98a");
 grafico("grafClima2","doughnut",["Satisfeitos","Neutros","Insatisfeitos"],[72,19,9],"#8fa98a");
