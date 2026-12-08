@@ -1792,6 +1792,7 @@ function epiSugestoes(){
  if(dl){const itens=f?epiObrigPara(f):epiCatalogo();dl.innerHTML=itens.map(function(o){return '<option value="'+o.epi+'">';}).join("");}
  const dl2=document.getElementById("epiCatalogoLista2");
  if(dl2)dl2.innerHTML=epiCatalogo().map(function(o){return '<option value="'+o.epi+'">';}).join("");
+ const cc=document.getElementById("epiFormCampos");if(cc&&f)cc.style.display="";
  const div=document.getElementById("epiSugestao");if(!div)return;
  if(!f){div.innerHTML="";return;}
  const obs=epiObrigPara(f);
