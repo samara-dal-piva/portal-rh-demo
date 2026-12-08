@@ -1727,7 +1727,7 @@ function epiBaixarFicha(quem){
 function epiModoAlmox(on){
  document.querySelectorAll("section").forEach(function(sec){sec.style.display=on?(sec.id==="epi"?"":"none"):"";});
  const tb=document.getElementById("tabEpi").closest("table");if(tb)tb.style.display=on?"none":"";
- const al=document.getElementById("epiAlerta");if(al)al.style.display=on?"none":"";
+ const al=document.getElementById("epiAlerta");if(al)al.style.display=on?"none":"";const bf=document.getElementById("epiBuscaFicha");if(bf)bf.style.display=on?"none":"";
  if(on){document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Modo almoxarifado:</b> esta é a tela que ele vê no celular — só as entregas de EPI, nada mais do portal. <button class="acao" onclick="epiModoAlmox(false)">↩ Voltar à tela completa</button></div>';document.getElementById("epiEntrega").scrollIntoView({behavior:"smooth",block:"start"});}
  else{document.getElementById("epiGestao").innerHTML="";render();mostrar('epi');}
 }
@@ -1944,7 +1944,7 @@ if(ehGestor){const eq=EMP().equipe;document.getElementById("kpiColabRotulo").tex
 else{document.getElementById("kpiColabRotulo").textContent="Total de Colaboradores";document.getElementById("kpiColab").textContent=EMP().total;document.getElementById("kpiContratRotulo").textContent="Total de Benefícios Pagos";document.getElementById("kpiContrat").textContent="R$ "+EMP().beneficios.toLocaleString("pt-BR")+",00";document.getElementById("kpiDeslRotulo").textContent="Total de Impostos";document.getElementById("kpiDesl").textContent="R$ "+(EMP().custos.reduce((a,c)=>a+(c.valor-Math.round(c.valor*.70)-Math.round(c.valor*.05)-Math.round(c.valor*.08)),0)*1000).toLocaleString("pt-BR")+",00";}
 // Meu Portal mostra a pessoa do perfil escolhido
 const eu=EMP().eu;
-const portalDados={admin:["Samara Dal Piva","Dona / Gestão","Matrícula: Admin","👩‍💼"],rh:[P.rh,"Analista de DP","Matrícula: 2048","👩"],gestor:[P.gestor,"Gestor de Operações","Matrícula: 1022","👨‍💼"],direcao:[P.direcao,"Direção","Matrícula: 1001","👩‍💼"],funcionario:[eu.nome,eu.cargo,"Matrícula: "+eu.matricula,"👩"],pj:[EMP().pj.nome,"Prestador PJ — "+EMP().pj.servico,"CNPJ: "+EMP().pj.cnpj,"🏢"]};
+const portalDados={admin:["Samara Dal Piva","Dona / Gestão","Matrícula: Admin","👩‍💼"],rh:[P.rh,"Analista de DP","Matrícula: 2048","👩"],gestor:[P.gestor,"Gestor de Operações","Matrícula: 1022","👨‍💼"],direcao:[P.direcao,"Direção","Matrícula: 1001","👩‍💼"],funcionario:[eu.nome,eu.cargo,"Matrícula: "+eu.matricula,"👩"],pj:[EMP().pj.nome,"Prestador PJ — "+EMP().pj.servico,"CNPJ: "+EMP().pj.cnpj,"🏢"],almox:["Almoxarifado","Almoxarifado — Entregas de EPI","Matrícula: —","📦"]};
 document.getElementById("mpNome").textContent=eu.nome;document.getElementById("mpCargo").textContent="Função: "+eu.cargo;document.getElementById("mpMatricula").textContent="Matrícula: "+eu.matricula;
 document.getElementById("mpSetor").textContent="Setor: "+eu.area;
 document.getElementById("mpAdmissao").textContent="Admitida em "+eu.adm;
@@ -2152,7 +2152,13 @@ const fbC=document.getElementById("fbClima"),fbQ=document.getElementById("fbQtd"
 if(fbC){fbC.textContent=ehGestor?EMP().equipe.clima:EMP().climaGeral;fbQ.textContent=ehGestor?EMP().equipe.feedbacks:EMP().feedbacks;fbM.textContent=ehGestor?SETOR_GESTOR():EMP().melhorArea;}
 if(ehFunc){document.getElementById("folhaConteudo").innerHTML=folhaFuncHtml();}
 renderHoras();renderFerias();renderSolicitacoes();renderAtestados();renderDocs();renderFaleRh();renderComunicados();renderTrilha();renderBeneficios();atualizarPaCta();
-renderGestaoPonto();renderSolicGestor();renderAssinGestao();renderAssinAviso();assAplicarBloqueio();renderAsoGestao();alinharNumeros(document);}
+renderGestaoPonto();renderSolicGestor();renderAssinGestao();renderAssinAviso();assAplicarBloqueio();renderAsoGestao();alinharNumeros(document);
+// EPI: gestao so RH/Admin/Direcao; almoxarifado so ve a tela de entregas
+const gestaoEPI=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
+const pe136=document.getElementById("epiEntrega");if(pe136)pe136.style.display=(gestaoEPI||perfil==="almox")?"":"none";
+const bf136=document.getElementById("epiBuscaFicha");if(bf136)bf136.style.display=gestaoEPI?"":"none";
+if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL)g136.innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Tela do almoxarifado</b> — aqui voce so registra as entregas de EPI. Quem recebe assina com o rosto na camera.</div>';mostrar('epi');}
+}
 function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:id==="grafSexo"?["#cf8ba0","#86a8c0"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil"||id==="grafSexo"||id==="grafEscol"||id==="grafIdade")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
    Tudo que o colaborador vê/usa (férias, atestado, documentos, holerites,
@@ -2927,7 +2933,7 @@ tc.textContent=ehNovoLib?"Você ainda não concluiu nenhum treinamento — comec
 
 // Link direto para um perfil: ?perfil=funcionario abre só o portal do
 // colaborador; ?perfil=rh / gestor / direcao / admin abrem esses perfis.
-(function(){const p=(new URLSearchParams(location.search)).get("perfil");if(p&&["admin","rh","gestor","direcao","funcionario","pj"].includes(p)){perfil=p;const sel=document.getElementById("perfil");if(sel)sel.value=p;}})();
+(function(){const p=(new URLSearchParams(location.search)).get("perfil");if(p&&["admin","rh","gestor","direcao","funcionario","pj","almox"].includes(p)){perfil=p;const sel=document.getElementById("perfil");if(sel)sel.value=p;}})();
 render();
 grafico("grafCustoDonut","doughnut",["Operações","Comercial","Administrativo","Logística","RH"],[148,96,74,61,33],["#a98a7d","#8fa98a","#c99a86","#d9a679","#e0a98f"]);
 grafico("grafCusto","bar",["Operações","Comercial","Administrativo","Logística","RH"],[148,96,74,61,33],"#a98a7d");
