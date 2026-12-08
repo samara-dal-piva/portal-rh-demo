@@ -1437,7 +1437,7 @@ function cartaoDetalhe(i){
  }
  if(mod==="ponto"&&perfil!=="gestor"){mod="gestaoPonto";moduloLabel="Gestão Ponto";}
  p.innerHTML='<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">'+titulo+'</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+(mod?'<button class="acao" style="padding:8px 16px;font-size:13px" onclick="mostrar(\''+mod+'\')">Ir para o módulo: '+moduloLabel+' →</button>':'')+'<button class="acao" style="padding:8px 16px;font-size:13px" onclick="document.getElementById(\'cartaoDetalhe\').innerHTML=\'\';CARTAO_ABERTO=-1;">✕ Fechar</button></div></div><div style="margin-top:12px">'+corpo+'</div></div>';
- p.scrollIntoView({behavior:"smooth",block:"nearest"});
+ alinharNumeros(p);p.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function fotoHtml(nome,tam){tam=tam||46;let h=0;for(let i=0;i<nome.length;i++)h=(h*31+nome.charCodeAt(i))%997;const n=1+(h%70);const ini=nome.split(" ").map(function(x){return x[0]}).slice(0,2).join("");return '<div class="org-avatar" style="width:'+tam+'px;height:'+tam+'px;min-width:'+tam+'px;font-size:'+Math.round(tam*0.37)+'px">'+ini+'<img src="https://i.pravatar.cc/80?img='+n+'" alt="" loading="lazy" onerror="this.remove()"></div>';}
 function nivelCargo(cargo){const c=(cargo||"").toLowerCase();if(c.includes("diretor"))return 0;if(c.includes("gerente")||c.includes("gestor"))return 1;if(c.includes("coordenador")||c.includes("supervisor"))return 2;if(c.includes("líder")||c.includes("lider")||c.includes("encarregado"))return 3;return 4;}
@@ -1481,6 +1481,7 @@ function gpFiltrar(){const inp=document.getElementById("gpBuscaInp");const lista
  const nomes=gpNomes().filter(function(n){return n.toLowerCase().includes(q)});
  lista.innerHTML=nomes.length?nomes.map(function(n){return '<button class="acao" style="margin:0 6px 6px 0" onclick="gpEscolher(\''+n+'\')">'+n+'</button>'}).join(""):'<span style="font-size:13px;color:#8a7364">Nenhum colaborador encontrado.</span>';}
 function gpEscolher(nome){GP.buscaNome=nome;const res=document.getElementById("gpBuscaRes");if(res)res.innerHTML=gpCartaoPessoa(gpPessoa(nome));}
+function alinharNumeros(raiz){if(!raiz)return;raiz.querySelectorAll("table").forEach(function(tb){const ths=tb.querySelectorAll("thead th");if(!ths.length)return;const num=[];ths.forEach(function(th,i){if(/(mês|ano|hora|valor|salário|salario|qtd|total|dias|%|saldo)/i.test(th.textContent))num.push(i)});if(!num.length)return;num.forEach(function(i){if(ths[i]){ths[i].style.textAlign="right";ths[i].style.paddingRight="16px";}tb.querySelectorAll("tbody tr").forEach(function(tr){const td=tr.children[i];if(td){td.style.textAlign="right";td.style.paddingRight="16px";td.style.whiteSpace="nowrap";td.style.fontVariantNumeric="tabular-nums";}});});});}
 function gpEnviarWhats(){window.open("https://wa.me/?text="+encodeURIComponent(GP.comunicado||""),"_blank");}
 function gpCopiarComunicado(){const t=GP.comunicado||"";const m=document.getElementById("gpCopMsg");const ok=function(){if(m)m.textContent="✅ Copiado! É só colar no grupo de gestão.";};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){if(m)m.textContent="Não consegui copiar sozinho — selecione o texto acima e copie.";});}else if(m){m.textContent="Selecione o texto acima e copie.";}}
 function gpAprovarGestor(nome){GP.solic[nome]="aprovadoGestor";renderSolicGestor();}
@@ -2000,7 +2001,7 @@ const fbC=document.getElementById("fbClima"),fbQ=document.getElementById("fbQtd"
 if(fbC){fbC.textContent=ehGestor?EMP().equipe.clima:EMP().climaGeral;fbQ.textContent=ehGestor?EMP().equipe.feedbacks:EMP().feedbacks;fbM.textContent=ehGestor?SETOR_GESTOR():EMP().melhorArea;}
 if(ehFunc){document.getElementById("folhaConteudo").innerHTML=folhaFuncHtml();}
 renderHoras();renderFerias();renderSolicitacoes();renderAtestados();renderDocs();renderFaleRh();renderComunicados();renderTrilha();renderBeneficios();atualizarPaCta();
-renderGestaoPonto();renderSolicGestor();}
+renderGestaoPonto();renderSolicGestor();alinharNumeros(document);}
 function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
    Tudo que o colaborador vê/usa (férias, atestado, documentos, holerites,
