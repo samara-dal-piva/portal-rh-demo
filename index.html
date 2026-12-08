@@ -675,6 +675,7 @@ canvas{max-width:100%!important}
 <div id="gpSolic"></div>
 <div id="gpRecibos"></div>
 <div id="gpResumo"></div>
+<div id="gpComunicado"></div>
 </section>
 
 
@@ -1461,6 +1462,7 @@ function gpAceitarAtest(nome,setor){GP.atest[nome]=true;gpFilaAdd("Atestado — 
 function gpOkFinal(nome,tipo,periodo){GP.solic[nome]="lancado";gpFilaAdd(tipo+" — "+nome+" ("+periodo+")");}
 function gpAjustado(i){GP.fila[i].ok=true;renderGestaoPonto();}
 function gpRecibo(i,acao){const r=GP.recibos[i]||{};if(acao==="pub")r.pub=true;if(acao==="env"){r.pub=true;r.env=true;}GP.recibos[i]=r;renderGestaoPonto();}
+function gpCopiarComunicado(){const t=GP.comunicado||"";const m=document.getElementById("gpCopMsg");const ok=function(){if(m)m.textContent="✅ Copiado! É só colar no grupo de gestão.";};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){if(m)m.textContent="Não consegui copiar sozinho — selecione o texto acima e copie.";});}else if(m){m.textContent="Selecione o texto acima e copie.";}}
 function gpAprovarGestor(nome){GP.solic[nome]="aprovadoGestor";renderSolicGestor();}
 function renderGestaoPonto(){
  const E=EMP();const at=document.getElementById("gpAtestados");if(!at)return;
@@ -1509,6 +1511,32 @@ function renderGestaoPonto(){
  pend.forEach(function(p){h5+='<div style="padding:2px 2px;border-bottom:1px solid #efe4d3">• '+p+'</div>';});
  h5+='</div>';
  rs.innerHTML=h5;
+ const cm=document.getElementById("gpComunicado");
+ if(cm){
+  const hj=HOJE_DEMO;const dd=String(hj.getDate()).padStart(2,"0")+"/"+String(hj.getMonth()+1).padStart(2,"0")+"/"+hj.getFullYear();
+  const atest=(E.atestDetalhe||[]).filter(function(x){return !/afastamento/i.test(x.motivo)});
+  const afast=(E.atestDetalhe||[]).filter(function(x){return /afastamento/i.test(x.motivo)});
+  const nomesAt=new Set((E.atestDetalhe||[]).map(function(x){return x.nome}));
+  const nomesSol=new Set((E.solicDetalhe||[]).map(function(x){return x.nome}));
+  const semReg=(FUNC||[]).filter(function(f){return !nomesAt.has(f.nome)&&!nomesSol.has(f.nome)&&!/gerente|diretor/i.test(f.cargo||"")}).slice(0,2);
+  const ferias=(E.solicDetalhe||[]).filter(function(x){return x.tipo==="Férias"});
+  const L=[];
+  L.push("*"+E.nome.toUpperCase()+" — Comunicado do dia "+dd+"*");
+  L.push("");
+  L.push("*Ausência de registro de ponto:*");
+  if(semReg.length)semReg.forEach(function(f){L.push("• "+f.nome+" ("+f.area+") — sem registro, aguardando justificativa")});else L.push("• Ninguém hoje 🙌");
+  L.push("");
+  L.push("*Atestados:*");
+  if(atest.length)atest.forEach(function(x){L.push("• "+x.nome+" ("+x.setor+") — "+x.motivo.toLowerCase())});else L.push("• Nenhum hoje");
+  L.push("");
+  L.push("*Afastamentos:*");
+  if(afast.length)afast.forEach(function(x){L.push("• "+x.nome+" ("+x.setor+") — "+x.motivo.toLowerCase())});else L.push("• Nenhum hoje");
+  L.push("");
+  L.push("*Férias:*");
+  if(ferias.length)ferias.forEach(function(x){L.push("• "+x.nome+" — "+x.periodo)});else L.push("• Ninguém de férias no momento");
+  GP.comunicado=L.join("\n");
+  cm.innerHTML='<div class="painel"><h3>📣 Comunicado do dia — grupos de gestão (WhatsApp)</h3><p style="font-size:13px;color:#8a7364">Gerado automaticamente quando o RH alinha tudo nesta tela: faltantes sem bater o ponto, atestados, afastamentos e férias — no mesmo formato do comunicado diário do ponto. É só copiar e enviar nos grupos de gestão.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;line-height:1.55">'+GP.comunicado.replace(/\*(.*?)\*/g,'<b>$1</b>')+'</div><button class="acao" style="margin-top:10px" onclick="gpCopiarComunicado()">📋 Copiar comunicado</button> <span id="gpCopMsg" style="font-weight:700"></span></div>';
+ }
 }
 function renderSolicGestor(){
  const box=document.getElementById("solicGestor");if(!box)return;
