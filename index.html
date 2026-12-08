@@ -995,6 +995,7 @@ canvas{max-width:100%!important}
 <h2>🦺 Ficha de EPI</h2><p class="sub" id="epiSub"></p>
 <div class="painel" style="background:#fef3c7" id="epiAlerta"></div>
 <div id="epiGestao"></div>
+<div class="painel" id="epiBuscaFicha"><h3>🔎 Baixar a ficha de EPI de um funcionário</h3><input id="epiBuscaNome" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off"><button class="acao" onclick="epiBaixarFicha()">⬇️ Baixar ficha</button></div>
 <table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th><th>Ficha</th></tr></thead><tbody id="tabEpi"></tbody></table>
 <div class="painel" id="epiEntrega"><h3>📦 Nova entrega de EPI — Almoxarifado</h3><p class="sub">Quem recebe assina com o rosto, na câmera do celular do almoxarifado — igual ao sistema atual de vocês.</p>
 <input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off"><datalist id="epiFuncLista"></datalist>
@@ -1687,19 +1688,35 @@ function epiConfirmarFacial(){
  if(m.modo==="termo")epiAbrirFicha(m.func);
  else document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">✔ Entrega registrada e assinada com o rosto por <b>'+m.func+'</b> — já está na ficha de EPI dela, com data, hora e código de validação.</div>';
 }
-function epiAbrirFicha(func){
- EPI_FICHA=func;const E=EMP();const f=FUNC.find(function(y){return y.nome===func;});const ehEu=f&&E.eu&&f.nome===E.eu.nome;
- const mat=ehEu?E.eu.matricula:("10"+(30+(func.length*7)%60));const cargo=f?f.cargo:"—";const adm=f?f.adm:"—";
- const termo=EPI_TERMO[func];
+function epiDadosFunc(func){const E=EMP();const f=FUNC.find(function(y){return y.nome===func;});const ehEu=f&&E.eu&&f.nome===E.eu.nome;return {empresa:E.nome,nome:func,cargo:f?f.cargo:"—",matricula:ehEu?E.eu.matricula:("10"+(30+(func.length*7)%60)),adm:f?f.adm:"—"};}
+function epiFichaHtml(func,modo){
+ const d=epiDadosFunc(func);const termo=EPI_TERMO[func];
  const linhas=EPI.filter(function(x){return x.func===func;});
- const linhasHtml=linhas.length?linhas.map(function(x){return "<tr><td>"+x.entrega+"</td><td>"+(x.dev||"—")+"</td><td>"+x.ca+"</td><td>"+(x.qtde||1)+"</td><td>"+x.epi+"</td><td>"+(x.motivo||"Entrega")+"</td><td>"+(x.facial?epiCarimbo(x.facial):x.ass)+"</td></tr>";}).join(""):'<tr><td colspan="7">Nenhuma entrega registrada ainda.</td></tr>';
- document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#fffdf8"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">📋 Ficha de EPI — '+func+'</h3><button class="acao" onclick="EPI_FICHA=null;document.getElementById(\'epiGestao\').innerHTML=\'\'">✕ Fechar ficha</button></div>'
- +'<p style="margin:8px 0"><b>'+E.nome+'</b> • Nome: <b>'+func+'</b> • Função: '+cargo+' • Matrícula: '+mat+' • Admissão: '+adm+'</p>'
- +'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:stretch"><div style="flex:1;min-width:280px;border:1px solid #ead9c2;border-radius:10px;padding:10px 12px"><b>Termo</b><p style="font-size:12.5px;margin:6px 0">DECLARO ter recebido o(s) Equipamento(s) de Proteção Individual — EPIs abaixo especificados, nos termos dos arts. 166 e 167 da CLT (Lei nº 6.514/77), objetivando a proteção da minha integridade física. COMPROMETO-ME a utilizá-los sempre para os fins a que se destinam, responsabilizando-me por sua guarda, conservação e devolução ao SESMT em qualquer estado que se encontre o equipamento, sendo possível a retirada ou troca de EPI sempre que necessário.</p></div>'
- +'<div style="width:210px;border:1px solid #ead9c2;border-radius:10px;padding:10px 12px;text-align:center"><b>Assinatura do Termo</b><div style="margin-top:8px">'+(termo?epiCarimbo(termo):'Ainda não assinado.<br><button class="acao" style="margin-top:6px" onclick="epiAbrirFacial(\'termo\')">📸 Assinar com o rosto (admissão)</button>')+'</div></div></div>'
- +'<table style="margin-top:12px"><thead><tr><th>Entrega</th><th>Devolução</th><th>CA nº</th><th>Qtde.</th><th>Equipamento</th><th>Motivo</th><th>Assinatura</th></tr></thead><tbody>'+linhasHtml+'</tbody></table>'
- +'<p style="font-size:12px;color:#6b543a;margin-top:8px">Documento assinado eletronicamente (demo) — cada assinatura facial fica registrada com data, hora e código de validação, como no OnSafety.</p></div>';
+ const assCel=function(x){return x.facial?("🤳 Assinatura facial<br><span style='font-size:10.5px'>"+x.facial.cod+"<br>"+x.facial.data+" "+x.facial.hora+"</span>"):x.ass;};
+ const linhasHtml=linhas.length?linhas.map(function(x){return "<tr><td>"+x.entrega+"</td><td>"+(x.dev||"—")+"</td><td>"+x.ca+"</td><td>"+(x.qtde||1)+"</td><td style='text-align:left'>"+x.epi.toUpperCase()+(x.tam&&x.tam!=="Único"?"<br><span style='font-size:11px'>Tamanho: "+x.tam+"</span>":"")+"</td><td>"+(x.motivo||"Entrega")+"</td><td>"+assCel(x)+"</td></tr>";}).join(""):'<tr><td colspan="7">Nenhuma entrega registrada ainda.</td></tr>';
+ const termoCel=termo?("🤳 Assinatura facial<br><span style='font-size:10.5px'>"+termo.cod+"<br>"+termo.data+" "+termo.hora+"</span>"):(modo==="arquivo"?"Termo ainda não assinado.":"Ainda não assinado.<br><button class='acao' style='margin-top:6px' onclick='epiAbrirFacial(\"termo\")'>📸 Assinar com o rosto (admissão)</button>");
+ return '<div style="background:#fff;color:#1c1c1c;border:1px solid #ccc;border-radius:6px;padding:18px 20px;font-family:Arial,Helvetica,sans-serif">'
+ +'<div style="display:flex;justify-content:space-between;font-size:11px;color:#555"><span>Documento gerado em: 08/12/2026</span><span>Ficha de EPI</span></div>'
+ +'<h3 style="text-align:center;margin:10px 0 0;font-size:17px">'+d.empresa.toUpperCase()+'</h3>'
+ +'<div style="text-align:center;font-weight:700;font-size:14.5px">Ficha de EPI - Trabalhadores</div>'
+ +'<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px"><tr><td style="border:1px solid #999;padding:5px 7px;width:38%"><span style="font-size:10.5px;color:#555">Nome do Trabalhador</span><br><b>'+d.nome+'</b></td><td style="border:1px solid #999;padding:5px 7px;width:27%"><span style="font-size:10.5px;color:#555">Função</span><br>'+d.cargo+'</td><td style="border:1px solid #999;padding:5px 7px;width:15%"><span style="font-size:10.5px;color:#555">Matrícula</span><br>'+d.matricula+'</td><td style="border:1px solid #999;padding:5px 7px;width:20%"><span style="font-size:10.5px;color:#555">Data de admissão</span><br>'+d.adm+'</td></tr></table>'
+ +'<table style="width:100%;border-collapse:collapse;margin-top:-1px;font-size:12px"><tr><td style="border:1px solid #999;padding:7px 9px;text-align:justify">DECLARO ter recebido o(s) Equipamento(s) de Proteção Individual - EPI\'s, abaixo especificado(s) nos termos do artigo 166 e 167 da CLT, com redação dada pela Lei Federal nº 6.514/77, objetivando a proteção da incolumidade física, bem como a neutralização de possíveis agentes insalubres conforme o art. 191, inciso II, da norma jurídica mencionada, e ainda, o treinamento para o uso correto do(s) mesmo(s). COMPROMETO-ME a utilizá-los sempre para os fins a que se destinam, estando ciente que o não uso incorrerá contra a minha pessoa em ato faltoso, sujeitando-me as penalidades legais. RESPONSABILIZO-ME por sua guarda, conservação, e a devolução ao SESMT em qualquer estado que se encontre o equipamento, indenizando a empresa no caso de perda, extravio ou danos por uso incorreto (art. 462, parágrafo 1º, da CLT), e, a comunicação ao superior hierárquico ou Técnico em Segurança do Trabalho caso ocorra qualquer alteração que o torne impróprio para o uso, sendo possível a retirada ou troca de EPI sempre que necessário.</td><td style="border:1px solid #999;padding:7px 9px;width:170px;text-align:center;vertical-align:top"><b>Termo</b><div style="margin-top:10px">'+termoCel+'</div></td></tr></table>'
+ +'<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px"><thead><tr><th style="border:1px solid #999;padding:5px 6px">Entrega</th><th style="border:1px solid #999;padding:5px 6px">Devolução</th><th style="border:1px solid #999;padding:5px 6px">CA nº</th><th style="border:1px solid #999;padding:5px 6px">Qtde.</th><th style="border:1px solid #999;padding:5px 6px">Equipamento</th><th style="border:1px solid #999;padding:5px 6px">Motivo</th><th style="border:1px solid #999;padding:5px 6px">Assinatura</th></tr></thead><tbody>'+linhasHtml+'</tbody></table>'
+ +'<p style="font-size:11px;color:#555;margin-top:10px">Documento assinado eletronicamente (demo) — cada assinatura facial fica registrada com data, hora e código de validação.</p></div>';
+}
+function epiAbrirFicha(func){
+ EPI_FICHA=func;
+ document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#fffdf8"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0">📋 Ficha de EPI — '+func+'</h3><span><button class="acao" onclick="epiBaixarFicha(\''+func+'\')">⬇️ Baixar ficha</button> <button class="acao" onclick="EPI_FICHA=null;document.getElementById(\'epiGestao\').innerHTML=\'\'">✕ Fechar ficha</button></span></div>'+epiFichaHtml(func,'tela')+'</div>';
  document.getElementById("epiGestao").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function epiBaixarFicha(quem){
+ const nome=quem||document.getElementById("epiBuscaNome").value.trim();
+ if(!nome){alert("Demo: digite o nome do funcionário para baixar a ficha.");return;}
+ const existe=FUNC.some(function(y){return y.nome===nome;})||EPI.some(function(y){return y.func===nome;});
+ if(!existe){alert("Demo: não encontrei esse funcionário. Digite e escolha um nome da lista.");return;}
+ const doc='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Ficha de EPI - '+nome+'</title></head><body style="margin:24px;background:#f4f1ea">'+epiFichaHtml(nome,'arquivo')+'</body></html>';
+ const blob=new Blob([doc],{type:"text/html"});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="Ficha-de-EPI-"+nome.replace(/ /g,"-")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);
 }
 function epiModoAlmox(on){
  document.querySelectorAll("section").forEach(function(sec){sec.style.display=on?(sec.id==="epi"?"":"none"):"";});
