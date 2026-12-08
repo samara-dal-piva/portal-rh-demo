@@ -1610,7 +1610,7 @@ const asoVenc=ASO.filter(a=>a.status==="A vencer"),asoVencidos=ASO.filter(a=>a.s
 cartoes[19].n=asoVenc.length+" a vencer";cartoes[19].d=asoVenc.map(a=>a.func+" ("+a.validade.slice(0,5)+")").join(" • ")+(asoVencidos.length?" • "+asoVencidos.length+" vencido(s)":"");
 if(E2.contratos&&E2.contratos.length){cartoes[5].n=E2.contratos.length+" ativos";const pv=E2.contratos.filter(c=>c.status.indexOf("Vence")===0);cartoes[5].d=pv.length?("Vencendo: "+pv.map(c=>c.prest+" ("+c.venc+")").join(" • ")):"Nenhum vencendo agora";}}
 cartoes.forEach(c=>{if(Array.isArray(c.n))c.n=c.n.length;else if(c.n&&typeof c.n==="object")c.n="—";});
-const listaCartoes=(!ehFunc&&!ehGestor)?cartoes.filter((c,i)=>i!==3&&i!==4):cartoes;document.getElementById("cartoes").innerHTML=listaCartoes.map(c=>`<div class="cartao" style="border-top-color:${c.c}" onclick="ir('${c.m}')"><div class="emoji">${c.emoji}</div><h3>${c.t}</h3><div class="numero" style="color:${c.c}">${c.n}</div><p>${c.d}</p></div>`).join("");
+const EXCL_RH=[0,1,6,10,11,15,16,19];const listaCartoes=(!ehFunc&&!ehGestor)?cartoes.filter((c,i)=>i!==3&&i!==4&&(perfil!=="rh"||!EXCL_RH.includes(i))):cartoes;document.getElementById("cartoes").innerHTML=listaCartoes.map(c=>`<div class="cartao" style="border-top-color:${c.c}" onclick="ir('${c.m}')"><div class="emoji">${c.emoji}</div><h3>${c.t}</h3><div class="numero" style="color:${c.c}">${c.n}</div><p>${c.d}</p></div>`).join("");
 // funcionários filtrados
 let lista=FUNC;
 if(perfil==="gestor")lista=FUNC.filter(f=>f.equipe===SETOR_GESTOR());
