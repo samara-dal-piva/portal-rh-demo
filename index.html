@@ -1463,7 +1463,7 @@ function gpFilaAdd(txt){const item={txt:txt,ok:false};GP.fila.push(item);renderG
 function gpAceitarAtest(nome,setor){GP.atest[nome]=true;gpFilaAdd("Atestado — "+nome+" ("+setor+")");}
 function gpOkFinal(nome,tipo,periodo){GP.solic[nome]="lancado";gpFilaAdd(tipo+" — "+nome+" ("+periodo+")");}
 function gpAjustado(i){GP.fila[i].ok=true;renderGestaoPonto();}
-function gpRecibo(i,acao){const r=GP.recibos[i]||{};if(acao==="pub")r.pub=true;if(acao==="env"){r.pub=true;r.env=true;}GP.recibos[i]=r;renderGestaoPonto();}
+function gpRecibo(i,acao){const r=GP.recibos[i]||{};if(acao==="pub")r.pub=true;if(acao==="env"){r.pub=true;r.env=true;const d=new Date();r.quando="hoje às "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}GP.recibos[i]=r;renderGestaoPonto();}
 function gpSincronizar(){GP.sync="sincronizando";renderGestaoPonto();setTimeout(function(){const d=new Date();GP.sync=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");renderGestaoPonto();},900);}
 function gpPessoa(nome){const E=EMP();const he=(E.heDetalhe||[]).find(function(x){return x.nome===nome});const fa=(E.faltaDetalhe||[]).find(function(x){return x.nome===nome});const at=(E.atestDetalhe||[]).find(function(x){return x.nome===nome});const base=he||fa||at;if(!base)return null;return {nome:nome,setor:base.setor,funcao:base.funcao,heMes:he?he.mes:0,heAno:he?he.ano:0,faMes:fa?fa.mes:0,faAno:fa?fa.ano:0,atMes:at?at.horas:0,atAno:at?at.ano:0,atMotivo:at?at.motivo:"",saldo:(he?he.mes:0)-(fa?fa.mes:0)};}
 function gpNomes(){const E=EMP();const st=new Set();[E.heDetalhe,E.faltaDetalhe,E.atestDetalhe].forEach(function(l){(l||[]).forEach(function(x){st.add(x.nome)})});return [...st].sort();}
@@ -1496,7 +1496,7 @@ function renderGestaoPonto(){
  let setorAtual="";
  lista.forEach(function(x){if(x.setor!==setorAtual){setorAtual=x.setor;h+='<p style="font-weight:800;margin:7px 0 2px;color:#7a4a21">'+setorAtual+'</p>';}
   const aceito=GP.atest[x.nome];
-  h+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:250px"><b>'+x.nome+'</b> <small style="color:#8a7364">('+x.funcao+')</small></span><span style="flex:1;min-width:180px">'+x.motivo+' — <b>'+x.horas+'h</b></span>'+(aceito?'<span class="tag verde">✅ Aceito — na fila do Secullum</span>':'<button class="acao" onclick="gpAceitarAtest(\''+x.nome+'\',\''+x.setor+'\')">✔ Aceitar atestado</button>')+'</div>';});
+  h+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:250px"><b>'+x.nome+'</b> <small style="color:#8a7364">('+x.funcao+')</small></span><span style="flex:1;min-width:180px">'+x.motivo+' — <b>'+x.horas+'h</b></span>'+(aceito?'<span class="tag verde">✅ Aceito — na fila do Secullum</span>':'<span class="tag verde" style="cursor:pointer" title="Clique para aceitar" onclick="gpAceitarAtest(\''+x.nome+'\',\''+x.setor+'\')">✔ Aceitar atestado</span>')+'</div>';});
  h+='</div>';at.innerHTML=h;
  const fl=document.getElementById("gpFila");
  let h2='<div class="painel"><h3>🔄 Ajustes no Secullum — automáticos</h3><p style="font-size:13px;color:#8a7364">O sistema ajusta sozinho no Secullum tudo que é aceito/concluído aqui — sem marcar um por um.</p>';
@@ -1508,7 +1508,7 @@ function renderGestaoPonto(){
  (E.solicDetalhe||[]).forEach(function(x){const st=GP.solic[x.nome]==="lancado"?"lancado":x.status;
   let acao='';
   if(GP.solic[x.nome]==="lancado")acao='<span class="tag verde">✅ Ok final do RH — lançado no ponto</span>';
-  else if(x.status==="Aguardando RH")acao='<button class="acao" onclick="gpOkFinal(\''+x.nome+'\',\''+x.tipo+'\',\''+x.periodo+'\')">✔ Dar ok final e lançar no ponto</button>';
+  else if(x.status==="Aguardando RH")acao='<span class="tag verde" style="cursor:pointer" title="Clique para dar o ok final" onclick="gpOkFinal(\''+x.nome+'\',\''+x.tipo+'\',\''+x.periodo+'\')">✔ Dar ok final e lançar no ponto</span>';
   else if(x.status==="Aguardando gestor")acao='<span style="font-size:12.5px;color:#8a7364">⏳ Aguardando o gestor — o RH lança só depois de todas as autorizações</span>';
   else acao='<span style="font-size:12.5px;color:#8a7364">⏳ Aguardando superior/diretor</span>';
   h3+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:250px"><b>'+x.nome+'</b> <small style="color:#8a7364">('+gpSetorDe(x.nome)+')</small></span><span style="flex:1;min-width:170px"><b>'+x.tipo+'</b> — '+x.periodo+' <small style="color:#8a7364">· '+st+'</small></span>'+acao+'</div>';});
@@ -1518,7 +1518,9 @@ function renderGestaoPonto(){
  let h4='<div class="painel"><h3>🧾 Recibos da Contabilidade</h3><p style="font-size:13px;color:#8a7364">A contabilidade envia os recibos, o RH publica aqui no portal e envia ao Financeiro para pagamento.</p>';
  recs.forEach(function(r,i){const st=GP.recibos[i]||{};
   const txt=st.env?"✈️ Enviado ao Financeiro para pagamento":st.pub?"📌 Publicado no portal":"📥 Recebido da contabilidade";
-  h4+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1"><b>'+r.n+'</b> <small style="color:#8a7364">· '+txt+'</small></span>'+(st.env?'':'<button class="acao" onclick="gpRecibo('+i+',\'pub\')">Publicar recibo</button><button class="acao" onclick="gpRecibo('+i+',\'env\')">✈️ Enviar ao Financeiro</button>')+'</div>';});
+  const tagF=st.env?'<span class="tag verde">✅ Enviado ao Financeiro'+(st.quando?' — '+st.quando:'')+'</span>':'<span class="tag">⏳ Não enviado ao Financeiro</span>';
+  const acoes=st.env?'':(st.pub?'<span class="tag verde" style="cursor:pointer" onclick="gpRecibo('+i+',\'env\')">✈️ Enviar ao Financeiro</span>':'<span class="tag" style="cursor:pointer" onclick="gpRecibo('+i+',\'pub\')">Publicar recibo</span> <span class="tag verde" style="cursor:pointer" onclick="gpRecibo('+i+',\'env\')">✈️ Enviar ao Financeiro</span>');
+  h4+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1"><b>'+r.n+'</b> <small style="color:#8a7364">· '+txt+'</small></span>'+acoes+' '+tagF+'</div>';});
  (E.solicDetalhe||[]).filter(function(x){return x.tipo==="Férias"}).forEach(function(x){const mm=x.periodo.match(/(\d{2}\/\d{2})/);const aa=x.periodo.match(/(\d{4})/);const ini=mm&&aa?mm[1]+"/"+aa[1]:x.periodo;
   h4+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1"><b>🏖️ Recibo de férias — '+x.nome+'</b> <small style="color:#8a7364">· 📩 Enviado para ela automaticamente no dia <b>'+ini+'</b> — o dia em que ela sai de férias</small></span><span class="tag verde">Envio automático</span></div>';});
  h4+='</div>';rc.innerHTML=h4;
@@ -1573,7 +1575,7 @@ function renderSolicGestor(){
  equipe.forEach(function(x){const aprov=GP.solic[x.nome]==="aprovadoGestor";
   let acao='';
   if(aprov)acao='<span class="tag verde">✅ Aprovado por você — encaminhado ao superior/RH</span>';
-  else if(x.status==="Aguardando gestor")acao='<button class="acao" onclick="gpAprovarGestor(\''+x.nome+'\')">✔ Aprovar e encaminhar</button>';
+  else if(x.status==="Aguardando gestor")acao='<span class="tag verde" style="cursor:pointer" title="Clique para aprovar" onclick="gpAprovarGestor(\''+x.nome+'\')">✔ Aprovar e encaminhar</span>';
   else acao='<span style="font-size:12.5px;color:#8a7364">'+x.status+'</span>';
   h+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:160px"><b>'+x.nome+'</b></span><span style="flex:1;min-width:160px"><b>'+x.tipo+'</b> — '+x.periodo+'</span>'+acao+'</div>';});
  h+='</div>';box.innerHTML=h;box.style.display="";
