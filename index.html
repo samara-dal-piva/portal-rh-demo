@@ -1490,6 +1490,8 @@ function renderGestaoPonto(){
  recs.forEach(function(r,i){const st=GP.recibos[i]||{};
   const txt=st.env?"✈️ Enviado ao Financeiro para pagamento":st.pub?"📌 Publicado no portal":"📥 Recebido da contabilidade";
   h4+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1"><b>'+r.n+'</b><br><small style="color:#8a7364">'+txt+'</small></span>'+(st.env?'':'<button class="acao" onclick="gpRecibo('+i+',\'pub\')">Publicar recibo</button><button class="acao" onclick="gpRecibo('+i+',\'env\')">✈️ Enviar ao Financeiro</button>')+'</div>';});
+ (E.solicDetalhe||[]).filter(function(x){return x.tipo==="Férias"}).forEach(function(x){const mm=x.periodo.match(/(\d{2}\/\d{2})/);const aa=x.periodo.match(/(\d{4})/);const ini=mm&&aa?mm[1]+"/"+aa[1]:x.periodo;
+  h4+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1"><b>🏖️ Recibo de férias — '+x.nome+'</b><br><small style="color:#8a7364">📩 Enviado para ela automaticamente no dia <b>'+ini+'</b> — o dia em que ela sai de férias</small></span><span class="tag verde">Envio automático</span></div>';});
  h4+='</div>';rc.innerHTML=h4;
  const rs=document.getElementById("gpResumo");
  let h5='<div class="painel"><h3>⏰ Horas extras e faltas — resumo por setor</h3><table><thead><tr><th>Setor</th><th>Horas extras (mês)</th><th>Absenteísmo</th></tr></thead><tbody>';
