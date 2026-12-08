@@ -88,6 +88,11 @@ h2{font-size:26px;margin:10px 0 4px}
 .graficos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
 .grafico{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .grafico h3{margin-bottom:12px;font-size:17px}
+#graficosGerais{grid-template-columns:1fr 1fr;align-items:stretch}
+#graficosGerais>div{display:flex;flex-direction:column;padding:18px}
+#graficosGerais .donut-box{max-width:205px;height:205px}
+#graficosGerais .legenda{font-size:13px;gap:6px 12px}
+@media(max-width:760px){#graficosGerais{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 th,td{padding:11px 12px;text-align:left;font-size:14px;border-bottom:1px solid #eee}
 th{background:#f3e8d8}
@@ -367,7 +372,7 @@ canvas{max-width:100%!important}
 </div>
 <div class="grafico" id="grafCustoCard"><h3>💸 Custo por Área (R$ / Mês)</h3><canvas id="grafCusto"></canvas></div>
 <div class="grafico" id="grafHorasCard"><h3>⏰ Horas Extras e Absenteísmo por Setor</h3><canvas id="grafHoras"></canvas></div>
-<div class="grafico" id="grafRotCard" style="display:flex;flex-direction:column;justify-content:center"><h3>🔄 Rotatividade por Trimestre (%)</h3><div style="width:100%;max-width:560px;margin:0 auto"><canvas id="grafRot"></canvas></div></div>
+<div class="grafico" id="grafRotCard" style="display:flex;flex-direction:column;justify-content:flex-start"><h3>🔄 Rotatividade por Trimestre (%)</h3><div style="width:100%;max-width:560px;margin:0 auto"><canvas id="grafRot"></canvas></div></div>
 <div class="grafico"><h3>💰 Folha por Competência (R$ Mil)</h3><canvas id="grafFolha"></canvas></div>
 <div class="grafico"><h3>🎯 Funil de Contratação</h3><canvas id="grafFunil"></canvas></div>
 <div class="grafico"><h3>😊 Clima e Feedback</h3><div id="climaLinhas"></div><p id="climaResumo" style="font-size:14px;margin-top:10px;line-height:1.55"></p></div>
