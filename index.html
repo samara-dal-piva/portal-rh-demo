@@ -1002,7 +1002,7 @@ canvas{max-width:100%!important}
 <input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiSugestoes()"> <button type="button" class="acao" onclick="epiAbrirForm()">🦺 Lançar EPI</button><div id="epiFormCampos" style="display:none"><datalist id="epiFuncLista"></datalist>
 <input id="epiNome" placeholder="Selecione o EPI cadastrado..." list="epiCatalogoLista" autocomplete="off" oninput="epiPuxaCA()"><datalist id="epiCatalogoLista"></datalist><div id="epiSugestao" style="margin:2px 0 8px"></div><input id="epiCA" placeholder="Nº do CA"><input id="epiTam" placeholder="Tamanho"><input id="epiQtde" type="number" value="1" min="1" style="max-width:90px">
 <select id="epiMotivo"><option>Entrega</option><option>Troca</option><option>Devolução</option></select>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><button class="acao" onclick="epiAbrirFacial('entrega')">📸 Registrar com assinatura facial</button> <button type="button" class="acao" onclick="epiIncToggle()">➕ Incluir EPI obrigatório para o setor/função da pessoa</button> <button type="button" class="acao" onclick="epiNovoToggle()">➕ Cadastrar novo EPI ou novo CA</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div><div id="epiIncBox" style="display:none;margin-top:8px"><input id="epiIncNome" placeholder="Selecione o EPI cadastrado..." list="epiCatalogoLista" autocomplete="off" oninput="epiIncPuxaCA()"> <input id="epiIncCA" placeholder="CA"> <input id="epiIncQtde" type="number" value="1" min="1" style="max-width:70px"> <button class="acao" onclick="epiIncAdd()">✔ Incluir como obrigatório dela</button><div id="epiIncOk" style="margin-top:4px"></div></div><div id="epiNovoBox" style="display:none;margin-top:8px"><input id="epiNovoNome" placeholder="Nome do EPI (ex.: Botina de segurança nova)"> <input id="epiNovoCA" placeholder="Novo CA"> <button class="acao" onclick="epiCadastrarNovo()">✔ Cadastrar e usar</button><div id="epiNovoOk" style="margin-top:4px"></div></div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><button class="acao" onclick="epiAbrirFacial('entrega')">📸 Registrar com assinatura facial</button> <button type="button" class="acao" onclick="epiIncToggle()">➕ Incluir EPI obrigatório para o setor/função da pessoa</button> <button type="button" class="acao" onclick="epiNovoToggle()">➕ Cadastrar novo EPI ou novo CA</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div><div id="epiIncBox" style="display:none;margin-top:8px"><input id="epiIncNome" placeholder="Selecione o EPI cadastrado..." list="epiCatalogoLista2" autocomplete="off" oninput="epiIncPuxaCA()"><datalist id="epiCatalogoLista2"></datalist> <input id="epiIncCA" placeholder="CA"> <input id="epiIncQtde" type="number" value="1" min="1" style="max-width:70px"> <button class="acao" onclick="epiIncAdd()">✔ Incluir como obrigatório dela</button><div id="epiIncOk" style="margin-top:4px"></div></div><div id="epiNovoBox" style="display:none;margin-top:8px"><input id="epiNovoNome" placeholder="Nome do EPI (ex.: Botina de segurança nova)"> <input id="epiNovoCA" placeholder="Novo CA"> <button class="acao" onclick="epiCadastrarNovo()">✔ Cadastrar e usar</button><div id="epiNovoOk" style="margin-top:4px"></div></div></div></div>
 </section>
 
 <!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
@@ -1787,15 +1787,16 @@ function epiCADe(nome){const c=epiCatalogo().find(function(o){return o.epi.toLow
 function epiPuxaCA(){const ca=epiCADe(document.getElementById("epiNome").value);if(ca)document.getElementById("epiCA").value=ca;}
 function epiEscolhe(epi){document.getElementById("epiNome").value=epi;epiPuxaCA();}
 function epiSugestoes(){
- const dl=document.getElementById("epiCatalogoLista");const nome=(document.getElementById("epiFunc")||{}).value||"";const f=FUNC.find(function(y){return y.nome===nome.trim();});
- if(dl){const cat=epiCatalogo();const obr=f?epiObrigPara(f).map(function(o){return o.epi;}):[];const ordenado=cat.slice().sort(function(a,b){return (obr.includes(b.epi)?1:0)-(obr.includes(a.epi)?1:0);});dl.innerHTML=ordenado.map(function(o){return '<option value="'+o.epi+'">';}).join("");}
+ const nome=(document.getElementById("epiFunc")||{}).value||"";const f=FUNC.find(function(y){return y.nome===nome.trim();});
+ const dl=document.getElementById("epiCatalogoLista");
+ if(dl){const itens=f?epiObrigPara(f):epiCatalogo();dl.innerHTML=itens.map(function(o){return '<option value="'+o.epi+'">';}).join("");}
+ const dl2=document.getElementById("epiCatalogoLista2");
+ if(dl2)dl2.innerHTML=epiCatalogo().map(function(o){return '<option value="'+o.epi+'">';}).join("");
  const div=document.getElementById("epiSugestao");if(!div)return;
  if(!f){div.innerHTML="";return;}
  const obs=epiObrigPara(f);
- if(!obs.length){div.innerHTML='Sem EPIs obrigatórios cadastrados para '+f.area+' • '+f.cargo+'.';return;}
- div.innerHTML='🦺 <b>EPIs obrigatórios de '+f.nome+'</b> ('+f.area+' • '+f.cargo+') — toque para preencher:<div style="display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;margin-top:4px">'+obs.map(function(o){return '<button type="button" class="acao" style="white-space:nowrap;padding:5px 10px;font-size:13px" data-epi="'+o.epi+'" onclick="epiEscolhe(this.dataset.epi)">'+o.epi+' • '+o.ca+'</button>';}).join("")+'</div>';
+ div.innerHTML=obs.length?('🦺 EPIs de '+f.nome+': '+obs.map(function(o){return o.epi;}).join(' • ')+' — selecione no campo EPI, o CA vem automático.'):'Sem EPIs obrigatórios cadastrados para '+f.area+' • '+f.cargo+'.';
 }
-
 function epiRetirar(nome,epi){
  const inp=document.getElementById("epiFunc");if(inp)inp.value=nome;
  const cc=document.getElementById("epiFormCampos");if(cc)cc.style.display="";
