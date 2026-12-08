@@ -1430,6 +1430,7 @@ function cartaoDetalhe(i){
   case 1:{titulo="💰 Folha de pagamento por área";corpo=tabD(["Área","Salários","Horas extras","Férias","Imposto","Total"],E.custos.map(c=>{const sal=Math.round(c.valor*.70),he=Math.round(c.valor*.05),fer=Math.round(c.valor*.08),imp=c.valor-sal-he-fer;return '<tr><td>'+c.area+'</td><td>R$ '+sal+' mil</td><td>R$ '+he+' mil</td><td>R$ '+fer+' mil</td><td>R$ '+imp+' mil</td><td><b>R$ '+c.valor+' mil</b></td></tr>'}).join(""));mod="folha";moduloLabel="Folha de Pagamento";break;}
   default:{titulo="Detalhes";corpo='<p>Sem detalhes por aqui.</p>';}
  }
+ if(mod==="ponto"&&perfil!=="gestor"){mod="gestaoPonto";moduloLabel="Gestão Ponto";}
  p.innerHTML='<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">'+titulo+'</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+(mod?'<button class="acao" style="padding:8px 16px;font-size:13px" onclick="mostrar(\''+mod+'\')">Ir para o módulo: '+moduloLabel+' →</button>':'')+'<button class="acao" style="padding:8px 16px;font-size:13px" onclick="document.getElementById(\'cartaoDetalhe\').innerHTML=\'\';CARTAO_ABERTO=-1;">✕ Fechar</button></div></div><div style="margin-top:12px">'+corpo+'</div></div>';
  p.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -1453,8 +1454,9 @@ function montarParabens(){const nome=document.getElementById("parabFunc").value;
 function publicarParabens(){const nome=document.getElementById("parabFunc").value;const f=FUNC.find(function(x){return x.nome===nome});if(!f)return;const anos=anosDeCasa(f.adm);const txt=document.getElementById("parabTexto").value.trim();comNovos().unshift({tipo:"parabens",titulo:"🎉 "+nome+" completa "+anos+" anos de empresa!",texto:txt,local:f.area,data:"08/12/2026"});renderComunicados();const fb=document.getElementById("comFeedback");if(fb)fb.textContent="✅ Parabéns publicado no portal de "+nome.split(" ")[0]+", enviado no WhatsApp dele(a) e nos grupos oficiais da empresa (demo).";}
 const GP={atest:{},fila:[],solic:{},recibos:{}};
 function gpSetorDe(nome){const f=(FUNC||[]).find(function(x){return x.nome===nome});if(f)return f.area;const d=[].concat(EMP().heDetalhe||[],EMP().faltaDetalhe||[],EMP().atestDetalhe||[]).find(function(x){return x.nome===nome});return d?d.setor:"—";}
-function gpAceitarAtest(nome,setor){GP.atest[nome]=true;GP.fila.push({txt:"Atestado — "+nome+" ("+setor+")",ok:false});renderGestaoPonto();}
-function gpOkFinal(nome,tipo,periodo){GP.solic[nome]="lancado";GP.fila.push({txt:tipo+" — "+nome+" ("+periodo+")",ok:false});renderGestaoPonto();}
+function gpFilaAdd(txt){const item={txt:txt,ok:false};GP.fila.push(item);renderGestaoPonto();setTimeout(function(){item.ok=true;renderGestaoPonto();},1400);}
+function gpAceitarAtest(nome,setor){GP.atest[nome]=true;gpFilaAdd("Atestado — "+nome+" ("+setor+")");}
+function gpOkFinal(nome,tipo,periodo){GP.solic[nome]="lancado";gpFilaAdd(tipo+" — "+nome+" ("+periodo+")");}
 function gpAjustado(i){GP.fila[i].ok=true;renderGestaoPonto();}
 function gpRecibo(i,acao){const r=GP.recibos[i]||{};if(acao==="pub")r.pub=true;if(acao==="env"){r.pub=true;r.env=true;}GP.recibos[i]=r;renderGestaoPonto();}
 function gpAprovarGestor(nome){GP.solic[nome]="aprovadoGestor";renderSolicGestor();}
@@ -1468,9 +1470,9 @@ function renderGestaoPonto(){
   h+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:170px"><b>'+x.nome+'</b><br><small style="color:#8a7364">'+x.funcao+'</small></span><span style="flex:1;min-width:180px">'+x.motivo+' — <b>'+x.horas+'h</b></span>'+(aceito?'<span class="tag verde">✅ Aceito — na fila do Secullum</span>':'<button class="acao" onclick="gpAceitarAtest(\''+x.nome+'\',\''+x.setor+'\')">✔ Aceitar atestado</button>')+'</div>';});
  h+='</div>';at.innerHTML=h;
  const fl=document.getElementById("gpFila");
- let h2='<div class="painel"><h3>🔄 Fila de ajustes — Secullum</h3>';
- if(!GP.fila.length)h2+='<p style="font-size:13.5px;color:#8a7364">Nenhum ajuste pendente. Aceite um atestado ou dê o ok final numa folga/férias para entrar aqui.</p>';
- GP.fila.forEach(function(f,i){h2+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1">'+f.txt+'</span>'+(f.ok?'<span class="tag verde">✔ Ajustado no Secullum</span>':'<button class="acao" onclick="gpAjustado('+i+')">Marcar como ajustado no Secullum</button>')+'</div>';});
+ let h2='<div class="painel"><h3>🔄 Ajustes no Secullum — automáticos</h3><p style="font-size:13px;color:#8a7364">O sistema ajusta sozinho no Secullum tudo que é aceito/concluído aqui — sem marcar um por um.</p>';
+ if(!GP.fila.length)h2+='<p style="font-size:13.5px;color:#8a7364">Nenhum ajuste feito ainda. Aceite um atestado ou dê o ok final numa folga/férias que o ajuste acontece aqui, automaticamente.</p>';
+ GP.fila.forEach(function(f,i){h2+='<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1">'+f.txt+'</span>'+(f.ok?'<span class="tag verde">✅ Ajustado no Secullum — automático</span>':'<span style="font-size:12.5px;color:#8a7364">🔄 Ajustando no Secullum automaticamente...</span>')+'</div>';});
  h2+='</div>';fl.innerHTML=h2;
  const so=document.getElementById("gpSolic");
  let h3='<div class="painel"><h3>📅 Folgas e férias — depois de todas as autorizações</h3><p style="font-size:13px;color:#8a7364">Fluxo: colaborador → gestor → superior/diretor → <b>RH (ok final)</b>. Pedidos vindos da <b>Direção</b> chegam direto ao RH, sem passar pelo gestor. O RH só lança no ponto o que já passou por todas as etapas.</p>';
@@ -1675,7 +1677,7 @@ const ehFunc=perfil==="funcionario";const ehPJ=perfil==="pj";
 // colaborador: sem seletores no topo — login automático, empresa e perfil já definidos
 const perfilBox=document.querySelector(".perfil");if(perfilBox)perfilBox.style.display=(ehFunc||ehPJ||perfil==="rh")?"none":"";
 // menu: colaborador só vê os botões do próprio perfil
-document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="pj"&&!ALVO_PJ.includes(alvo))esconder=true;if(perfil!=="pj"&&["meuPainelPJ","pjNotas","pjPagamento","pjDocumentos"].includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;}if(perfil==="pj"&&/abrirPrimeiroAcesso|irDocumentos/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="rh"&&/abrirPrimeiroAcesso/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
+document.querySelectorAll("nav button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);const txt=b.textContent||"";let esconder=false;if(m){const alvo=m[1];if(perfil==="funcionario"&&!ALVO_FUNC.includes(alvo))esconder=true;if(perfil==="pj"&&!ALVO_PJ.includes(alvo))esconder=true;if(perfil!=="pj"&&["meuPainelPJ","pjNotas","pjPagamento","pjDocumentos"].includes(alvo))esconder=true;if(perfil==="gestor"&&BLOQ_GESTOR.includes(alvo))esconder=true;if(perfil==="rh"&&BLOQ_RH.includes(alvo))esconder=true;if(alvo==="ponto"&&perfil!=="funcionario")esconder=true;}if(perfil==="pj"&&/abrirPrimeiroAcesso|irDocumentos/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="rh"&&/abrirPrimeiroAcesso/.test(b.getAttribute("onclick")||""))esconder=true;if(perfil==="funcionario"&&ROTULO_OCULTO_FUNC.some(r=>txt.includes(r)))esconder=true;b.style.display=esconder?"none":"";});
 // grupo do menu sem nenhum botão visível some também (ex.: RH vazio para o colaborador)
 document.querySelectorAll("nav .menu-grupo").forEach(g=>{let el=g.nextElementSibling,temVisivel=false;while(el&&!el.classList.contains("menu-grupo")){if(el.tagName==="BUTTON"&&el.style.display!=="none")temVisivel=true;el=el.nextElementSibling;}g.style.display=temVisivel?"":"none";});
 // título da tela de perfil: colaborador vê "Meus Dados"; RH/Admin veem "Funcionários"
