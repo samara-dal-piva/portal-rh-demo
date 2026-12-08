@@ -1521,7 +1521,7 @@ function renderGestaoPonto(){
  const recs=[{n:"Holerites — competência nov/2026"},{n:"Guia FGTS — nov/2026"},{n:"Guia INSS — nov/2026"},{n:"DARF IRRF — nov/2026"}];
  let h4='<div class="painel"><h3>🧾 Recibos da Contabilidade</h3><p style="font-size:13px;color:#8a7364">A contabilidade envia os recibos, o RH publica aqui no portal e envia ao Financeiro para pagamento.</p>';
  recs.forEach(function(r,i){const st=GP.recibos[i]||{};
-  const txt=st.env?"":st.pub?"📌 Publicado no portal"+(st.arq?" · 📎 "+st.arq:""):"📥 Recebido da contabilidade";
+  const txt=st.pub?"📌 Publicado no portal"+(st.arq?" · 📎 "+st.arq:""):st.env?"":"📥 Recebido da contabilidade";
   const tagF=st.env?'<span class="tag verde">✅ Enviado ao Financeiro'+(st.quando?' — '+st.quando:'')+'</span>':'<span class="tag">⏳ Não enviado ao Financeiro</span>';
   const acoes=st.env?'':(st.pub?'<span class="tag verde" style="cursor:pointer" onclick="gpRecibo('+i+',\'env\')">✈️ Enviar ao Financeiro</span>':'<span class="tag rosa" style="cursor:pointer" onclick="gpPublicar('+i+')">📌 Publicar recibo</span> <span class="tag verde" style="cursor:pointer" onclick="gpRecibo('+i+',\'env\')">✈️ Enviar ao Financeiro</span>');
   h4+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="flex:1"><b>'+r.n+'</b> <small style="color:#8a7364">'+(txt?' · '+txt:'')+'</small></span>'+acoes+' '+tagF+'</div>';});
