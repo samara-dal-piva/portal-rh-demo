@@ -293,7 +293,6 @@ canvas{max-width:100%!important}
 <button onclick="mostrar('trilha',this)">🛤️ Trilha de Treinamentos</button>
 <button onclick="mostrar('tempo',this)">🏅 Tempo de Empresa</button>
 <button onclick="mostrar('aniversariantes',this)">🎂 Aniversariantes</button>
-<button onclick="mostrar('solic-rh',this)">📨 Solicitações ao RH</button>
 <button onclick="mostrar('desligamentos',this)">🚪 Desligamentos</button>
 <button onclick="mostrar('entrevista',this)">🎤 Desligamentos/Saída</button>
 <button onclick="mostrar('consultoria',this)">🤝 Consultoria</button>
@@ -906,6 +905,15 @@ canvas{max-width:100%!important}
 <button class="acao" onclick="alert('Demo: solicitação enviada ao coordenador. Fluxo: Coordenador → Gerente/Diretor → RH.')">Enviar solicitação</button></div>
 </div>
 <table><thead><tr><th>Tipo</th><th>Quem</th><th>Status</th></tr></thead><tbody id="tabSolic"></tbody></table>
+<div id="solicRhBloco">
+
+<h3 style="margin-top:20px">📨 Solicitações ao RH — do coordenador/gerente para o RH</h3><p class="sub">O coordenador ou gerente pede, o RH decide no final. Fluxo: Coordenador/Gestor → RH (ok final).</p>
+<div class="painel"><h3>Nova Solicitação ao RH (Demo)</h3>
+<select id="srTipo"><option>Alteração de cargo</option><option>Alteração de salário</option><option>Transferência de área</option><option>Advertência</option><option>Desligamento</option><option>Outro</option></select>
+<input placeholder="Funcionário envolvido"><textarea rows="2" placeholder="Motivo..."></textarea>
+<button class="acao" onclick="alert('Demo: solicitação enviada ao RH. O RH dará o ok final.')">Enviar ao RH</button></div>
+<table><thead><tr><th>Tipo</th><th>Funcionário</th><th>Solicitante</th><th>Status</th></tr></thead><tbody id="tabSolicRh"></tbody></table>
+</div>
 </section>
 
 <!-- CONSULTORIA -->
@@ -952,15 +960,7 @@ canvas{max-width:100%!important}
 <div id="listaFaleRh" style="margin-top:12px"></div></div>
 </section>
 
-<!-- SOLICITAÇÕES AO RH -->
-<section id="solic-rh">
-<h2>📨 Solicitações do Coordenador / Gerente para o RH</h2><p class="sub">O coordenador ou gerente pede, o RH decide no final. Fluxo: Coordenador/Gestor → RH (ok final).</p>
-<div class="painel"><h3>Nova Solicitação ao RH (Demo)</h3>
-<select id="srTipo"><option>Alteração de cargo</option><option>Alteração de salário</option><option>Transferência de área</option><option>Advertência</option><option>Desligamento</option><option>Outro</option></select>
-<input placeholder="Funcionário envolvido"><textarea rows="2" placeholder="Motivo..."></textarea>
-<button class="acao" onclick="alert('Demo: solicitação enviada ao RH. O RH dará o ok final.')">Enviar ao RH</button></div>
-<table><thead><tr><th>Tipo</th><th>Funcionário</th><th>Solicitante</th><th>Status</th></tr></thead><tbody id="tabSolicRh"></tbody></table>
-</section>
+
 
 <!-- ABERTURA DE VAGAS -->
 <section id="vagas">
@@ -1463,10 +1463,10 @@ function cartaoDetalhe(i){
   case 7:{titulo="🎓 Treinamentos — pendências e destaques";corpo='<h4 style="margin:4px 0 8px">⏳ Quem falta fazer treinamentos obrigatórios</h4>'+tabD(["Colaborador","Treinamento","Prazo"],(E.treinPend||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td>'+x.treinamento+'</td><td>'+x.prazo+'</td></tr>').join(""))+'<h4 style="margin:14px 0 8px">🏆 Quem mais fez treinamentos</h4>'+tabD(["Colaborador","Função","Concluídos"],(E.treinTop||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td>'+cargoDe(x.nome)+'</td><td><b>'+x.qtd+'</b></td></tr>').join(""));mod="treinamentos";moduloLabel="Treinamentos";break;}
   case 19:{titulo="🛤️ Trilha de treinamentos";corpo=tabD(["Treinamento","Tipo","Status"],(E.treinamentos||[]).map(t=>'<tr><td>'+t.nome+'</td><td>'+t.tipo+'</td><td>'+t.status+'</td></tr>').join(""))+'<h4 style="margin:14px 0 8px">🏆 Quem mais fez</h4>'+tabD(["Colaborador","Concluídos"],(E.treinTop||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td><b>'+x.qtd+'</b></td></tr>').join(""));mod="trilha";moduloLabel="Trilha de treinamentos";break;}
   case 8:{titulo="✍️ Assinaturas pendentes — quem e há quantos dias";corpo=tabD(["Quem","Documento","Esperando há"],(E.assinPend||[]).map(x=>'<tr><td><b>'+x.quem+'</b></td><td>'+x.doc+'</td><td>'+(x.dias>=7?'<span class="tag rosa">'+x.dias+' dias</span>':x.dias+' dias')+'</td></tr>').join(""));mod="assinaturas";moduloLabel="Assinaturas e Documentos";break;}
-  case 9:{titulo="📅 Solicitações dos colaboradores";corpo=tabD(["Colaborador","Tipo","Período","Status"],(E.solicDetalhe||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td>'+x.tipo+'</td><td>'+x.periodo+'</td><td>'+x.status+'</td></tr>').join(""));mod="solicitacoes";moduloLabel="Solicitações";break;}
+  case 9:{titulo="📅 Solicitações";corpo=tabD(["Colaborador","Tipo","Período","Status"],(E.solicDetalhe||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td>'+x.tipo+'</td><td>'+x.periodo+'</td><td>'+x.status+'</td></tr>').join(""))+'<h4 style="margin:14px 0 6px">📨 Solicitações ao RH (do coordenador/gerente)</h4>'+tabD(["Tipo","Colaborador","Solicitante","Status"],SOLIC_RH.map(x=>'<tr><td>'+x.tipo+'</td>'+celFoto(x.func)+'<td>'+x.solic+'</td><td>'+x.status+'</td></tr>').join(""));mod="solicitacoes";moduloLabel="Solicitações";break;}
   case 10:{titulo="🚪 Desligamentos";corpo=tabD(["Colaborador","Função","Saída","Status"],DESL_ORD.map(x=>'<tr>'+celFoto(x.nome)+'<td>'+(x.cargo||"—")+'</td><td>'+x.data+'</td><td>'+x.status+'</td></tr>').join(""));mod="desligamentos";moduloLabel="Desligamentos";break;}
   case 11:{titulo="🎤 Entrevistas de desligamento pendentes";const pd=DESL_ORD.filter(x=>x.status!=="Concluído");corpo=pd.length?tabD(["Colaborador","Saída","Status"],pd.map(x=>'<tr>'+celFoto(x.nome)+'<td>'+x.data+'</td><td>'+x.status+'</td></tr>').join("")):'<p>Nenhuma entrevista pendente.</p>';mod="entrevista";moduloLabel="Entrevistas";break;}
-  case 12:{titulo="📨 Solicitações ao RH";corpo=tabD(["Tipo","Colaborador","Solicitante","Status"],SOLIC_RH.map(x=>'<tr><td>'+x.tipo+'</td>'+celFoto(x.func)+'<td>'+x.solic+'</td><td>'+x.status+'</td></tr>').join(""));mod="solic-rh";moduloLabel="Solicitações";break;}
+  case 12:{titulo="📨 Solicitações ao RH";corpo=tabD(["Tipo","Colaborador","Solicitante","Status"],SOLIC_RH.map(x=>'<tr><td>'+x.tipo+'</td>'+celFoto(x.func)+'<td>'+x.solic+'</td><td>'+x.status+'</td></tr>').join(""));mod="solicitacoes";moduloLabel="Solicitações";break;}
   case 13:{titulo="📢 Abertura de vagas";corpo=tabD(["Vaga","Área","Vagas","Faixa salarial","Status"],VAGAS.map(v=>'<tr><td><b>'+v.vaga+'</b></td><td>'+v.area+'</td><td>'+v.qtd+'</td><td>'+v.sal+'</td><td>'+v.status+'</td></tr>').join(""));mod="vagas";moduloLabel="Recrutamento";break;}
   case 14:{titulo="📄 Currículos cadastrados";corpo=tabD(["Candidato","Cargo pretendido","Área"],CURRICULOS.map(c=>'<tr>'+celFoto(c.nome)+'<td>'+c.cargo+'</td><td>'+c.area+'</td></tr>').join(""));mod="curriculos";moduloLabel="Recrutamento";break;}
   case 15:{titulo="🎂 Aniversariantes de dezembro";corpo=tabD(["Dia","Colaborador","Área"],ANIV.map(a=>'<tr><td>'+a.dia+'</td>'+celFoto(a.nome)+'<td>'+a.area+'</td></tr>').join(""));mod="comunicados";moduloLabel="Comunicados";break;}
@@ -1952,7 +1952,7 @@ function baixarTermoRescisao(){const e=EMP().eu,emp=EMP().nome,nome=e.nome;const
 
 function validarTermoRescisao(){TERMO_RESCISAO.validado=true;TERMO_RESCISAO.enviado=true;render();mostrar("entrevista");alert("Demo: termo de rescisão validado pelo RH. Pagamento liberado no portal.");}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
-function mostrar(id,btn){if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
+function mostrar(id,btn){if(id==="solic-rh")id="solicitacoes";if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
 if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(perfil==="pj"&&id==="painel")id="meuPainelPJ";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(id==="meuPainelPJ"&&perfil!=="pj")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
 document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||perfil==="pj"||perfil==="rh"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
@@ -2176,7 +2176,7 @@ if(ehGestor){cartoes.length=0;cartoes.push(
 {emoji:"📉",t:"Absenteísmo da equipe",n:"3,1%",d:"Média de Operações",c:"#b09a7a",m:"ponto"},
 {emoji:"🔄",t:"Rotatividade da equipe",n:"1,2%",d:"No trimestre",c:"#8fa98a",m:"funcionarios"},
 {emoji:"🚪",t:"Desligamentos da equipe",n:"1",d:"Em andamento",c:"#b5654a",m:"desligamentos"},
-{emoji:"📨",t:"Solicitações ao RH",n:"2",d:"Feitas por você",c:"#b09a7a",m:"solic-rh"},
+{emoji:"📨",t:"Solicitações ao RH",n:"2",d:"Feitas por você",c:"#b09a7a",m:"solicitacoes"},
 {emoji:"📢",t:"Vagas da minha área",n:"1",d:"Operador de Produção",c:"#d9a679",m:"vagas"},
 {emoji:"🦺",t:"EPIs da equipe",n:"6",d:"2 alertas",c:"#8fa98a",m:"epi"},
 {emoji:"🏥",t:"ASOs da equipe",n:"Em dia",d:"Vencimentos controlados",c:"#c98f7a",m:"aso"},
@@ -2184,7 +2184,7 @@ if(ehGestor){cartoes.length=0;cartoes.push(
 {emoji:"💬",t:"Feedback da equipe",n:"8,1 / 10",d:"Clima de Operações",c:"#c98f7a",m:"feedback"},
 {emoji:"🎂",t:"Aniversariantes da equipe",n:"3",d:"Em dezembro",c:"#c98f7a",m:"aniversariantes"});}
 if(ehGestor){const eqC=EMP().equipe;cartoes[0].n=eqC.total;cartoes[1].n=eqC.he;cartoes[2].n=eqC.abs;cartoes[3].n=eqC.rot;cartoes[4].n=eqC.desl;cartoes[6].n=VAGAS.filter(v=>v.area===SETOR_GESTOR()).length;cartoes[7].n=EPI.filter(e=>e.area===SETOR_GESTOR()).length;cartoes[10].n=eqC.clima;cartoes[11].n=ANIV.filter(a=>a.area===SETOR_GESTOR()).length;}
-if(!ehFunc&&!ehGestor){const E2=EMP();cartoes[0].n=E2.total;cartoes[0].d=E2.total+" ativos • 200 é o limite do plano";cartoes[1].n="R$ "+Math.round(E2.folha/1000)+" mil";cartoes[2].n=E2.horas.reduce((a,b)=>a+b.he,0)+"h";cartoes[2].d="Mês vigente • Ano: "+(E2.heDetalhe||[]).reduce((a,b)=>a+b.ano,0).toLocaleString("pt-BR")+"h • maior em "+E2.horas.reduce((a,b)=>b.he>a.he?b:a).setor;cartoes[3].n=(E2.horas.reduce((a,b)=>a+b.abs,0)/E2.horas.length).toFixed(1).replace(".",",")+"%";cartoes[4].n=E2.rot[3].toString().replace(".",",")+"%";cartoes[6].n=E2.feedbacks;cartoes[6].d="Clima geral "+E2.climaGeral;cartoes[7].n=E2.treinamentos.length;cartoes[9].n=SOLIC_RH.length;cartoes[10].n=DESL.length;cartoes[12].n=SOLIC_RH.length;cartoes[13].n=VAGAS.length;cartoes[14].n=CURRICULOS.length;cartoes[15].n=ANIV.length;cartoes[16].n=TEMPO.filter(x=>x.anos>=5).length;cartoes[17].n=EPI.length;cartoes[19].n=TRILHAS.length+" trilhas";
+if(!ehFunc&&!ehGestor){const E2=EMP();cartoes[0].n=E2.total;cartoes[0].d=E2.total+" ativos • 200 é o limite do plano";cartoes[1].n="R$ "+Math.round(E2.folha/1000)+" mil";cartoes[2].n=E2.horas.reduce((a,b)=>a+b.he,0)+"h";cartoes[2].d="Mês vigente • Ano: "+(E2.heDetalhe||[]).reduce((a,b)=>a+b.ano,0).toLocaleString("pt-BR")+"h • maior em "+E2.horas.reduce((a,b)=>b.he>a.he?b:a).setor;cartoes[3].n=(E2.horas.reduce((a,b)=>a+b.abs,0)/E2.horas.length).toFixed(1).replace(".",",")+"%";cartoes[4].n=E2.rot[3].toString().replace(".",",")+"%";cartoes[6].n=E2.feedbacks;cartoes[6].d="Clima geral "+E2.climaGeral;cartoes[7].n=E2.treinamentos.length;cartoes[9].n=(E2.solicDetalhe||[]).length+SOLIC_RH.length;cartoes[10].n=DESL.length;cartoes[12].n=SOLIC_RH.length;cartoes[13].n=VAGAS.length;cartoes[14].n=CURRICULOS.length;cartoes[15].n=ANIV.length;cartoes[16].n=TEMPO.filter(x=>x.anos>=5).length;cartoes[17].n=EPI.length;cartoes[19].n=TRILHAS.length+" trilhas";
 const AD=ALERTAS_DEMO[empresa];
 cartoes[20].n=E2.horas.reduce((a,b)=>a+Math.round(b.he*.35),0)+"h";cartoes[20].d="Mês vigente • Ano: "+(E2.faltaDetalhe||[]).reduce((a,b)=>a+b.ano,0).toLocaleString("pt-BR")+"h • maior em "+E2.horas.reduce((a,b)=>b.he>a.he?b:a).setor;
 cartoes[21].n=AD.atestMes;const ATD=E2.atestDetalhe||[];const pend=ATD.filter(function(x){return !GP.atest[x.nome]}).length;const scid=ATD.filter(function(x){return (x.motivo||"").indexOf("CID")<0}).length;cartoes[21].d="Mês vigente • Ano: "+ATD.reduce((a,b)=>a+b.ano,0).toLocaleString("pt-BR")+"h • Hoje: "+AD.atestHoje+(pend?'<br><span style="color:#b5654a;font-weight:800">⚠️ '+pend+' aguardando aceite</span>':"")+(scid?'<br><span style="color:#b5654a;font-weight:800">⚠️ '+scid+' sem CID</span>':"");
@@ -2192,7 +2192,7 @@ cartoes[22].n=AD.expN+" vencendo";cartoes[22].d=AD.expD;
 cartoes[23].n=Math.min(2,ANIV.length);cartoes[23].d=ANIV.slice(0,2).map(a=>a.nome+" ("+a.dia+")").join(" • ");
 cartoes[24].n=AD.tempoN;cartoes[24].d=AD.tempoD;
 cartoes[8].d=AD.assinD;
-cartoes[9].d=AD.solicD;
+cartoes[9].d=AD.solicD+" • 📨 Ao RH: "+(SOLIC_RH.filter(x=>x.status.indexOf("Pendente")===0).map(x=>x.tipo+" — "+x.func).join(" • ")||SOLIC_RH.slice(0,2).map(x=>x.tipo+" — "+x.func).join(" • "));
 cartoes[10].d=DESL.slice(0,3).map(x=>x.nome+" ("+x.status+")").join(" • ");
 cartoes[11].d=DESL.filter(x=>x.status!=="Concluído").map(x=>x.nome).join(" • ")||"Nenhuma pendente";
 cartoes[12].d=SOLIC_RH.filter(x=>x.status.indexOf("Pendente")===0).map(x=>x.tipo+" — "+x.func).join(" • ")||SOLIC_RH.slice(0,2).map(x=>x.tipo+" — "+x.func).join(" • ");
@@ -2202,7 +2202,7 @@ const asoVenc=ASO.filter(a=>a.status==="A vencer"),asoVencidos=ASO.filter(a=>a.s
 cartoes[18].n=asoVenc.length+" a vencer";cartoes[18].d=asoVenc.map(a=>a.func+" ("+a.validade.slice(0,5)+")").join(" • ")+(asoVencidos.length?" • "+asoVencidos.length+" vencido(s)":"");
 if(E2.contratos&&E2.contratos.length){cartoes[5].n=E2.contratos.length+" ativos";const pv=E2.contratos.filter(c=>c.status.indexOf("Vence")===0);cartoes[5].d=pv.length?("Vencendo: "+pv.map(c=>c.prest+" ("+c.venc+")").join(" • ")):"Nenhum vencendo agora";}}
 cartoes.forEach(c=>{if(Array.isArray(c.n))c.n=c.n.length;else if(c.n&&typeof c.n==="object")c.n="—";});
-const EXCL_RH=[0,1,6,10,11,15,16,19];let listaCartoes=(!ehFunc&&!ehGestor)?cartoes.map((c,i)=>({c:c,i:i})).filter(p=>p.i!==3&&p.i!==4&&(perfil!=="rh"||!EXCL_RH.includes(p.i))):cartoes.map((c,i)=>({c:c,i:i}));if(perfil==="rh"){const ORDEM_RH=[2,20,21,22,8,18,17,9,12,14,13,7,23,24,5];listaCartoes.sort((a,b)=>{const x=ORDEM_RH.indexOf(a.i),y=ORDEM_RH.indexOf(b.i);return (x<0?99:x)-(y<0?99:y);});}document.getElementById("cartoes").innerHTML=listaCartoes.map(p=>{const c=p.c;return `<div class="cartao" style="border-top-color:${c.c}" onclick="cartaoClique(${p.i},'${c.m}')"><div class="emoji">${c.emoji}</div><h3>${c.t}</h3><div class="numero" style="color:${c.c}">${c.n}</div><p>${c.d}</p>${(perfil==="rh"||perfil==="admin"||perfil==="direcao")?'<p style="font-size:11px;color:#b09a83;margin-top:2px">'+(p.i===21?"⏱️ Clique para ir à Gestão Ponto":"🔎 Clique para ver detalhes")+'</p>':''}</div>`;}).join("");
+const EXCL_RH=[0,1,6,10,11,15,16,19];let listaCartoes=(!ehFunc&&!ehGestor)?cartoes.map((c,i)=>({c:c,i:i})).filter(p=>p.i!==3&&p.i!==4&&p.i!==12&&(perfil!=="rh"||!EXCL_RH.includes(p.i))):cartoes.map((c,i)=>({c:c,i:i}));if(perfil==="rh"){const ORDEM_RH=[2,20,21,22,8,18,17,9,14,13,7,23,24,5];listaCartoes.sort((a,b)=>{const x=ORDEM_RH.indexOf(a.i),y=ORDEM_RH.indexOf(b.i);return (x<0?99:x)-(y<0?99:y);});}document.getElementById("cartoes").innerHTML=listaCartoes.map(p=>{const c=p.c;return `<div class="cartao" style="border-top-color:${c.c}" onclick="cartaoClique(${p.i},'${c.m}')"><div class="emoji">${c.emoji}</div><h3>${c.t}</h3><div class="numero" style="color:${c.c}">${c.n}</div><p>${c.d}</p>${(perfil==="rh"||perfil==="admin"||perfil==="direcao")?'<p style="font-size:11px;color:#b09a83;margin-top:2px">'+(p.i===21?"⏱️ Clique para ir à Gestão Ponto":"🔎 Clique para ver detalhes")+'</p>':''}</div>`;}).join("");
 // funcionários filtrados
 let lista=FUNC;
 if(perfil==="gestor")lista=FUNC.filter(f=>f.equipe===SETOR_GESTOR());
@@ -2318,6 +2318,7 @@ const gestaoEPI=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
 const pe136=document.getElementById("epiEntrega");if(pe136)pe136.style.display=(gestaoEPI||perfil==="almox")?"":"none";
 const bf136=document.getElementById("epiBuscaFicha");if(bf136)bf136.style.display=gestaoEPI?"":"none";
 const nw149=document.getElementById("epiNovoWrap");if(nw149)nw149.style.display=(perfil==="almox")?"":"none";
+const srb151=document.getElementById("solicRhBloco");if(srb151)srb151.style.display=(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor")?"":"none";
 renderEpiMatriz();
 if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL){const pa=epiPendentesAlmox();g136.innerHTML=epiBannerAlmox()}mostrar('epi');}
 }
