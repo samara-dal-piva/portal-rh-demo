@@ -112,7 +112,7 @@ h2{font-size:26px;margin:10px 0 4px}
 #grafRotCard #rotLinhas{flex:1;margin-top:0;justify-content:center}
 #rotLinhas,#climaLinhas,#heSetorCorpo,#faltaSetorCorpo,#atestSetorCorpo{display:flex;flex-direction:column;justify-content:center;gap:2px;flex:1}
 #cardCustos .donut-wrap{flex:1;align-items:center}
-#graficosGerais #grafFolha,#graficosGerais #grafFunil,#graficosGerais #grafSexo,#graficosGerais #grafEscol,#graficosGerais #grafIdade{max-height:200px}
+#graficosGerais #grafFolha,#graficosGerais #grafFunil,#graficosGerais #grafSexo,#graficosGerais #grafEscol,#graficosGerais #grafIdade,#graficosGerais #grafPizzaTrein,#graficosGerais #grafPizzaVisitas{max-height:200px}
 #assinGestao td.acoesAssin{min-width:205px}
 #assinGestao td.acoesAssin .acao{display:block;width:100%;margin:0 0 6px;box-sizing:border-box}
 #assinGestao td.acoesAssin .acao:last-child{margin-bottom:0}
@@ -408,7 +408,8 @@ canvas{max-width:100%!important}
 <div class="grafico"><h3>🎂 Colaboradores por Faixa Etária</h3><canvas id="grafIdade"></canvas></div>
 <div class="grafico"><h3>🎓 Escolaridade dos Colaboradores</h3><canvas id="grafEscol"></canvas></div>
 <div class="grafico"><h3>🎯 Funil de Contratação</h3><canvas id="grafFunil"></canvas></div> <div class="grafico"><h3>💰 Folha por Competência (R$ Mil)</h3><canvas id="grafFolha"></canvas></div>
-<div class="grafico" id="grafTreinHorasCard"><h3>⏱️ Horas de Treinamento e Visitas por Setor</h3><div id="grafHorasSetor"></div></div>
+<div class="grafico" id="grafPizzaTreinCard"><h3>🎓 Horas de Treinamento por Setor</h3><canvas id="grafPizzaTrein"></canvas><p id="pizzaTreinLegenda" style="text-align:center;font-size:12.5px;margin:6px 0 0"></p></div>
+<div class="grafico" id="grafPizzaVisitasCard"><h3>🔧 Horas de Visitas por Setor</h3><canvas id="grafPizzaVisitas"></canvas><p id="pizzaVisitasLegenda" style="text-align:center;font-size:12.5px;margin:6px 0 0"></p></div>
 
 </div>
 <div class="painel" id="painelVencimentos"><h3>📌 Vencimentos e Férias Próximos</h3>
@@ -2098,10 +2099,10 @@ const pos=ab.reduce(function(a,v){return a+(v.qtd||1);},0);
 const dias=ab.map(function(v){return parseInt(vagaDiasAbertos(v),10);}).filter(function(n){return !isNaN(n);});
 const media=dias.length?Math.round(dias.reduce(function(a,b){return a+b;},0)/dias.length):0;
 const porSetor={};ab.forEach(function(v){porSetor[v.area]=(porSetor[v.area]||0)+(v.qtd||1);});
-const mini=function(t,v){return '<div style="background:#ffffff;border:1px solid #f0e2cc;border-radius:12px;padding:12px;text-align:center"><div style="font-size:13px;color:#8a5a44">'+t+'</div><div style="font-size:20px;font-weight:800;margin-top:2px">'+v+'</div></div>';};
-let h='<b>📊 Totais das vagas</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px">';
+const mini=function(t,v){return '<div style="background:#ffffff;border:1px solid #f0e2cc;border-radius:12px;padding:12px;text-align:center"><div style="font-size:13px;color:#8a5a44;font-weight:700">'+t+'</div><div style="font-size:20px;margin-top:2px">'+v+'</div></div>';};
+let h='<b>📊 Totais das vagas</b><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px">';
 h+=mini("🔓 Vagas em aberto",ab.length);
-h+=mini("👥 Posições",pos);
+
 Object.keys(porSetor).sort().forEach(function(a){h+=mini("🏢 "+a,porSetor[a]);});
 const abMes=VAGAS.filter(function(v){return (v.aberta||"").indexOf("/12/2026")>=0;}).length;const abAno=VAGAS.filter(function(v){return (v.aberta||"").indexOf("/2026")>=0;}).length;const feMes=VAGAS.filter(function(v){return (v.fechou||"").indexOf("/12/2026")>=0;}).length;const feAno=VAGAS.filter(function(v){return (v.fechou||"").indexOf("/2026")>=0;}).length;h+=mini("⏱️ Média de dias em aberto",media+" dias");h+=mini("📂 Vagas abertas no mês",abMes);h+=mini("📂 Vagas abertas no ano",abAno);h+=mini("📁 Vagas fechadas no mês",feMes);h+=mini("📁 Vagas fechadas no ano",feAno);
 return h+'</div>';
@@ -2414,14 +2415,13 @@ return h;}
 let TREIN_CATALOGO_ABERTO=false;
 function treinCatalogoToggle(){TREIN_CATALOGO_ABERTO=!TREIN_CATALOGO_ABERTO;renderTreinGestao();const e=document.getElementById("treinPainelCatalogo");if(e)e.scrollIntoView({block:"start"});}
 function horasVisitasCalc(){let mes=0,ano=0;(VISITAS_TEC[empresa]||[]).forEach(function(v){if(v.status!=="Realizada")return;const m=/^(\d+)h(?:(\d+))?/.exec(v.horas||"");if(!m)return;const min=(+m[1])*60+(m[2]?+m[2]:0);ano+=min;if(v.data.indexOf("/12/2026")>=0)mes+=min;});const f=function(min){const h=Math.floor(min/60),r=min%60;return r?h+"h"+String(r).padStart(2,"0"):h+"h";};return{mes:f(mes),ano:f(ano)};}
-function renderGrafHoras(){const el=document.getElementById("grafHorasSetor");if(!el)return;const hs=EMP().treinHorasSetor||[];const mx=Math.max.apply(null,hs.map(function(s){return s.horas;}).concat([1]));let h=hs.map(function(s){return '<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>'+s.setor+'</span><b>'+s.horas+'h</b></div><div class="barra"><div style="width:'+Math.round(s.horas/mx*100)+'%"></div></div></div>';}).join("");
-const porVis={};(VISITAS_TEC[empresa]||[]).forEach(function(v){if(v.status!=="Realizada")return;const m=/^(\d+)h(?:(\d+))?/.exec(v.horas||"");if(!m)return;porVis[v.setor]=(porVis[v.setor]||0)+(+m[1])*60+(m[2]?+m[2]:0);});
-const fv=function(min){const hh=Math.floor(min/60),r=min%60;return r?hh+"h"+String(r).padStart(2,"0"):hh+"h";};
-const vis=Object.keys(porVis).sort().map(function(s){return s+" "+fv(porVis[s]);}).join(" · ");
-const hv=horasVisitasCalc();const th=EMP().treinHoras||{mes:0,ano:0};
-h+='<p style="margin-top:12px;font-size:13.5px">🔧 <b>Visitas técnicas por setor visitado:</b> '+(vis||"—")+'</p>';
-h+='<p style="font-size:13.5px">📅 <b>No mês:</b> 🎓 '+th.mes+'h de treinamento · 🔧 '+hv.mes+' de visitas &nbsp;|&nbsp; <b>No ano:</b> 🎓 '+th.ano+'h · 🔧 '+hv.ano+' de visitas</p>';
-el.innerHTML=h;}
+const PIZZA_CORES=["#b08968","#7f5539","#a3b18a","#588157","#d4a373","#8a5a44"];
+function pizzaTreinDados(){const hs=EMP().treinHorasSetor||[];return {labels:hs.map(function(s){return s.setor;}),dados:hs.map(function(s){return s.horas;})};}
+function pizzaVisitasMin(){const por={};(VISITAS_TEC[empresa]||[]).forEach(function(v){if(v.status!=="Realizada")return;const m=/^(\d+)h(?:(\d+))?/.exec(v.horas||"");if(!m)return;por[v.setor]=(por[v.setor]||0)+(+m[1])*60+(m[2]?+m[2]:0);});return por;}
+function pizzaVisitasDados(){const por=pizzaVisitasMin();const ks=Object.keys(por).sort();return {labels:ks,dados:ks.map(function(k){return por[k];})};}
+function pizzaFmtMin(min){const hh=Math.floor(min/60),r=min%60;return r?hh+"h"+String(r).padStart(2,"0"):hh+"h";}
+function pizzaLegendas(){const lt=document.getElementById("pizzaTreinLegenda");if(lt){const d=pizzaTreinDados();const tot=d.dados.reduce(function(a,b){return a+b;},0)||1;lt.innerHTML=d.labels.map(function(l,i){return '<span style="color:'+PIZZA_CORES[i%PIZZA_CORES.length]+'">●</span> '+l+" <b>"+d.dados[i]+"h</b> ("+Math.round(d.dados[i]/tot*100)+"%)";}).join(" · ");}
+const lv=document.getElementById("pizzaVisitasLegenda");if(lv){const d=pizzaVisitasDados();const tot=d.dados.reduce(function(a,b){return a+b;},0)||1;const hv=horasVisitasCalc();const th=EMP().treinHoras||{mes:0,ano:0};lv.innerHTML=d.labels.map(function(l,i){return '<span style="color:'+PIZZA_CORES[i%PIZZA_CORES.length]+'">●</span> '+l+" <b>"+pizzaFmtMin(d.dados[i])+"</b> ("+Math.round(d.dados[i]/tot*100)+"%)";}).join(" · ")+'<br><span style="font-size:12.5px">📅 No mês: 🎓 '+th.mes+'h de treinamento · 🔧 '+hv.mes+' de visitas &nbsp;|&nbsp; No ano: 🎓 '+th.ano+'h · 🔧 '+hv.ano+' de visitas</span>';}}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -2436,7 +2436,7 @@ function EU(){return EMP().pessoas.func;}
 function SETOR_GESTOR(){return EMP().pessoas.gestorSetor;}
 const CHARTS={};
 function trocarEmpresa(){desligamentoAna=false;empresa=document.getElementById("empresa").value;const E=EMP();FUNC=E.func;DESL=E.desl;SOLIC_RH=E.solicRh;VAGAS=E.vagas;CURRICULOS=E.curriculos;ANIV=E.aniv;TEMPO=E.tempo;EPI=E.epi;ASO=E.aso;TRILHAS=E.trilhas;const P=E.pessoas;const op=document.querySelectorAll("#perfil option");op[1].textContent="RH — "+P.rh;op[2].textContent="Gestor — "+P.gestor+" ("+P.gestorSetor+")";op[3].textContent="Direção — "+P.direcao;op[4].textContent="Funcionário — "+P.func;render();renderASO();renderCV();atualizarGraficos();}
-function atualizarGraficos(){const E=EMP();const set=(id,labels,dados)=>{const c=CHARTS[id];if(!c)return;c.data.labels=labels;c.data.datasets[0].data=dados;c.update();};set("grafCustoDonut",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafCusto",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafHoras",E.horas.map(x=>x.setor),E.horas.map(x=>x.he));set("grafRot",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafFolha",["Jul","Ago","Set","Out","Nov"],E.folhaMes);set("grafFunil",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],E.funil);set("grafSexo",["Feminino","Masculino"],E.sexo);set("grafEscol",E.escolRot,E.escol);set("grafIdade",E.idadeRot,E.idade);sexoLegenda();set("grafClima",CLIMA_AREAS[empresa].map(a=>a.area),CLIMA_AREAS[empresa].map(a=>a.clima));set("grafRot2",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafClima2",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);}
+function atualizarGraficos(){const E=EMP();const set=(id,labels,dados)=>{const c=CHARTS[id];if(!c)return;c.data.labels=labels;c.data.datasets[0].data=dados;c.update();};set("grafCustoDonut",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafCusto",E.custos.map(x=>x.setor),E.custos.map(x=>x.valor));set("grafHoras",E.horas.map(x=>x.setor),E.horas.map(x=>x.he));set("grafRot",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafFolha",["Jul","Ago","Set","Out","Nov"],E.folhaMes);set("grafFunil",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],E.funil);set("grafSexo",["Feminino","Masculino"],E.sexo);set("grafPizzaTrein",pizzaTreinDados().labels,pizzaTreinDados().dados);set("grafPizzaVisitas",pizzaVisitasDados().labels,pizzaVisitasDados().dados);pizzaLegendas();set("grafEscol",E.escolRot,E.escol);set("grafIdade",E.idadeRot,E.idade);sexoLegenda();set("grafClima",CLIMA_AREAS[empresa].map(a=>a.area),CLIMA_AREAS[empresa].map(a=>a.clima));set("grafRot2",["1º tri","2º tri","3º tri","4º tri"],E.rot);set("grafClima2",["Satisfeitos","Neutros","Insatisfeitos"],E.clima);}
 
 let perfil="admin";
 // Modo candidato (?candidato=1 ou #candidato): abre direto no fluxo do
@@ -2518,7 +2518,7 @@ if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>status==="Banco de talentos"?(c.status==="Banco de talentos"||c.status==="Reprovado"):c.status===status);
 const tt=document.getElementById("cvTotalTxt");if(tt)tt.textContent="— mostrando "+lista.length+" de "+CURRICULOS.length+" currículos";
 el.innerHTML=lista.length?tabJusta(["Candidato","Cargo / Área","Resumo do currículo","Vaga vinculada","Status","Ações"],lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}" style="white-space:nowrap">${c.status}</span>${c.status==="Reprovado"?`<br><small>🗂️ no banco de talentos — reprovado antes: ${c.motivoReprov||"sem motivo registrado"}</small>`:""}</td><td><div style="display:flex;gap:6px;flex-wrap:nowrap"><button class="acao" style="padding:6px 10px;font-size:12.5px" onclick="verCV(${idx})">Ver</button><button class="acao" style="padding:6px 10px;font-size:12.5px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></div></td></tr>`;}).join(""),["17%","14%","31%","13%","14%","11%"]):`<p style="margin-top:10px">Nenhum currículo encontrado com esses filtros (demo).</p>`;
-cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();renderAdmissoes();renderSeguroConta();renderTreinGestao();renderGrafHoras();
+cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();renderAdmissoes();renderSeguroConta();renderTreinGestao();
 }
 function cvEtapas(c){
 const et=[["Ok do RH",!!c.envGestor],["Retorno do gestor",!!c.gestorRetorno],["Entrevista",!!c.entrevista],["Aprovado",c.status==="Aprovado"],["Primeiro login",!!c.loginOk],["Dados e documentos",!!c.cadastroOk],["Aceite do RH",!!c.aceite],["Contratos liberados",!!c.rhOk],["Assinou",!!c.assinou],["Integração",!!c.integracao],["Início",!!c.iniciou]];
@@ -3972,6 +3972,8 @@ const rotPlugin={id:"rotVal",afterDatasetsDraw:function(ch){const ctx=ch.ctx;ctx
 grafico("grafFolha","bar",["Jul","Ago","Set","Out","Nov"],[398,402,405,409,412],"#c98f7a");
 grafico("grafFunil","bar",["Candidatos","Triagem","Entrevista","Oferta","Admitidos"],[120,64,28,9,5],"#b09a7a");
 grafico("grafSexo","doughnut",["Feminino","Masculino"],[38,49],"#c98f7a");
+grafico("grafPizzaTrein","doughnut",pizzaTreinDados().labels,pizzaTreinDados().dados,PIZZA_CORES);
+grafico("grafPizzaVisitas","doughnut",pizzaVisitasDados().labels,pizzaVisitasDados().dados,PIZZA_CORES);pizzaLegendas();
 grafico("grafEscol","bar",["Fundamental","Médio","Técnico","Superior","Pós-graduação"],[12,41,14,16,4],"#8fa98a");
 grafico("grafIdade","bar",["18–24","25–34","35–44","45–54","55+"],[14,31,24,13,5],"#d9b98a");sexoLegenda();
 /* Clima sem gráfico (lote 39): valores em linhas, preenchidos no render */
