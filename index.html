@@ -642,6 +642,8 @@ canvas{max-width:100%!important}
 <div id="cvGestao"></div>
 <div id="cvFunil"></div>
 <div id="cvGestorPanel"></div>
+<div id="cvAdmissoes"></div>
+<div id="cvAdmissao"></div>
 <div id="cvConteudo">
 <div class="painel"><h3>🔎 Buscar no Banco de Currículos</h3>
 <input id="cvBusca" placeholder="Buscar por nome, cargo ou habilidade..." oninput="renderCV()">
@@ -2012,6 +2014,78 @@ const porSetor={};ab.forEach(function(v){porSetor[v.area]=(porSetor[v.area]||0)+
 const linhas=Object.keys(porSetor).sort().map(function(a){return '<div style="margin-top:2px">🏢 '+a+': <b>'+porSetor[a]+'</b></div>';}).join("");
 return '<b>📊 Totais das vagas</b><div style="margin-top:6px">🔓 Vagas em aberto: <b>'+ab.length+'</b> ('+pos+' posições)</div>'+linhas+'<div style="margin-top:2px">⏱️ Média de dias em aberto: <b>'+media+' dias</b></div>';
 }
+let CV_ADM_IDX=null;
+function renderAdmissoes(){
+const el=document.getElementById("cvAdmissoes");if(!el)return;
+if(["admin","rh","direcao"].indexOf(perfil)<0){el.innerHTML="";return;}
+const lista=CURRICULOS.map(function(c,i){return {c:c,i:i};}).filter(function(x){return x.c.status==="Aprovado";});
+if(!lista.length){el.innerHTML="";return;}
+const chip=function(ok,txt){return '<span class="tag '+(ok?"verde":"amarelo")+'">'+(ok?"✔ ":"⏳ ")+txt+'</span>';};
+let h='<div class="painel"><h3>🏢 Admissões em andamento — cadastro completo</h3>';
+h+=lista.map(function(x){const c=x.c,r=c.cadastroRH||{},p=c.prov||{};return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:9px 0">'+fotoHtml(c.nome,34)+'<div style="min-width:160px"><b>'+c.nome+'</b><br><small>'+c.cargo+' • '+c.area+'</small></div>'+chip(!!r.matricula,"matrícula")+chip(!!(p.ponto&&p.ponto.ok),"ponto")+chip(!!(p.conta&&p.conta.ok),"conta no banco")+chip(!!(p.seguro&&p.seguro.ok),"seguro de vida")+'<button class="acao" onclick="cvAbrirAdmissao('+x.i+')">🏢 Abrir cadastro</button></div>';}).join("");
+el.innerHTML=h+'</div>';
+}
+function cvAbrirAdmissao(i){
+CV_ADM_IDX=i;const c=CURRICULOS[i];if(!c)return;
+const sec=document.getElementById("curriculos");
+sec.querySelectorAll(":scope > *").forEach(function(ch){if(ch.id!=="cvAdmissao")ch.style.display="none";});
+renderAdmissaoTela();
+const el=document.getElementById("cvAdmissao");if(el)el.scrollIntoView({behavior:"smooth"});
+}
+function cvFecharAdmissao(){
+CV_ADM_IDX=null;
+const sec=document.getElementById("curriculos");
+sec.querySelectorAll(":scope > *").forEach(function(ch){ch.style.display="";});
+const el=document.getElementById("cvAdmissao");if(el)el.innerHTML="";
+renderCV();
+}
+function renderAdmissaoTela(){
+const el=document.getElementById("cvAdmissao");if(!el||CV_ADM_IDX===null)return;
+const c=CURRICULOS[CV_ADM_IDX];if(!c){el.innerHTML="";return;}
+const r=c.cadastroRH||{},p=c.prov||{};
+const E=EMP();
+const aso=E.aso.find(function(a){return a.func===c.nome&&a.tipo==="Admissional";});
+const nasceu=!!FUNC.find(function(f){return f.nome===c.nome;});
+const nEpi=nasceu?epiPendentes(c.nome).length:0;
+const horas=["Segunda a sexta — 07:30 às 12:00 e 13:12 às 17:30","Segunda a sexta — 08:00 às 12:00 e 13:00 às 17:48","Segundo turno — 17:30 às 22:00","Turno da tarde — 12:40 às 16:40","Vigia noturno — 22:52 às 04:57"];
+const inp='style="padding:7px;border:1px solid #d8c3ae;border-radius:8px;width:100%"';
+let h='<div class="painel"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+fotoHtml(c.nome,44)+'<div style="flex:1;min-width:200px"><h3 style="margin:0">🏢 Cadastro de admissão — '+c.nome+'</h3><small>'+c.cargo+' • '+c.area+' • 💼 vaga: '+(c.vaga||"—")+' • 👔 gestor: '+cvGestorDe(c)+'</small></div><button class="acao" onclick="cvFecharAdmissao()">← Voltar ao módulo</button></div>';
+h+='<h4 style="margin:14px 0 6px">🪪 Dados do cadastro — o que muda aqui muda em todo o portal</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">';
+h+='<label><small>Matrícula</small><br><input id="cvAdmMat" value="'+(r.matricula||"")+'" placeholder="Ex.: 1042" '+inp+'></label>';
+h+='<label><small>Nº folha (ponto)</small><br><input id="cvAdmFolha" value="'+(r.folha||"")+'" placeholder="Nº no sistema de ponto" '+inp+'></label>';
+h+='<label><small>Salário (R$)</small><br><input id="cvAdmSal" value="'+(r.salario||String(c.salario||"").replace(/\D/g,""))+'" placeholder="Ex.: 3200" '+inp+'></label>';
+h+='<label><small>Data de início</small><br><input id="cvAdmInicio" type="date" value="'+(c.inicio?c.inicio.split("/").reverse().join("-"):"2026-12-15")+'" '+inp+'></label>';
+h+='<label><small>Horário de trabalho</small><br><select id="cvAdmHor" '+inp+'>'+horas.map(function(x){return '<option'+(r.horario===x?" selected":"")+'>'+x+'</option>';}).join("")+'</select></label>';
+h+='<label><small>Banco (conta salário)</small><br><input id="cvAdmBanco" value="'+(r.banco||"")+'" placeholder="Ex.: Sicoob" '+inp+'></label>';
+h+='<label><small>Agência</small><br><input id="cvAdmAg" value="'+(r.agencia||"")+'" placeholder="Ex.: 0123-4" '+inp+'></label>';
+h+='<label><small>Conta</small><br><input id="cvAdmConta" value="'+(r.conta||"")+'" placeholder="Ex.: 12345-6" '+inp+'></label>';
+h+='</div><button class="acao" style="margin-top:10px" onclick="cvSalvarAdmissao()">💾 Salvar — atualiza a ficha dele, o EPI e a folha</button>';
+const prov=function(chave,icone,txt,ok,extra){return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:9px 0"><span class="tag '+(ok?"verde":"amarelo")+'">'+(ok?"✔ feito":"⏳ pendente")+'</span><div style="flex:1;min-width:200px"><b>'+icone+' '+txt+'</b>'+(extra||"")+'</div><button class="acao" onclick="cvProvToggle(\''+chave+'\')">'+(ok?"Desfazer":"Marcar feito")+'</button></div>';};
+h+='<h4 style="margin:16px 0 4px">🚀 Providências da admissão</h4>';
+h+=prov("ponto","⏱️","Enviar para o ponto (Secullum)",!!(p.ponto&&p.ponto.ok),'<br><small>'+(r.folha?"nº folha "+r.folha:"cadastre o nº folha aqui em cima primeiro")+'</small>');
+h+=prov("conta","🏦","Abrir conta no banco",!!(p.conta&&p.conta.ok),'<br><small>'+(r.banco?r.banco+" — Ag. "+(r.agencia||"")+" — Conta "+(r.conta||""):"cadastre o banco aqui em cima primeiro")+'</small>');
+h+=prov("seguro","🛡️","Incluir no seguro de vida",!!(p.seguro&&p.seguro.ok),'');
+h+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:9px 0"><span class="tag '+(aso&&(aso.status==="Em dia"||aso.status==="Feito")?"verde":"amarelo")+'">'+(aso?aso.status:"aguardando")+'</span><div style="flex:1;min-width:200px"><b>🩺 ASO admissional</b><br><small>nasce sozinho na admissão — acompanhado em Saúde e Segurança</small></div><button class="acao" onclick="mostrar(\'aso\')">Abrir Saúde e Segurança</button></div>';
+h+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:9px 0"><span class="tag '+(nasceu&&!nEpi?"verde":"amarelo")+'">'+(nasceu?(nEpi?nEpi+" pendentes":"entregues ✔"):"aguardando")+'</span><div style="flex:1;min-width:200px"><b>🦺 Ficha de EPI</b><br><small>nasce sozinha na admissão, com os EPIs do setor dele</small></div><button class="acao" onclick="mostrar(\'epi\')">Abrir ficha de EPI</button></div>';
+h+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:9px 0"><span class="tag '+(c.assinou?"verde":"amarelo")+'">'+(c.assinou?"assinados ✔":(c.rhOk?"liberados":"a liberar"))+'</span><div style="flex:1;min-width:200px"><b>📄 Contratos e documentos</b><br><small>ele assina no portal dele — o estado aparece aqui sozinho</small></div><button class="acao" onclick="mostrar(\'assinaturas\')">Ver assinaturas</button></div>';
+el.innerHTML=h+'</div>';
+}
+function cvSalvarAdmissao(){
+const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
+const g=function(id){const e=document.getElementById(id);return e?e.value.trim():"";};
+const ini=document.getElementById("cvAdmInicio");
+c.cadastroRH={matricula:g("cvAdmMat"),folha:g("cvAdmFolha"),salario:g("cvAdmSal"),horario:g("cvAdmHor"),banco:g("cvAdmBanco"),agencia:g("cvAdmAg"),conta:g("cvAdmConta")};
+if(ini&&ini.value)c.inicio=asoFmtInput(ini.value);
+cvAplicarCadastroRH(c);
+renderAdmissaoTela();
+}
+function cvProvToggle(chave){
+const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
+c.prov=c.prov||{};
+const atual=c.prov[chave]||{};
+c.prov[chave]={ok:!atual.ok,data:"09/12/2026"};
+renderAdmissaoTela();
+}
 function renderGestaoCandidatos(){
 const el=document.getElementById("cvGestao");if(!el)return;
 if(["admin","rh","direcao","gestor"].indexOf(perfil)<0){el.innerHTML="";return;}
@@ -2109,7 +2183,7 @@ if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades+" "+c.area+
 if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>c.status===status);
 el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button> <button class="acao" style="padding:8px 14px;font-size:13px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
-cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();
+cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();renderAdmissoes();
 }
 function cvEtapas(c){
 const et=[["Ok do RH",!!c.envGestor],["Retorno do gestor",!!c.gestorRetorno],["Entrevista",!!c.entrevista],["Aprovado",c.status==="Aprovado"],["Primeiro login",!!c.loginOk],["Dados e documentos",!!c.cadastroOk],["Aceite do RH",!!c.aceite],["Contratos liberados",!!c.rhOk],["Assinou",!!c.assinou],["Integração",!!c.integracao],["Início",!!c.iniciou]];
@@ -2189,14 +2263,9 @@ if(r.matricula)h+=' <span class="tag verde">✔ cadastro salvo</span>';
 h+='<p style="margin-top:10px;font-size:13px;line-height:1.7">🪪 Matrícula: <b>'+(r.matricula||"a definir")+'</b> • ⏱️ Ponto: <b>'+(r.folha?"nº folha "+r.folha:"a cadastrar")+'</b><br>🩺 ASO admissional: <b>'+(aso?aso.status:"nasce quando você liberar os contratos")+'</b> • 🦺 EPIs obrigatórios pendentes: <b>'+(nasceu?nEpi:"—")+'</b><br>📄 Contratos: <b>'+(c.assinou?"assinados ✔":(c.rhOk?"liberados — aguardando ele assinar":"a liberar, depois do aceite"))+'</b></p>';
 return h+'</div>';
 }
-function cvSalvarCadastroRH(i){
-const c=CURRICULOS[i];if(!c)return;
-const g=function(id){const e=document.getElementById(id);return e?e.value.trim():"";};
-const ini=document.getElementById("cvCadInicio");
-c.cadastroRH={matricula:g("cvCadMat"),folha:g("cvCadFolha"),salario:g("cvCadSal"),horario:g("cvCadHor"),banco:g("cvCadBanco"),agencia:g("cvCadAg"),conta:g("cvCadConta")};
-if(ini&&ini.value)c.inicio=asoFmtInput(ini.value);
+function cvAplicarCadastroRH(c){
 const f=FUNC.find(function(x){return x.nome===c.nome;});
-if(f){
+if(!f)return;
 if(c.cadastroRH.matricula)f.matricula=c.cadastroRH.matricula;
 if(c.cadastroRH.folha)f.folha=c.cadastroRH.folha;
 if(c.cadastroRH.horario){f.horario=c.cadastroRH.horario;if(typeof FICHA_HOR!=="undefined")FICHA_HOR[c.nome]=c.cadastroRH.horario;}
@@ -2204,6 +2273,13 @@ const s=parseInt(String(c.cadastroRH.salario||"").replace(/\D/g,""));if(s)f.sal=
 if(c.inicio)f.adm=c.inicio;
 if(c.cadastroRH.banco)f.contaSalario=c.cadastroRH.banco+" — Ag. "+(c.cadastroRH.agencia||"")+" — Conta salário "+(c.cadastroRH.conta||"");
 }
+function cvSalvarCadastroRH(i){
+const c=CURRICULOS[i];if(!c)return;
+const g=function(id){const e=document.getElementById(id);return e?e.value.trim():"";};
+const ini=document.getElementById("cvCadInicio");
+c.cadastroRH={matricula:g("cvCadMat"),folha:g("cvCadFolha"),salario:g("cvCadSal"),horario:g("cvCadHor"),banco:g("cvCadBanco"),agencia:g("cvCadAg"),conta:g("cvCadConta")};
+if(ini&&ini.value)c.inicio=asoFmtInput(ini.value);
+cvAplicarCadastroRH(c);
 cvRefresh(i);
 }
 function cvDocsHtml(c,i){
