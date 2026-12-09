@@ -636,20 +636,6 @@ canvas{max-width:100%!important}
 <section id="curriculos">
 <h2>📋 Gestão de Currículos e Vagas</h2><p class="sub" id="cvSub"></p>
 <div id="cvConteudo">
-<div class="painel"><h3>➕ Cadastrar Currículo (Demo)</h3>
-<input id="cvNome" placeholder="Nome completo">
-<input id="cvEmail" type="email" placeholder="E-mail">
-<input id="cvFone" placeholder="Telefone / WhatsApp">
-<input id="cvCargo" placeholder="Cargo / área de interesse (ex.: Analista de DP)">
-<select id="cvArea"><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
-<input id="cvEscolaridade" placeholder="Escolaridade (ex.: Superior completo em Administração)">
-<textarea id="cvExperiencia" rows="2" placeholder="Resumo da experiência..."></textarea>
-<input id="cvHabilidades" placeholder="Habilidades (ex.: eSocial, Excel, atendimento)">
-<input id="cvSalario" placeholder="Pretensão salarial (R$)">
-<select id="cvVaga"><option value="">Vincular a vaga aberta: Banco de talentos (sem vaga)</option><option>Analista de DP</option><option>Operador de Produção</option><option>Vendedor</option><option>Técnico de Segurança</option></select>
-<label>Anexar currículo (demo — o arquivo não sai do seu navegador)</label><input id="cvArquivo" type="file" accept=".pdf,.doc,.docx">
-<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="cvLgpd" style="width:auto;margin-top:4px"> Concordo com o uso dos meus dados para processos seletivos, conforme a LGPD. Os dados ficam guardados no banco de talentos e podem ser excluídos quando eu pedir.</label>
-<button class="acao" onclick="adicionarCV()">Cadastrar currículo</button></div>
 <div class="painel"><h3>🔎 Buscar no Banco de Currículos</h3>
 <input id="cvBusca" placeholder="Buscar por nome, cargo ou habilidade..." oninput="renderCV()">
 <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -669,6 +655,20 @@ canvas{max-width:100%!important}
 <button class="acao" onclick="alert('Demo: solicitação de vaga enviada ao RH. Próximo passo: análise do RH e aprovação da Direção.')">Enviar solicitação de vaga</button></div>
 <table><thead><tr><th>Vaga</th><th>Área</th><th>Qtd.</th><th>Faixa salarial</th><th>Justificativa</th><th>Aberta em</th><th>Dias em aberto</th><th>Fechou em</th><th>Status</th></tr></thead><tbody id="tabVagas"></tbody></table>
 </div>
+<div class="painel"><h3>➕ Cadastrar Currículo (Demo)</h3>
+<input id="cvNome" placeholder="Nome completo">
+<input id="cvEmail" type="email" placeholder="E-mail">
+<input id="cvFone" placeholder="Telefone / WhatsApp">
+<input id="cvCargo" placeholder="Cargo / área de interesse (ex.: Analista de DP)">
+<select id="cvArea"><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
+<input id="cvEscolaridade" placeholder="Escolaridade (ex.: Superior completo em Administração)">
+<textarea id="cvExperiencia" rows="2" placeholder="Resumo da experiência..."></textarea>
+<input id="cvHabilidades" placeholder="Habilidades (ex.: eSocial, Excel, atendimento)">
+<input id="cvSalario" placeholder="Pretensão salarial (R$)">
+<select id="cvVaga"><option value="">Vincular a vaga aberta: Banco de talentos (sem vaga)</option><option>Analista de DP</option><option>Operador de Produção</option><option>Vendedor</option><option>Técnico de Segurança</option></select>
+<label>Anexar currículo (demo — o arquivo não sai do seu navegador)</label><input id="cvArquivo" type="file" accept=".pdf,.doc,.docx">
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="cvLgpd" style="width:auto;margin-top:4px"> Concordo com o uso dos meus dados para processos seletivos, conforme a LGPD. Os dados ficam guardados no banco de talentos e podem ser excluídos quando eu pedir.</label>
+<button class="acao" onclick="adicionarCV()">Cadastrar currículo</button></div>
 </section>
 
 <!-- FOLHA -->
