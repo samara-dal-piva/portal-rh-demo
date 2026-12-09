@@ -1994,18 +1994,12 @@ function renderSolicGestaoRH(){
 function vagaTagStatus(s){s=String(s||"");if(/aprovad|publicad|fechad|encerrad|contratad/i.test(s))return"verde";if(/análise no rh|analise no rh/i.test(s))return"rosa";if(/reprovad|cancelad/i.test(s))return"rosa";return"amarelo";}
 function vagaDiasAbertos(v){if(!v||!v.aberta)return"—";const fim=v.fechou?asoParseData(v.fechou):new Date(2026,11,9);const d=Math.round((fim-asoParseData(v.aberta))/86400000);return d<0?"—":d+" dia"+(d===1?"":"s");}
 function cvResumoHtml(){
-const coresBarra={verde:"#8fa98a",amarelo:"#d9a679",rosa:"#c98f7a",roxo:"#a58bb0"};
-const lin=function(rot,n,max,cor){return '<div style="display:flex;align-items:center;gap:8px;padding:2px 0"><span style="width:150px;flex:none;font-size:13px">'+rot+'</span><div style="flex:1;background:#f3e9da;border-radius:99px;height:8px;overflow:hidden"><div style="width:'+(max>0?Math.round(n/max*100):0)+'%;height:100%;background:'+cor+';border-radius:99px"></div></div><b style="white-space:nowrap">'+n+'</b></div>';};
-const sts=["Novo","Em análise","Entrevista","Aprovado","Banco de talentos","Reprovado"];
-const cont={};CURRICULOS.forEach(c=>{cont[c.status]=(cont[c.status]||0)+1;});
-const maxS=Math.max(1,...sts.map(s=>cont[s]||0));
-let funil=sts.filter(s=>cont[s]).map(s=>lin(s,cont[s],maxS,coresBarra[statusTag(s)]||"#d9a679")).join("");
 const hoje="09/12/2026",ontem="08/12/2026";
 const nH=CURRICULOS.filter(c=>c.data===hoje).length,nO=CURRICULOS.filter(c=>c.data===ontem).length;
-const nDez=CURRICULOS.filter(c=>(c.data||"").slice(3)==="12/2026").length,nNov=CURRICULOS.filter(c=>(c.data||"").slice(3)==="11/2026").length;
-const maxE=Math.max(1,nH,nO,nDez,nNov);
-let entraram=lin("Hoje (09/12)",nH,maxE,"#8fa98a")+lin("Ontem (08/12)",nO,maxE,"#d9a679")+lin("Dezembro",nDez,maxE,"#8fa98a")+lin("Novembro",nNov,maxE,"#d9a679");
-return '<div style="background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px 12px;margin-bottom:10px"><b>📊 Resumo dos currículos</b><div style="margin-top:6px"><small style="color:#8a7364;font-weight:700">FUNIL</small>'+funil+'</div><div style="margin-top:8px"><small style="color:#8a7364;font-weight:700">ENTRARAM</small>'+entraram+'</div><div style="margin-top:6px;font-size:13px">🗂️ <b>Total no banco: '+CURRICULOS.length+'</b></div></div>';
+const meses={"01":"janeiro","02":"fevereiro","03":"março","04":"abril","05":"maio","06":"junho","07":"julho","08":"agosto","09":"setembro","10":"outubro","11":"novembro","12":"dezembro"};
+const porMes={};CURRICULOS.forEach(c=>{const k=(c.data||"").slice(3);if(k)porMes[k]=(porMes[k]||0)+1;});
+const mesLinhas=Object.keys(porMes).sort((a,b)=>{const pa=a.split("/"),pb=b.split("/");return (pb[1]+pb[0]).localeCompare(pa[1]+pa[0]);}).map(k=>'<div style="margin-top:2px">📅 '+meses[k.slice(0,2)]+': <b>'+porMes[k]+'</b></div>').join("");
+return '<div style="background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px 12px;margin-bottom:10px"><b>📊 Resumo dos currículos</b><div style="margin-top:6px">📅 Hoje (09/12): <b>'+nH+'</b> entraram</div><div style="margin-top:2px">📅 Ontem (08/12): <b>'+nO+'</b></div>'+mesLinhas+'<div style="margin-top:2px">🗂️ Total no banco: <b>'+CURRICULOS.length+'</b></div></div>';
 }
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
