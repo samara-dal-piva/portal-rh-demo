@@ -506,8 +506,8 @@ canvas{max-width:100%!important}
 <!-- PASSO 2 — FOTO/SELFIE -->
 <div class="pa-passo-div" id="paPasso2" style="display:none">
 <div class="painel"><h3>🤳 Passo 2 — Sua Foto / Selfie</h3>
-<p>Essa foto vai para o seu perfil no portal — é a foto que aparece no seu cadastro e no seu painel. Depois, essa mesma selfie serve também para <b>assinar documentos</b> no portal. Tire uma selfie ou escolha uma foto do aparelho.</p>
-<label>Tire uma selfie ou escolha a foto do aparelho *</label><input id="paFoto" type="file" accept="image/*" capture="user" onchange="paPreverFoto(event)">
+<p>Essa foto vai para o seu perfil no portal — é a foto que aparece no seu cadastro e no seu painel. Depois, essa mesma selfie serve também para <b>assinar documentos</b> no portal. Tire uma selfie agora, com a câmera do aparelho.</p>
+<label>Tire uma selfie *</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="acao" type="button" onclick="paSelfieAbrir()">🤳 Tirar selfie agora</button><input id="paFoto" type="file" accept="image/*" capture="user" onchange="paPreverFoto(event)"></div><div id="paSelfieBox" style="display:none;margin-top:8px"><video id="paSelfieVideo" autoplay playsinline style="width:230px;max-width:100%;border-radius:12px"></video><div style="margin-top:6px"><button class="acao" type="button" onclick="paSelfieCapturar()">📸 Capturar selfie</button> <button class="acao" type="button" onclick="paSelfieFechar()">Cancelar</button></div></div>
 <div id="paFotoPrevia" style="margin:10px 0"></div>
 <p style="font-size:13px;color:#666">🤳 A selfie é <b>obrigatória</b> — sem ela, não dá para continuar. É ela que vai para o seu perfil e serve para assinar os documentos. A foto não sai do seu navegador nesta demo.</p>
 <p id="paErro2" style="color:#b5654a;font-weight:700"></p>
@@ -3410,9 +3410,13 @@ if(NOVO.primeiroEmprego){const rE=document.querySelector('input[name="paPrimEmp"
 if(NOVO.foto){const pv=document.getElementById("paFotoPrevia");if(pv)pv.innerHTML='<img class="pa-foto-prev" src="'+NOVO.foto+'" alt="Prévia da foto">';}
 if(NOVO.disc){const dr=document.getElementById("paDiscResultado");if(dr)dr.innerHTML=paFichaDiscHtml(NOVO.disc);const bc=document.getElementById("paBtnDiscCont");if(bc)bc.style.display="";}
 }
+let PA_STREAM=null;
+function paSelfieAbrir(){const box=document.getElementById("paSelfieBox");if(box)box.style.display="";if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert("Este aparelho não abriu a câmera aqui — use o campo de arquivo para enviar a foto.");return;}navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}}).then(function(st){PA_STREAM=st;const v=document.getElementById("paSelfieVideo");if(v)v.srcObject=st;}).catch(function(){alert("Não consegui abrir a câmera — use o campo de arquivo para enviar a foto.");});}
+function paSelfieFechar(){if(PA_STREAM){PA_STREAM.getTracks().forEach(function(t){t.stop();});PA_STREAM=null;}const box=document.getElementById("paSelfieBox");if(box)box.style.display="none";}
+function paSelfieCapturar(){const v=document.getElementById("paSelfieVideo");if(!v)return;const cv=document.createElement("canvas");cv.width=v.videoWidth||320;cv.height=v.videoHeight||240;cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);if(!NOVO)NOVO={status:"rascunho",empresa:empresa};NOVO.foto=cv.toDataURL("image/jpeg",0.85);paSalvar();const pv=document.getElementById("paFotoPrevia");if(pv)pv.innerHTML='<img class="pa-foto-prev" src="'+NOVO.foto+'" alt="Prévia da foto">';const err=document.getElementById("paErro2");if(err)err.textContent="";paSelfieFechar();}
 function paValidarPasso2(){
 const err=document.getElementById("paErro2");
-if(!NOVO||!NOVO.foto){if(err)err.textContent="Falta a sua selfie 🤳 — tire ou escolha a foto para continuar.";return;}
+if(!NOVO||!NOVO.foto){if(err)err.textContent="Falta a sua selfie 🤳 — tire a selfie para continuar.";return;}
 if(err)err.textContent="";
 paMostrarPasso(3);
 }
