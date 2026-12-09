@@ -2049,6 +2049,39 @@ renderCV();
 }
 const CV_SINDICATOS=["Sindicato dos Trabalhadores nas Indústrias","Sindicato dos Empregados no Comércio","Sindicato dos Trabalhadores em Transportes Rodoviários","Sindicato dos Empregados em Empresas de Serviços","Outro sindicato"];
 function cvSindicatoSugestao(area){if(!area)return CV_SINDICATOS[0];if(area.indexOf("Comercial")>=0)return CV_SINDICATOS[1];if(area.indexOf("Logística")>=0)return CV_SINDICATOS[2];if(area.indexOf("Administrativo")>=0||area.indexOf("Financeiro")>=0)return CV_SINDICATOS[3];return CV_SINDICATOS[0];}
+const CV_DOCS_LISTA=["Contrato de trabalho","Termo de confidencialidade","Contrato de experiência","Ficha de registro","Termo de uso de equipamentos","Autorização de desconto em folha"];
+let DOC_MODELOS={
+"Contrato de trabalho":{v:1,atualizado:"09/12/2026",texto:"CONTRATO DE TRABALHO\n\nEmpresa: {{empresa}}\nColaborador(a): {{nome}}\nFunção: {{cargo}} — Setor: {{setor}}\nMatrícula: {{matricula}}\nSalário: R$ {{salario}}\nHorário de trabalho: {{horario}}\nSindicato da categoria: {{sindicato}}\nData de início: {{inicio}}\n\nA empresa contrata o(a) colaborador(a) acima, nas condições deste contrato. (Modelo editável — substitua pelo texto oficial da empresa.)"},
+"Termo de confidencialidade":{v:1,atualizado:"09/12/2026",texto:"TERMO DE CONFIDENCIALIDADE\n\nEu, {{nome}}, função {{cargo}} ({{setor}}), matrícula {{matricula}}, comprometo-me a manter sigilo sobre todas as informações da empresa {{empresa}} a que tiver acesso. (Modelo editável.)"},
+"Contrato de experiência":{v:1,atualizado:"09/12/2026",texto:"CONTRATO DE EXPERIÊNCIA\n\nColaborador(a): {{nome}}\nFunção: {{cargo}} — Setor: {{setor}}\nInício: {{inicio}}\nExperiência de 45 dias, prorrogável por mais 45 dias, conforme a CLT. Horário: {{horario}}. (Modelo editável.)"},
+"Ficha de registro":{v:1,atualizado:"09/12/2026",texto:"FICHA DE REGISTRO DE EMPREGADO\n\nNome: {{nome}}\nMatrícula: {{matricula}}\nFunção: {{cargo}} — Setor: {{setor}}\nAdmissão: {{inicio}}\nSalário: R$ {{salario}}\nEmpresa: {{empresa}}. (Modelo editável.)"},
+"Termo de uso de equipamentos":{v:1,atualizado:"09/12/2026",texto:"TERMO DE USO DE EQUIPAMENTOS\n\nEu, {{nome}} ({{cargo}}), recebo os equipamentos da empresa {{empresa}} para uso no trabalho e me responsabilizo pela guarda e devolução. (Modelo editável.)"},
+"Autorização de desconto em folha":{v:1,atualizado:"09/12/2026",texto:"AUTORIZAÇÃO DE DESCONTO EM FOLHA\n\nEu, {{nome}}, matrícula {{matricula}}, autorizo a empresa {{empresa}} a descontar em folha os valores previstos em lei e nos acordos da categoria ({{sindicato}}). (Modelo editável.)"}
+};
+let CV_MODELOS_ABERTO=false;
+function cvModelosToggle(){CV_MODELOS_ABERTO=!CV_MODELOS_ABERTO;renderAdmissaoTela();}
+function cvDadosSnapshot(c){const r=c.cadastroRH||{};const f=FUNC.find(function(x){return x.nome===c.nome;});return [c.cargo,(r.salario||(f?f.sal:"")),((r.horario)||(f?demoDadosColab(f).horario:"")),c.inicio||""].join("|");}
+function cvDocPreencher(doc,c){
+const m=DOC_MODELOS[doc];if(!m)return "";
+const r=c.cadastroRH||{};const f=FUNC.find(function(x){return x.nome===c.nome;});
+const dd=f?demoDadosColab(f):{};
+const map={empresa:(empresa==="sol"?"Sol & Cia":"Grupo Horizonte"),nome:c.nome,cargo:c.cargo,setor:c.area,salario:(r.salario||(f?f.sal:"")||""),horario:(r.horario||(f?dd.horario:"")||""),inicio:(c.inicio||(f?f.adm:"")||""),matricula:(r.matricula||(f&&f.matricula)||""),sindicato:(r.sindicato||"")};
+return m.texto.replace(/\{\{(\w+)\}\}/g,function(_,k){return (map[k]!==undefined&&map[k]!=="")?map[k]:"—";});
+}
+function cvBaixarDocPreenchido(doc){
+const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
+const txt=cvDocPreencher(doc,c);
+const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+doc+' — '+c.nome+'</title></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:30px auto;line-height:1.6;white-space:pre-wrap">'+txt.replace(/</g,"&lt;")+'\n\n___________________________\n'+c.nome+'\n\nDocumento gerado pelo Portal RH em 09/12/2026, do modelo versão '+DOC_MODELOS[doc].v+'.</body></html>';
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=doc.replace(/\s+/g,"-")+"-"+c.nome.replace(/\s+/g,"-")+".html";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function cvContarVersaoAntiga(doc){const E=EMP();const m=DOC_MODELOS[doc];if(!m)return 0;const nomes={};E.assinOk.concat(E.assinPend).forEach(function(x){if(x.doc===doc&&x.modeloV&&x.modeloV<m.v)nomes[x.quem]=1;});return Object.keys(nomes).length;}
+function cvModelosHtml(){
+let h='<div style="margin-top:10px;border-top:1px dashed #d9c3a5;padding-top:10px"><p style="font-size:13px;line-height:1.6">✍️ <b>Modelos dos documentos</b> — ao enviar, o portal preenche o modelo com os dados da pessoa e anexa. Campos que ele preenche: {{nome}}, {{cargo}}, {{setor}}, {{salario}}, {{horario}}, {{inicio}}, {{matricula}}, {{empresa}}, {{sindicato}}. Ao salvar, nasce uma <b>versão nova</b>: quem já recebeu a antiga aparece como 🔄 enviar novo — inclusive funcionários admitidos há tempo.</p>';
+CV_DOCS_LISTA.forEach(function(doc){const m=DOC_MODELOS[doc];const antigos=cvContarVersaoAntiga(doc);
+h+='<div style="margin-top:12px"><b>📄 '+doc+'</b> <span class="tag verde">versão '+(m?m.v:0)+'</span> <small>atualizado em '+(m?m.atualizado:"—")+'</small>'+(antigos?'<p style="font-size:12.5px;color:#8a5a44;margin-top:2px">🔄 '+antigos+' funcionário(s) admitido(s) com a versão antiga deste documento.</p>':"")+'<textarea id="cvMod-'+doc.replace(/\W/g,"")+'" rows="6" style="width:100%;margin-top:6px">'+(m?m.texto.replace(/</g,"&lt;"):"")+'</textarea><br><button class="acao" style="margin-top:6px" onclick="cvModeloSalvar(\''+doc+'\')">💾 Salvar modelo (nova versão)</button></div>';});
+return h+'</div>';
+}
+function cvModeloSalvar(doc){const ta=document.getElementById("cvMod-"+doc.replace(/\W/g,""));if(!ta)return;const m=DOC_MODELOS[doc]||(DOC_MODELOS[doc]={v:0});m.texto=ta.value;m.v=(m.v||0)+1;m.atualizado="09/12/2026";render();cvAbrirAdmissao(CV_ADM_IDX);}
 function renderAdmissaoTela(){
 const el=document.getElementById("cvAdmissao");if(!el||CV_ADM_IDX===null)return;
 const c=CURRICULOS[CV_ADM_IDX];if(!c){el.innerHTML="";return;}
@@ -2076,17 +2109,23 @@ h+=bloco("conta","🏦 Conta no banco",!!(p.conta&&p.conta.ok),(p.conta&&p.conta
 h+=bloco("seguro","🛡️ Seguro de vida",!!(p.seguro&&p.seguro.ok),(p.seguro&&p.seguro.ok)?"incluído ✔":"pendente",'<div '+grid+'><label><small>Seguradora</small><br><input id="cvAdmSeguradora" value="'+(r.seguradora||"")+'" placeholder="Ex.: Porto Seguro" '+inp+'></label><label><small>Cobertura (R$)</small><br><input id="cvAdmSeguroValor" value="'+(r.seguroValor||"")+'" placeholder="Ex.: 50000" '+inp+'></label></div>'+salvar+provBtn("seguro","Marcar incluído no seguro")+'<button class="acao" style="margin-top:10px;margin-left:8px" onclick="mostrar(\'seguroConta\')">🛡️ Ir para o módulo de contas e seguro</button>');
 h+=bloco("aso","🩺 ASO admissional",!!c.asoFeito,c.asoFeito?"exame realizado ✔":(ag?"agendado "+ag.data+" às "+ag.hora:(aso?aso.status:"a agendar")),'<p style="font-size:13px">Exame na <b>UNO Medicina do Trabalho — São Miguel do Oeste</b>. '+(aso?("Situação do ASO dele: <b>"+aso.status+"</b>. "):"")+(ag?("✔ Já agendado para <b>"+ag.data+" às "+ag.hora+"</b> — está na agenda de Comunicados."):"Agenda aqui e ele entra na agenda de exames:")+'</p><div '+grid+'><label><small>Data do exame</small><br><input id="cvAdmAsoData" type="date" value="2026-12-12" '+inp+'></label><label><small>Horário</small><br><select id="cvAdmAsoHora" '+inp+'>'+AG_HORAS.map(function(x){return '<option>'+x+'</option>';}).join("")+'</select></label></div><button class="acao" style="margin-top:10px" onclick="cvAdmAsoAgendar()">📅 Agendar o exame</button> <button class="acao" style="margin-top:10px" onclick="mostrar(\'aso\')">Abrir Saúde e Segurança</button>');
 h+=bloco("epi","🦺 Ficha de EPI",!!(c.iniciou&&nasceu&&!nEpi),!c.iniciou?"só gera ao finalizar a admissão":(nasceu?(nEpi?nEpi+" EPIs pendentes":"entregues ✔"):"aguardando"),'<p style="font-size:13px">A ficha de EPI só é gerada quando o processo de admissão finalizar (ele iniciou) — aí os EPIs obrigatórios do setor dele entram como pendentes pro almoxarifado.</p><button class="acao" onclick="mostrar(\'epi\')">Abrir ficha de EPI</button>');
-const docsLista=["Contrato de trabalho","Termo de confidencialidade","Contrato de experiência","Ficha de registro","Termo de uso de equipamentos","Autorização de desconto em folha"];
+const docsLista=CV_DOCS_LISTA;
 const docEstado=function(doc){
+const pend=E.assinPend.find(function(x){return x.quem===c.nome&&x.doc===doc;});
 const ok=E.assinOk.find(function(x){return x.quem===c.nome&&x.doc===doc;});
-if(ok)return {t:'<span class="tag verde">✔ assinado em '+ok.data+'</span>',b:""};
-if(E.assinPend.some(function(x){return x.quem===c.nome&&x.doc===doc;}))return {t:'<span class="tag amarelo">📨 enviado — aguardando ele assinar</span>',b:""};
+const mv=DOC_MODELOS[doc]?DOC_MODELOS[doc].v:1;
+const ref=pend||ok;let desat=false,motivo="";
+if(ref){if(ref.modeloV&&ref.modeloV<mv){desat=true;motivo="modelo atualizado";}else if(ref.dados&&ref.dados!==cvDadosSnapshot(c)){desat=true;motivo="dados dele mudaram (horário, salário...)";}}
+const ver='<button class="acao" onclick="cvBaixarDocPreenchido(\''+doc+'\')">👁️ Ver preenchido</button>';
+if(desat)return {t:'<span class="tag rosa">🔄 '+motivo+' — enviar novo</span>',b:'<button class="acao" onclick="cvAdmEnviarDocNome(\''+doc+'\')">🔄 Enviar novo</button>'+ver};
+if(pend)return {t:'<span class="tag amarelo">📨 enviado — aguardando ele assinar</span>',b:ver};
+if(ok)return {t:'<span class="tag verde">✔ assinado em '+ok.data+'</span>',b:ver};
 return {t:'<span class="tag rosa">não enviado</span>',b:'<button class="acao" onclick="cvAdmEnviarDocNome(\''+doc+'\')">📨 Enviar</button>'};
 };
 const docsHtml=docsLista.map(function(doc){const e=docEstado(doc);return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:7px 0"><span style="flex:1;min-width:200px">📄 <b>'+doc+'</b></span>'+e.t+e.b+'</div>';}).join("");
 const meusPend=E.assinPend.filter(function(x){return x.quem===c.nome;});
 const meusOk=E.assinOk.filter(function(x){return x.quem===c.nome;});
-h+=bloco("docs","📄 Documentos para ele assinar",!!meusOk.length&&!meusPend.length,(meusPend.length?meusPend.length+" enviado(s) aguardando assinatura":(meusOk.length?"assinados ✔":"nenhum enviado")),'<p style="font-size:13px">Cada documento tem o seu botão — envia um por um, e ele aparece na hora no portal dele, em Assinaturas, pra ele assinar.</p>'+docsHtml);
+h+=bloco("docs","📄 Documentos para ele assinar",!!meusOk.length&&!meusPend.length,(meusPend.length?meusPend.length+" enviado(s) aguardando assinatura":(meusOk.length?"assinados ✔":"nenhum enviado")),'<p style="font-size:13px">Cada documento tem o seu botão — o portal <b>preenche o modelo com os dados dele</b> e anexa; envia um por um, e ele aparece na hora no portal dele, em Assinaturas, pra ele assinar.</p><button class="acao" style="margin-top:8px" onclick="cvModelosToggle()">⚙️ Gerenciar modelos dos documentos</button>'+(CV_MODELOS_ABERTO?cvModelosHtml():"")+docsHtml);
 el.innerHTML=h+'</div>';
 }
 function cvAdmSalvar(){
@@ -2113,8 +2152,9 @@ render();cvAbrirAdmissao(CV_ADM_IDX);
 function cvAdmEnviarDocNome(doc){
 const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
 const E=EMP();
-if(E.assinPend.some(function(x){return x.quem===c.nome&&x.doc===doc;})||E.assinOk.some(function(x){return x.quem===c.nome&&x.doc===doc;}))return;
-E.assinPend.unshift({quem:c.nome,doc:doc,dias:0});
+E.assinPend=E.assinPend.filter(function(x){return !(x.quem===c.nome&&x.doc===doc);});
+const mv=DOC_MODELOS[doc]?DOC_MODELOS[doc].v:1;
+E.assinPend.unshift({quem:c.nome,doc:doc,dias:0,modeloV:mv,dados:cvDadosSnapshot(c),anexo:doc+" — preenchido do modelo v"+mv});
 render();cvAbrirAdmissao(CV_ADM_IDX);
 }
 function cvProvToggle(chave){
