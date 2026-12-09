@@ -632,6 +632,12 @@ canvas{max-width:100%!important}
 <table><thead><tr><th>Candidato</th><th>Vaga</th><th>Etapa</th><th>DISC</th></tr></thead><tbody id="tabAdm"></tbody></table>
 </section>
 
+<section id="seguroConta">
+<h2>🛡️ Seguro de Vida e Contas Bancárias</h2>
+<p class="sub">Módulo em configuração — aqui vão ficar as planilhas que você manda para a seguradora e para o banco, montadas sozinhas com os dados dos cadastros de admissão.</p>
+<div id="seguroContaConteudo"></div>
+</section>
+
 <!-- CADASTRO DE CURRÍCULOS -->
 <section id="curriculos">
 <h2>📋 Gestão de Currículos e Vagas</h2><p class="sub" id="cvSub"></p>
@@ -2064,8 +2070,8 @@ h+='<p style="font-size:13px;margin-top:8px">Cada cadastro abre pra fazer — e 
 h+=bloco("dados","🪪 Dados principais",!!r.matricula,r.matricula?"matrícula "+r.matricula:"sem matrícula",'<div '+grid+'><label><small>Matrícula</small><br><input id="cvAdmMat" value="'+(r.matricula||"")+'" placeholder="Ex.: 1042" '+inp+'></label><label><small>Data de início</small><br><input id="cvAdmInicio" type="date" value="'+(c.inicio?c.inicio.split("/").reverse().join("-"):"2026-12-15")+'" '+inp+'></label></div>'+salvar);
 h+=bloco("salario","💰 Salário e adicionais",!!r.salario,r.salario?"R$ "+r.salario+(r.adicionais?" + adicionais":""):"a definir",'<div '+grid+'><label><small>Salário (R$)</small><br><input id="cvAdmSal" value="'+(r.salario||String(c.salario||"").replace(/\D/g,""))+'" placeholder="Ex.: 3200" '+inp+'></label><label><small>Adicionais (se tiver)</small><br><input id="cvAdmAdic" value="'+(r.adicionais||"")+'" placeholder="Ex.: Insalubridade 20%, periculosidade 30%, adicional noturno" '+inp+'></label></div>'+salvar);
 h+=bloco("ponto","⏱️ Ponto (Secullum)",!!(p.ponto&&p.ponto.ok),(p.ponto&&p.ponto.ok)?"enviado ✔":"pendente",'<div '+grid+'><label><small>Nº folha (ponto)</small><br><input id="cvAdmFolha" value="'+(r.folha||"")+'" placeholder="Nº no sistema de ponto" '+inp+'></label><label><small>Horário de trabalho</small><br><select id="cvAdmHor" '+inp+'>'+horas.map(function(x){return '<option'+(r.horario===x?" selected":"")+'>'+x+'</option>';}).join("")+'</select></label></div>'+salvar+provBtn("ponto","Marcar enviado pro ponto"));
-h+=bloco("conta","🏦 Conta no banco",!!(p.conta&&p.conta.ok),(p.conta&&p.conta.ok)?"conta aberta ✔":"pendente",'<div '+grid+'><label><small>Banco</small><br><input id="cvAdmBanco" value="'+(r.banco||"")+'" placeholder="Ex.: Sicoob" '+inp+'></label><label><small>Agência</small><br><input id="cvAdmAg" value="'+(r.agencia||"")+'" placeholder="Ex.: 0123-4" '+inp+'></label><label><small>Conta</small><br><input id="cvAdmConta" value="'+(r.conta||"")+'" placeholder="Ex.: 12345-6" '+inp+'></label></div>'+salvar+provBtn("conta","Marcar conta aberta"));
-h+=bloco("seguro","🛡️ Seguro de vida",!!(p.seguro&&p.seguro.ok),(p.seguro&&p.seguro.ok)?"incluído ✔":"pendente",'<div '+grid+'><label><small>Seguradora</small><br><input id="cvAdmSeguradora" value="'+(r.seguradora||"")+'" placeholder="Ex.: Porto Seguro" '+inp+'></label><label><small>Cobertura (R$)</small><br><input id="cvAdmSeguroValor" value="'+(r.seguroValor||"")+'" placeholder="Ex.: 50000" '+inp+'></label></div>'+salvar+provBtn("seguro","Marcar incluído no seguro"));
+h+=bloco("conta","🏦 Conta no banco",!!(p.conta&&p.conta.ok),(p.conta&&p.conta.ok)?"conta aberta ✔":"pendente",'<div '+grid+'><label><small>Banco</small><br><input id="cvAdmBanco" value="'+(r.banco||"")+'" placeholder="Ex.: Sicoob" '+inp+'></label><label><small>Agência</small><br><input id="cvAdmAg" value="'+(r.agencia||"")+'" placeholder="Ex.: 0123-4" '+inp+'></label><label><small>Conta</small><br><input id="cvAdmConta" value="'+(r.conta||"")+'" placeholder="Ex.: 12345-6" '+inp+'></label></div>'+salvar+provBtn("conta","Marcar conta aberta")+'<button class="acao" style="margin-top:10px;margin-left:8px" onclick="mostrar(\'seguroConta\')">🏦 Ir para o módulo de contas e seguro</button>');
+h+=bloco("seguro","🛡️ Seguro de vida",!!(p.seguro&&p.seguro.ok),(p.seguro&&p.seguro.ok)?"incluído ✔":"pendente",'<div '+grid+'><label><small>Seguradora</small><br><input id="cvAdmSeguradora" value="'+(r.seguradora||"")+'" placeholder="Ex.: Porto Seguro" '+inp+'></label><label><small>Cobertura (R$)</small><br><input id="cvAdmSeguroValor" value="'+(r.seguroValor||"")+'" placeholder="Ex.: 50000" '+inp+'></label></div>'+salvar+provBtn("seguro","Marcar incluído no seguro")+'<button class="acao" style="margin-top:10px;margin-left:8px" onclick="mostrar(\'seguroConta\')">🛡️ Ir para o módulo de contas e seguro</button>');
 h+=bloco("aso","🩺 ASO admissional",!!ag,ag?"agendado "+ag.data+" às "+ag.hora:(aso?aso.status:"nasce na admissão"),'<p style="font-size:13px">Exame na <b>UNO Medicina do Trabalho — São Miguel do Oeste</b>. '+(aso?("Situação do ASO dele: <b>"+aso.status+"</b>. "):"")+(ag?("✔ Já agendado para <b>"+ag.data+" às "+ag.hora+"</b> — está na agenda de Comunicados."):"Agenda aqui e ele entra na agenda de exames:")+'</p><div '+grid+'><label><small>Data do exame</small><br><input id="cvAdmAsoData" type="date" value="2026-12-12" '+inp+'></label><label><small>Horário</small><br><select id="cvAdmAsoHora" '+inp+'>'+AG_HORAS.map(function(x){return '<option>'+x+'</option>';}).join("")+'</select></label></div><button class="acao" style="margin-top:10px" onclick="cvAdmAsoAgendar()">📅 Agendar o exame</button> <button class="acao" style="margin-top:10px" onclick="mostrar(\'aso\')">Abrir Saúde e Segurança</button>');
 h+=bloco("epi","🦺 Ficha de EPI",nasceu&&!nEpi,nasceu?(nEpi?nEpi+" EPIs pendentes":"entregues ✔"):"nasce na admissão",'<p style="font-size:13px">A ficha nasce sozinha na admissão, com os EPIs obrigatórios do setor dele. As entregas são feitas pelo almoxarifado, com a foto de quem recebe.</p><button class="acao" onclick="mostrar(\'epi\')">Abrir ficha de EPI</button>');
 const docsLista=["Contrato de trabalho","Termo de confidencialidade","Contrato de experiência","Ficha de registro","Termo de uso de equipamentos","Autorização de desconto em folha"];
@@ -2105,6 +2111,16 @@ c.prov=c.prov||{};
 const atual=c.prov[chave]||{};
 c.prov[chave]={ok:!atual.ok,data:"09/12/2026"};
 renderAdmissaoTela();
+}
+function renderSeguroConta(){
+const el=document.getElementById("seguroContaConteudo");if(!el)return;
+if(["admin","rh","direcao"].indexOf(perfil)<0){el.innerHTML="";return;}
+const seg=CURRICULOS.filter(function(c){return c.prov&&c.prov.seguro&&c.prov.seguro.ok;});
+const con=CURRICULOS.filter(function(c){return c.prov&&c.prov.conta&&c.prov.conta.ok;});
+let h='<div class="painel"><h3>🚧 Em configuração</h3><p>Quando configurarmos, este módulo monta as planilhas de envio:</p><p style="margin-top:6px;line-height:1.7">🛡️ <b>Seguro de vida</b> — a lista para a seguradora, com os dados de cada pessoa incluída.<br>🏦 <b>Contas bancárias</b> — a lista para o banco abrir as contas salário.</p><p style="margin-top:6px">Tudo sai dos cadastros de admissão (vinculado) — nada de digitar de novo.</p>';
+h+='<p style="margin-top:8px;line-height:1.7">🛡️ Já incluídos no seguro: <b>'+(seg.length?seg.map(function(c){return c.nome;}).join(", "):"ninguém ainda")+'</b><br>🏦 Contas já abertas: <b>'+(con.length?con.map(function(c){return c.nome;}).join(", "):"ninguém ainda")+'</b></p>';
+h+='<button class="acao" style="margin-top:10px" onclick="mostrar(\'curriculos\')">← Voltar para Gestão de Currículos e Vagas</button>';
+el.innerHTML=h+'</div>';
 }
 function renderGestaoCandidatos(){
 const el=document.getElementById("cvGestao");if(!el)return;
@@ -2213,7 +2229,7 @@ if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades+" "+c.area+
 if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>c.status===status);
 el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button> <button class="acao" style="padding:8px 14px;font-size:13px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
-cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();renderAdmissoes();
+cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();renderAdmissoes();renderSeguroConta();
 }
 function cvEtapas(c){
 const et=[["Ok do RH",!!c.envGestor],["Retorno do gestor",!!c.gestorRetorno],["Entrevista",!!c.entrevista],["Aprovado",c.status==="Aprovado"],["Primeiro login",!!c.loginOk],["Dados e documentos",!!c.cadastroOk],["Aceite do RH",!!c.aceite],["Contratos liberados",!!c.rhOk],["Assinou",!!c.assinou],["Integração",!!c.integracao],["Início",!!c.iniciou]];
