@@ -134,7 +134,8 @@ label{font-family:var(--fonte-corpo);font-weight:600;font-size:14px;color:#5b463
 button.acao{font-family:var(--fonte-titulo);background:var(--grad2);color:#fff;border:none;padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px;letter-spacing:.01em}
 button.acao:hover{opacity:.9}
 .tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
-.btn-voltar{padding:9px 20px !important;font-size:14.5px !important;line-height:1.25 !important;border-radius:999px !important;min-height:38px}
+.cv-acoes{display:flex;flex-direction:column;gap:6px}.cv-acoes .acao{width:100%;text-align:center;padding:8px 10px;font-size:13.5px;margin:0;box-sizing:border-box}
+.btn-voltar{height:38px !important;min-height:38px !important;padding:0 20px !important;font-size:14.5px !important;line-height:1 !important;border-radius:999px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important}
 .verde{background:#e6efe0;color:#4a6b45}.amarelo{background:#fdf3dd;color:#7a5a2e}.rosa{background:#f6e3d8;color:#8a5a44}.roxo{background:#ece2d5;color:#6b4f3f}
 .org{display:flex;flex-wrap:wrap;gap:12px}
 .org div{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 12px rgba(0,0,0,.08);min-width:180px;border-top:5px solid var(--ig-rosa)}
@@ -252,7 +253,7 @@ canvas{max-width:100%!important}
 </style>
 </head>
 <body>
-<div id="barraCandidato"><div><b>👋 Portal do Candidato</b><span> — 1 Ficha de interesse → 2 Status → 3 Login e senha → 4 Primeiro acesso → 5 Área do colaborador</span></div><button onclick="sairModoCandidato()">Voltar ao modo demonstração (Admin)</button></div>
+<div id="barraCandidato"><div><b>👋 Portal do Candidato</b><span> — 1 Ficha de interesse → 2 Status → 3 Login e senha → 4 Primeiro acesso → 5 Área do colaborador</span></div><button class="acao btn-voltar" onclick="sairModoCandidato()">Voltar ao modo demonstração (Admin)</button></div>
 <div class="layout">
 <aside>
 <div class="logo"><div class="icone-logo">👥</div><h1 id="logoNome">🌈 Sol &amp; Cia</h1><p>Gestão de Pessoas</p></div>
@@ -512,7 +513,7 @@ canvas{max-width:100%!important}
 <div id="paFotoPrevia" style="margin:10px 0"></div>
 <p style="font-size:13px;color:#666">🤳 A selfie é <b>obrigatória</b> — sem ela, não dá para continuar. É ela que vai para o seu perfil e serve para assinar os documentos. A foto não sai do seu navegador nesta demo.</p>
 <p id="paErro2" style="color:#b5654a;font-weight:700"></p>
-<button class="acao" onclick="paMostrarPasso(1)">← Voltar</button>
+<button class="acao btn-voltar" onclick="paMostrarPasso(1)">← Voltar</button>
 <button class="acao" onclick="paValidarPasso2()">Continuar para o resultado do DISC →</button>
 </div></div>
 
@@ -523,7 +524,7 @@ canvas{max-width:100%!important}
 <div id="paDiscResultado" style="margin-top:12px"></div>
 <p id="paErro3" style="color:#b5654a;font-weight:700"></p>
 <div id="paDiscPerguntas"></div>
-<button class="acao" onclick="paMostrarPasso(2)">← Voltar</button>
+<button class="acao btn-voltar" onclick="paMostrarPasso(2)">← Voltar</button>
 <button class="acao" onclick="paCalcularDisc()">Ver meu resultado do DISC</button>
 <button class="acao" id="paBtnDiscCont" style="display:none" onclick="paMostrarPasso(4)">Continuar para a revisão →</button>
 </div></div>
@@ -534,7 +535,7 @@ canvas{max-width:100%!important}
 <p>Confira tudo antes de enviar. Se algo estiver errado, volte no passo e corrija. 🙂</p>
 <div id="paResumo"></div>
 <p id="paErro4" style="color:#b5654a;font-weight:700"></p>
-<button class="acao" onclick="paMostrarPasso(3)">← Voltar</button>
+<button class="acao btn-voltar" onclick="paMostrarPasso(3)">← Voltar</button>
 <button class="acao" onclick="paEnviarCadastro()">📨 Enviar cadastro para o RH</button>
 </div></div>
 
@@ -546,7 +547,7 @@ canvas{max-width:100%!important}
 <p style="font-size:13px;color:#666">Status preparados para ligar depois (demo): cadastro aguardando análise • DISC feito • liberação pelo RH. As telas do RH e do gestor ainda não existem — este é só o lado do colaborador.</p>
 <button class="acao" onclick="paMostrarParabens()">✅ Simular liberação do RH (demo)</button>
 <button class="acao" style="background:#8a6d5c;margin-left:8px" onclick="paRecomecar()">🔄 Recomeçar teste do zero</button>
-<button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="mostrar('painel')">Voltar ao início</button>
+<button class="acao btn-voltar" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="mostrar('painel')">Voltar ao início</button>
 </div></div>
 
 <!-- CRIAR LOGIN E SENHA (só depois de aprovado e liberado) -->
@@ -675,7 +676,8 @@ canvas{max-width:100%!important}
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <select id="cvFiltroArea" onchange="renderCV()" style="flex:1;min-width:160px"><option value="">Todas as áreas</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
 <select id="cvFiltroStatus" onchange="renderCV()" style="flex:1;min-width:160px"><option value="">Todos os status</option><option>Novo</option><option>Em análise</option><option>Entrevista</option><option>Aprovado</option><option>Reprovado</option><option>Banco de talentos</option></select>
-</div></div>
+</div>
+<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="acao" onclick="cvVerTodos()">📋 Ver todos os currículos</button><span id="cvTotalTxt" style="font-size:13px;color:#8a7364"></span></div></div>
 <div id="cvDetalhe"></div>
 <table><thead><tr><th>Candidato</th><th>Cargo / Área</th><th>Resumo do currículo</th><th>Vaga vinculada</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabCV"></tbody></table>
 <p style="margin-top:12px">💡 Dica: um currículo do banco pode ser vinculado a uma vaga aberta em <b>Abertura de Vagas</b> — o candidato entra no processo de Recrutamento e Seleção.</p>
@@ -2371,6 +2373,7 @@ const sec=document.getElementById(id);if(!sec)return;
 const anterior=window._ultimaSec||null;
 if(!VOLTANDO&&anterior&&anterior!==id)HIST_PAG.push(anterior);
 window._ultimaSec=id;
+sec.querySelectorAll("button").forEach(function(x){if(/voltar/i.test(x.textContent||""))x.classList.add("btn-voltar");});
 if(VOLTAR_SKIP.indexOf(id)>=0)return;
 if(sec.querySelector(":scope > .btn-voltar"))return;
 const b=document.createElement("button");b.className="acao btn-voltar";b.textContent="← Voltar";b.style.marginBottom="12px";b.onclick=function(){voltarPagina();};
@@ -2385,6 +2388,7 @@ function ir(modulo){if(modulo==="fale-rh"){mostrar("fale-rh");return;}if(modulo=
 function irDocumentos(btn){mostrar("assinaturas",btn);}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
 function statusTag(s){return s==="Entrevista"||s==="Entrevista agendada"||s==="Aprovado"?"verde":s==="Novo"||s==="Em análise"||s==="Com o gestor"?"amarelo":s==="Reprovado"?"rosa":"roxo";}
+function cvVerTodos(){const b=document.getElementById("cvBusca");if(b)b.value="";const a=document.getElementById("cvFiltroArea");if(a)a.value="";const s=document.getElementById("cvFiltroStatus");if(s)s.value="";renderCV();const t=document.getElementById("tabCV");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}
 function renderCV(){
 const el=document.getElementById("tabCV");if(!el)return;
 let lista=CURRICULOS;
@@ -2395,6 +2399,7 @@ const status=document.getElementById("cvFiltroStatus").value;
 if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades+" "+c.area+" "+c.escolaridade+" "+c.vaga).toLowerCase().includes(busca));
 if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>c.status===status);
+const tt=document.getElementById("cvTotalTxt");if(tt)tt.textContent="— mostrando "+lista.length+" de "+CURRICULOS.length+" currículos";
 el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button> <button class="acao" style="padding:8px 14px;font-size:13px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
 cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();renderAdmissoes();renderSeguroConta();
 }
@@ -2602,7 +2607,7 @@ cols.forEach(function(titulo,ci){
 const pessoas=lista.filter(function(c){return cvColuna(c)===ci;});
 h+='<div style="flex:1 0 218px;background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><b style="font-size:13.5px">'+titulo+'</b><span class="tag amarelo">'+pessoas.length+'</span></div>';
 if(!pessoas.length)h+='<p style="font-size:12.5px;color:#8a7a6a">—</p>';
-h+=pessoas.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="background:#fff;border:1px solid #ead9c2;border-radius:10px;padding:9px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px">'+fotoHtml(c.nome,36)+'<div><b style="font-size:13.5px">'+c.nome+'</b><br><small>'+c.cargo+'</small></div></div><small>💼 '+(c.vaga||"—")+' • 👔 '+cvGestorDe(c)+'</small>'+(c.entrevista?'<br><small>📅 entrevista '+c.entrevista.data+' às '+c.entrevista.hora+'</small>':"")+(c.status==="Aprovado"?'<br><small>🩺 exame admissional: '+(c.asoFeito?'<b>✔ realizado</b>':(ASO_AGENDA[c.nome]?'agendado '+ASO_AGENDA[c.nome].data:'⏳ não agendado'))+'</small>':"")+'<br><small>🕐 '+cvDiasCard(c)+' no processo</small><div style="margin-top:7px">'+cvProximaAcao(c,i)+'</div></div>';}).join("");
+h+=pessoas.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="background:#fff;border:1px solid #ead9c2;border-radius:10px;padding:9px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px">'+fotoHtml(c.nome,36)+'<div><b style="font-size:13.5px">'+c.nome+'</b><br><small>'+c.cargo+'</small></div></div><small>💼 '+(c.vaga||"—")+' • 👔 '+cvGestorDe(c)+'</small>'+(c.entrevista?'<br><small>📅 entrevista '+c.entrevista.data+' às '+c.entrevista.hora+'</small>':"")+(c.status==="Aprovado"?'<br><small>🩺 exame admissional: '+(c.asoFeito?'<b>✔ realizado</b>':(ASO_AGENDA[c.nome]?'agendado '+ASO_AGENDA[c.nome].data:'⏳ não agendado'))+'</small>':"")+'<br><small>🕐 '+cvDiasCard(c)+' no processo</small><div class="cv-acoes" style="margin-top:8px">'+cvProximaAcao(c,i)+'</div></div>';}).join("");
 h+='</div>';
 });
 el.innerHTML=h+'</div></div>';
@@ -3586,7 +3591,7 @@ const busca=document.getElementById("fiBuscaPainel");if(busca)busca.style.displa
 const el=document.getElementById("fiStatus");if(!el)return;
 if(paLogado()){el.style.display="none";return;}
 el.style.display="block";
-el.innerHTML='<h3>👀 Acompanhe a sua ficha</h3><p>Voltou depois para consultar o status da sua ficha? Digite só o seu CPF aqui dentro para ver se está Aguardando, Aprovado ou Reprovado.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><label><b>Seu CPF (só números)</b></label><input id="fiAcompanhaCpf" placeholder="Ex.: 12345678900" inputmode="numeric"><p id="fiAcompanhaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="fiBuscarStatusPorCpf()">🔎 Ver o resultado da minha ficha</button><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p></div>'+codigoAprovacaoBox("fi")+'<div id="fiAcompanhaResultado"></div><p style="margin-top:10px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">← Voltar para a ficha de interesse</button></p>';
+el.innerHTML='<h3>👀 Acompanhe a sua ficha</h3><p>Voltou depois para consultar o status da sua ficha? Digite só o seu CPF aqui dentro para ver se está Aguardando, Aprovado ou Reprovado.</p><div style="background:#fbf3e8;border-radius:12px;padding:12px;margin:10px 0"><label><b>Seu CPF (só números)</b></label><input id="fiAcompanhaCpf" placeholder="Ex.: 12345678900" inputmode="numeric"><p id="fiAcompanhaErro" style="color:#b5654a;font-weight:700"></p><button class="acao" onclick="fiBuscarStatusPorCpf()">🔎 Ver o resultado da minha ficha</button><p style="font-size:13px;color:#666">A ordem é: primeiro Aguardando, depois Aprovado ou Reprovado. Só o Aprovado libera a próxima etapa.</p></div>'+codigoAprovacaoBox("fi")+'<div id="fiAcompanhaResultado"></div><p style="margin-top:10px"><button class="acao btn-voltar" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">← Voltar para a ficha de interesse</button></p>';
 const sec=document.getElementById("fichaInteresse");if(sec)sec.scrollIntoView({behavior:"smooth"});
 }
 function fiBuscarStatusPorCpf(){
