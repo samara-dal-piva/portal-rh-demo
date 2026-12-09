@@ -339,18 +339,21 @@ canvas{max-width:100%!important}
 <p class="sub">Clique em um cartão para abrir o módulo.</p>
 <div class="painel" id="resumoGestor" style="display:none"></div>
 <div class="kpis" id="kpisGerais">
-<div class="kpi"><div class="icone">👥</div><div><div class="rotulo" id="kpiColabRotulo">Total de Colaboradores</div><div class="valor" id="kpiColab">87</div><div class="var verde-txt">↑ +2%</div></div></div>
 <div class="kpi"><div class="icone">💰</div><div><div class="rotulo" id="kpiFolhaRotulo">Custo Total da Folha</div><div class="valor" id="kpiFolhaValor">R$ 412.000,00</div><div class="var" id="kpiFolhaVar">Ano: R$ 4.944.000 • Média: R$ 412.000/mês</div></div></div>
 <div class="kpi"><div class="icone">🎁</div><div><div class="rotulo" id="kpiContratRotulo">Total de Benefícios Pagos</div><div class="valor" id="kpiContrat">R$ 52.400,00</div><div class="var" id="kpiBenefVar">Ano: R$ 628.800 • Média: R$ 52.400/mês</div></div></div>
 <div class="kpi"><div class="icone">🧾</div><div><div class="rotulo" id="kpiDeslRotulo">Total de Impostos</div><div class="valor" id="kpiDesl">R$ 68.000,00</div><div class="var" id="kpiImpostoVar">Ano: R$ 816.000 • Média: R$ 68.000/mês</div></div></div>
 </div>
 <div class="dash" id="dashGeral" style="grid-template-columns:1fr">
 <div class="card" id="cardIndicadores"><h3>📈 Indicadores Gerais 2026</h3>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(124px,1fr))">
+<div class="cartao" style="text-align:center"><div class="emoji">👥</div><h3 id="kpiColabRotulo">Total de Colaboradores</h3><div class="numero" id="kpiColab">87</div></div>
 <div class="cartao" style="text-align:center;cursor:pointer" onclick="indDetalhe('adm')"><div class="emoji">👥</div><h3>Admissões</h3><div class="numero" id="indAdmNum">12</div><small style="color:#8a7364;font-size:10.5px">👆 clique para ver quem</small></div>
 <div class="cartao" style="text-align:center;cursor:pointer" onclick="indDetalhe('desl')"><div class="emoji">🚪</div><h3>Desligamentos</h3><div class="numero" id="indDeslNum">4</div><small style="color:#8a7364;font-size:10.5px">👆 clique para ver quem</small></div>
 <div class="cartao" style="text-align:center"><div class="emoji">⏰</div><h3>Absenteísmo</h3><div class="numero">2,9%</div></div>
 <div class="cartao" style="text-align:center"><div class="emoji">🔄</div><h3>Turnover</h3><div class="numero">1,8%</div></div>
+<div class="cartao" style="text-align:center;cursor:pointer" onclick="irSSCat()"><div class="emoji">🛡️</div><h3>Dias sem Acidentes</h3><div class="numero" id="indDiasSemAc">—</div><small style="color:#8a7364;font-size:10.5px">👆 clique para ver as CATs</small></div>
+<div class="cartao" style="text-align:center;cursor:pointer" onclick="irSSCat()"><div class="emoji">🚑</div><h3>Acidentes no Mês</h3><div class="numero" id="indAcMes">—</div></div>
+<div class="cartao" style="text-align:center;cursor:pointer" onclick="irSSCat()"><div class="emoji">📅</div><h3>Acidentes no Ano</h3><div class="numero" id="indAcAno">—</div></div>
 </div>
 <div id="indDetalhe" style="display:none;margin-top:12px"></div>
 </div>
@@ -1037,7 +1040,8 @@ canvas{max-width:100%!important}
 
 <!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
 <section id="aso">
-<h2 id="asoTitulo">🛡️ Saúde e Segurança</h2><p class="sub" id="asoSub"></p><h3>🏥 ASO — Atestado de Saúde Ocupacional</h3>
+<h2 id="asoTitulo">🛡️ Saúde e Segurança</h2><p class="sub" id="asoSub"></p><div id="ssAbas" style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px"></div><div id="ssAso">
+<h3>🏥 ASO — Atestado de Saúde Ocupacional</h3>
 <div class="painel" id="asoAlertasPainel" style="background:#fef3c7"><b>⚠️ Alertas de vencimento:</b> <span id="asoAlertas"></span></div>
 <div id="asoGestao"></div>
 <div id="asoMeu"></div>
@@ -1058,7 +1062,7 @@ canvas{max-width:100%!important}
 </div></div>
 <table id="asoTabela"><thead><tr><th>Funcionário</th><th>Área</th><th>Tipo de ASO</th><th>Exame</th><th>Validade</th><th>Médico</th><th>Status</th></tr></thead><tbody id="tabAso"></tbody></table>
 <div class="painel" id="asoRegra" style="background:#fdf6ec"><b>📜 Regra do ASO:</b> o ASO tem uma data de validade. Se faltar mais de 30 dias, está <b>Em dia</b>. Se faltar 30 dias ou menos, aparece <b>Vence em X dias</b>. Depois da data de vencimento, a empresa tem <b>30 dias para regularizar</b> (fazer o novo exame) — nesse período aparece <b>Em período de regularização</b>. Só depois desses 30 dias o ASO fica <b>Vencido</b>. Quando chega um ASO novo, a validade atualiza aqui.<br><br><b>🚪 Regra dos 3 meses (demissional):</b> o último exame <b>admissional ou periódico</b> vale por <b>3 meses</b> para o desligamento. Se a pessoa pedir para sair (ou for desligada) antes de fechar esses 3 meses, <b>não precisa fazer o exame demissional</b> — o desligamento é liberado com o último exame. Passou de 3 meses, o exame demissional é obrigatório.</div>
-<div id="epiBloco">
+</div><div id="ssEpi"><div id="epiBloco">
 <h3 style="margin-top:24px">🦺 Ficha de EPI</h3><p class="sub" id="epiSub"></p>
 <div class="painel" style="background:#fef3c7" id="epiAlerta"></div>
 <div id="epiGestao"></div>
@@ -1071,8 +1075,7 @@ canvas{max-width:100%!important}
 <select id="epiMotivo"><option>Entrega</option><option>Troca</option><option>Devolução</option></select>
 <div id="epiFotoBox" style="margin-top:10px;border:2px dashed #7ba05b;background:#eef7ee;border-radius:12px;padding:10px 12px"><b>🤳 Selfie de quem está recebendo (obrigatória)</b> <span style="font-size:12px;color:#6b543a">— é a assinatura facial da entrega: tire a selfie na hora, ou anexe a foto da pessoa</span><div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="acao" type="button" onclick="epiSelfieAbrir()">🤳 Tirar selfie agora</button><input type="file" id="epiFoto" accept="image/*" capture="user" onchange="epiFotoPrev()"></div><div id="epiSelfieBox" style="display:none;margin-top:8px"><video id="epiSelfieVideo" autoplay playsinline style="width:230px;max-width:100%;border-radius:12px;border:3px solid #7ba05b"></video><div style="margin-top:6px"><button class="acao" type="button" onclick="epiSelfieCapturar()">📸 Capturar selfie</button> <button class="acao" type="button" onclick="epiSelfieFechar()">Cancelar</button></div></div><canvas id="epiSelfieCanvas" style="display:none"></canvas><div id="epiFotoPrev" style="margin-top:6px"></div></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><button class="acao" onclick="epiLancarEntrega()">🦺 Lançar EPI</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div><div id="epiNovoWrap" style="display:none;margin-top:10px;border-top:1px solid #ead9c2;padding-top:8px"><button type="button" class="acao" onclick="epiNovoToggle()">➕ Cadastrar novo EPI ou novo CA</button><div id="epiNovoBox" style="display:none;margin-top:8px"><input id="epiNovoNome" placeholder="Nome do EPI (ex.: Botina de segurança nova)"> <input id="epiNovoCA" placeholder="Novo CA"> <button class="acao" onclick="epiCadastrarNovo()">✔ Cadastrar</button><div id="epiNovoOk" style="margin-top:4px"></div></div></div></div>
-</div>
-</section>
+</div></div><div id="ssLaudos" style="display:none"></div><div id="ssCipa" style="display:none"></div><div id="ssBrigada" style="display:none"></div><div id="ssCat" style="display:none"></div></section>
 
 <!-- TRILHA DE TREINAMENTOS -->
 <section id="trilha">
@@ -2498,6 +2501,113 @@ aberto.saida=ag.hora;if(PJ_REG.aut)aberto.aut=true;const pe=aberto.entrada.split
 pjRegFechar();renderPJ();}
 function pjRegPedirAutorizacao(){const pj=EMP().pj;const hd=pjHorasDe(pj.nome);const prev=PJ_REG.tipo==="entrada"?hd.entradaPrev:hd.saidaPrev;const msg="Olá! Sou "+pj.nome+" (prestador PJ). Preciso de autorização pra registrar minha "+(PJ_REG.tipo==="entrada"?"entrada":"saída")+" fora da tolerância de 30 min — previsto: "+prev+", agora: "+pjAgora().hora+".";window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");}
 function pjRegAutorizado(){PJ_REG.aut=true;pjRegConfirmar();}
+
+let SS_ABA="aso";
+let LAUDO_ANO="2026";
+const SS_LAUDO_TIPOS=[{k:"PCMSO",nome:"PCMSO — Programa de Controle Médico de Saúde Ocupacional"},{k:"LTCAT",nome:"LTCAT — Laudo Técnico das Condições Ambientais do Trabalho"},{k:"PPRA",nome:"PPRA — Programa de Prevenção de Riscos Ambientais"}];
+let SS_LAUDOS={sol:{"2026":{PCMSO:{arquivo:"pcmso-sol-2026.pdf",data:"03/02/2026"},LTCAT:{arquivo:"ltcat-sol-2026.pdf",data:"03/02/2026"},PPRA:null},"2025":{PCMSO:{arquivo:"pcmso-sol-2025.pdf",data:"10/02/2025"},LTCAT:null,PPRA:{arquivo:"ppra-sol-2025.pdf",data:"10/02/2025"}}},horizonte:{"2026":{PCMSO:{arquivo:"pcmso-horizonte-2026.pdf",data:"20/01/2026"},LTCAT:null,PPRA:null},"2025":{PCMSO:{arquivo:"pcmso-horizonte-2025.pdf",data:"22/01/2025"},LTCAT:{arquivo:"ltcat-horizonte-2025.pdf",data:"22/01/2025"},PPRA:{arquivo:"ppra-horizonte-2025.pdf",data:"22/01/2025"}}}};
+let SS_CIPA={sol:{gestao:"2026/2027",presidente:"Ana Souza",vice:"Carlos Silva",secretario:"Beatriz Lima",membros:[{nome:"Lucas Mendes",papel:"Titular",origem:"Empregados"},{nome:"Fernanda Alves",papel:"Titular",origem:"Empregador"},{nome:"Marcos Vieira",papel:"Suplente",origem:"Empregador"}]},horizonte:{gestao:"2026/2027",presidente:"Juliana Prado",vice:"Bruno Ferreira",secretario:"Rafael Duarte",membros:[{nome:"Larissa Souza",papel:"Titular",origem:"Empregados"},{nome:"Rafael Duarte",papel:"Suplente",origem:"Empregados"}]}};
+let SS_BRIGADA={sol:{coordenador:"Marcos Vieira",vice:"Carlos Silva",membros:[{nome:"Ana Souza"},{nome:"Lucas Mendes"},{nome:"Beatriz Lima"}]},horizonte:{coordenador:"Juliana Prado",vice:"Rafael Duarte",membros:[{nome:"Bruno Ferreira"},{nome:"Larissa Souza"}]}};
+let SS_CATS={sol:[{func:"Carlos Silva",data:"18/11/2026",tipo:"Típico",desc:"Corte leve na mão esquerda ao manusear uma chapa.",docs:{cat:{arquivo:"cat-carlos-silva-18112026.pdf",data:"18/11/2026"},investigacao:{arquivo:"investigacao-carlos-silva.pdf",data:"25/11/2026"},afastamento:null,atestado:{arquivo:"atestado-carlos-silva.pdf",data:"18/11/2026"}}},{func:"Lucas Mendes",data:"10/03/2026",tipo:"Típico",desc:"Torção no tornozelo ao descer da plataforma.",docs:{cat:{arquivo:"cat-lucas-mendes-10032026.pdf",data:"10/03/2026"},investigacao:{arquivo:"investigacao-lucas-mendes.pdf",data:"17/03/2026"},afastamento:{arquivo:"afastamento-lucas-mendes.pdf",data:"12/03/2026"},atestado:{arquivo:"atestado-lucas-mendes.pdf",data:"10/03/2026"}}}],horizonte:[{func:"Juliana Prado",data:"02/12/2026",tipo:"Trajeto",desc:"Queda no trajeto para o trabalho, sem fratura.",docs:{cat:{arquivo:"cat-juliana-prado-02122026.pdf",data:"02/12/2026"},investigacao:null,afastamento:null,atestado:{arquivo:"atestado-juliana-prado.pdf",data:"02/12/2026"}}},{func:"Bruno Ferreira",data:"22/07/2026",tipo:"Típico",desc:"Pancada leve no braço durante a descarga.",docs:{cat:{arquivo:"cat-bruno-ferreira-22072026.pdf",data:"22/07/2026"},investigacao:{arquivo:"investigacao-bruno-ferreira.pdf",data:"29/07/2026"},afastamento:null,atestado:{arquivo:"atestado-bruno-ferreira.pdf",data:"22/07/2026"}}}]};
+const SS_CAT_DOCS=[{k:"cat",nome:"📄 CAT"},{k:"investigacao",nome:"🔎 Investigação do Acidente"},{k:"afastamento",nome:"📅 Afastamento"},{k:"atestado",nome:"🩺 Atestado"}];
+function ssPermitidas(){if(perfil==="almox")return["epi"];if(perfil==="funcionario")return["aso","epi","cipa","brigada"];if(perfil==="gestor")return["aso","epi","cipa","brigada"];if(perfil==="admin"||perfil==="rh"||perfil==="direcao")return["aso","laudos","epi","cipa","brigada","cat"];return["aso"];}
+function ssAba(k){const perm=ssPermitidas();if(perm.indexOf(k)<0)k=perm[0];SS_ABA=k;renderSS();}
+function irSSCat(){mostrar('aso');ssAba('cat');const el=document.getElementById('ssAbas');if(el)el.scrollIntoView({block:'start'});}
+function ssDataParse(s){const p=(s||"").split("/");if(p.length!==3)return null;return new Date(+p[2],+p[1]-1,+p[0]);}
+function ssCalcAcidentes(){const lista=SS_CATS[empresa]||[];const hoje=new Date(2026,11,9);let ultimo=null,mes=0,ano=0;lista.forEach(function(c){const d=ssDataParse(c.data);if(!d)return;if(d.getFullYear()===2026){ano++;if(d.getMonth()===11)mes++;}if(!ultimo||d>ultimo)ultimo=d;});const dias=ultimo?Math.floor((hoje-ultimo)/86400000):null;return{dias:dias,mes:mes,ano:ano};}
+function ssPodeEditar(){return["admin","rh","direcao"].indexOf(perfil)>=0;}
+function ssOptsFunc(sel){return FUNC.map(function(f){return '<option value="'+f.nome+'"'+(f.nome===sel?' selected':'')+'>'+f.nome+'</option>';}).join("");}
+function ssSetorDe(nome){const f=FUNC.find(function(x){return x.nome===nome;});return f?f.area:"—";}
+function renderSS(){
+  const perm=ssPermitidas();if(perm.indexOf(SS_ABA)<0)SS_ABA=perm[0];
+  const abasEl=document.getElementById("ssAbas");
+  if(abasEl){if(perfil==="almox"){abasEl.style.display="none";}else{abasEl.style.display="flex";const defs=[["aso","🏥 ASO"],["laudos","📋 Laudos"],["epi","🦺 Fichas de EPI"],["cipa","🗳️ CIPA"],["brigada","🧯 Brigada"],["cat","🚑 CAT"]];abasEl.innerHTML=defs.filter(function(d){return perm.indexOf(d[0])>=0;}).map(function(d){const at=SS_ABA===d[0];return '<button onclick="ssAba(\''+d[0]+'\')" style="border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;cursor:pointer;'+(at?'background:#8a5a44;color:#fff;border:1.5px solid #8a5a44':'background:#fff;color:#8a5a44;border:1.5px solid #d9c3ae')+'">'+d[1]+'</button>';}).join("");}}
+  const mapa={aso:"ssAso",laudos:"ssLaudos",epi:"ssEpi",cipa:"ssCipa",brigada:"ssBrigada",cat:"ssCat"};
+  Object.keys(mapa).forEach(function(k){const el=document.getElementById(mapa[k]);if(el)el.style.display=(SS_ABA===k)?"":"none";});
+  const elL=document.getElementById("ssLaudos");if(elL)elL.innerHTML=ssLaudosHtml();
+  const elC=document.getElementById("ssCipa");if(elC)elC.innerHTML=ssCipaHtml();
+  const elB=document.getElementById("ssBrigada");if(elB)elB.innerHTML=ssBrigadaHtml();
+  const elT=document.getElementById("ssCat");if(elT)elT.innerHTML=ssCatHtml();
+  const calc=ssCalcAcidentes();
+  const d1=document.getElementById("indDiasSemAc");if(d1)d1.textContent=(calc.dias===null?"—":calc.dias);
+  const d2=document.getElementById("indAcMes");if(d2)d2.textContent=calc.mes;
+  const d3=document.getElementById("indAcAno");if(d3)d3.textContent=calc.ano;
+}
+function ssLaudosHtml(){
+  const anos=Object.keys(SS_LAUDOS[empresa]||{}).sort().reverse();if(anos.indexOf(LAUDO_ANO)<0)LAUDO_ANO=anos[0];
+  const dados=(SS_LAUDOS[empresa]||{})[LAUDO_ANO]||{};const ed=ssPodeEditar();
+  let h='<div class="card"><h3>📋 Laudos de Segurança — por ano</h3><p class="sub">PCMSO, LTCAT e PPRA da empresa. Selecione o ano para ver, anexar ou baixar cada laudo.</p>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">'+anos.map(function(a){const at=a===LAUDO_ANO;return '<button onclick="ssLaudoIrAno(\''+a+'\')" style="border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;'+(at?'background:#8a5a44;color:#fff;border:1.5px solid #8a5a44':'background:#fff;color:#8a5a44;border:1.5px solid #d9c3ae')+'">'+a+'</button>';}).join("");
+  if(ed)h+='<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><input id="ssLaudoAnoNovo" placeholder="Novo ano (ex.: 2027)" style="width:150px"><button class="acao" onclick="ssLaudoNovoAno()">➕ Adicionar ano</button></span>';
+  h+='</div>';
+  SS_LAUDO_TIPOS.forEach(function(t){const d=dados[t.k];
+    h+='<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid #eee0d2;border-radius:12px;padding:12px 14px;margin-bottom:10px"><div style="flex:1;min-width:240px"><b>'+t.nome+'</b><br>'+(d?'<small style="color:#8a7364">📎 '+d.arquivo+' • anexado em '+d.data+'</small>':'<small style="color:#8a7364">Nenhum arquivo anexado neste ano.</small>')+'</div>'+(d?'<span class="tag verde">✔ Anexado</span>':'<span class="tag amarelo">Pendente</span>');
+    if(d)h+='<button class="acao" onclick="ssLaudoBaixar(\''+t.k+'\')">⬇️ Baixar</button>';
+    if(ed)h+='<label class="acao" style="cursor:pointer;margin:0">'+(d?'🔄 Trocar arquivo':'📎 Anexar')+'<input type="file" style="display:none" onchange="ssLaudoAnexar(\''+t.k+'\',this)"></label>';
+    h+='</div>';});
+  h+='</div>';return h;
+}
+function ssLaudoIrAno(a){LAUDO_ANO=a;renderSS();}
+function ssLaudoNovoAno(){const inp=document.getElementById("ssLaudoAnoNovo");const a=(inp.value||"").trim();if(!/^\d{4}$/.test(a)){alert("Digite o ano com 4 números, ex.: 2027.");return;}if(!SS_LAUDOS[empresa][a])SS_LAUDOS[empresa][a]={PCMSO:null,LTCAT:null,PPRA:null};LAUDO_ANO=a;render();}
+function ssLaudoAnexar(tipo,inp){if(!inp.files||!inp.files[0])return;if(!SS_LAUDOS[empresa][LAUDO_ANO])SS_LAUDOS[empresa][LAUDO_ANO]={PCMSO:null,LTCAT:null,PPRA:null};SS_LAUDOS[empresa][LAUDO_ANO][tipo]={arquivo:inp.files[0].name,data:"09/12/2026"};render();}
+function ssLaudoBaixar(tipo){const d=(SS_LAUDOS[empresa][LAUDO_ANO]||{})[tipo];if(!d)return;const meta=SS_LAUDO_TIPOS.find(function(t){return t.k===tipo;});baixarPdf("laudo-"+tipo.toLowerCase()+"-"+LAUDO_ANO+".pdf",meta.nome+" — "+LAUDO_ANO,["Empresa: "+(EMP().nome||empresa),"Ano: "+LAUDO_ANO,"Arquivo anexado: "+d.arquivo,"Anexado em: "+d.data,"","Documento de Saúde e Segurança do Trabalho."]);}
+function ssCipaHtml(){
+  const c=SS_CIPA[empresa];const ed=ssPodeEditar();
+  let h='<div class="card"><h3>🗳️ CIPA — Comissão Interna de Prevenção de Acidentes</h3><p class="sub">Gestão '+c.gestao+'. Quem faz parte da CIPA aparece também no portal do colaborador, para todos saberem a quem procurar.</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px">';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">Presidente</small><br><b>'+c.presidente+'</b></div>';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">Vice-Presidente</small><br><b>'+c.vice+'</b></div>';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">Secretário(a)</small><br><b>'+c.secretario+'</b></div></div>';
+  const linhas=c.membros.map(function(m,i){return '<tr><td>'+m.nome+'</td><td>'+(m.papel==="Titular"?'<span class="tag verde">Titular</span>':'<span class="tag amarelo">Suplente</span>')+'</td><td>'+m.origem+'</td>'+(ed?'<td><button class="acao" onclick="ssCipaDel('+i+')">✖ Remover</button></td>':'')+'</tr>';}).join("");
+  h+=tabJusta(ed?["Nome","Papel","Representa","Ações"]:["Nome","Papel","Representa"],linhas,ed?[40,18,24,18]:[46,22,32]);
+  if(ed){h+='<div style="margin-top:14px;border-top:1px dashed #e5d5c3;padding-top:12px"><b>✏️ Cadastrar / ajustar a CIPA</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="ssCipaGestao" value="'+c.gestao+'" placeholder="Gestão (ex.: 2026/2027)" style="width:150px"><label>Presidente <select id="ssCipaPres">'+ssOptsFunc(c.presidente)+'</select></label><label>Vice <select id="ssCipaVice">'+ssOptsFunc(c.vice)+'</select></label><label>Secretário(a) <select id="ssCipaSec">'+ssOptsFunc(c.secretario)+'</select></label><button class="acao" onclick="ssCipaSalvar()">✔ Salvar papéis</button></div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><label>Membro <select id="ssCipaNovoFunc">'+ssOptsFunc("")+'</select></label><label>Papel <select id="ssCipaNovoPapel"><option>Titular</option><option>Suplente</option></select></label><label>Representa <select id="ssCipaNovoOrigem"><option>Empregados</option><option>Empregador</option></select></label><button class="acao" onclick="ssCipaAdd()">➕ Adicionar membro</button></div></div>';}
+  h+='</div>';return h;
+}
+function ssCipaSalvar(){const c=SS_CIPA[empresa];c.gestao=document.getElementById("ssCipaGestao").value;c.presidente=document.getElementById("ssCipaPres").value;c.vice=document.getElementById("ssCipaVice").value;c.secretario=document.getElementById("ssCipaSec").value;render();}
+function ssCipaAdd(){const nome=document.getElementById("ssCipaNovoFunc").value;const papel=document.getElementById("ssCipaNovoPapel").value;const origem=document.getElementById("ssCipaNovoOrigem").value;SS_CIPA[empresa].membros.push({nome:nome,papel:papel,origem:origem});render();}
+function ssCipaDel(i){SS_CIPA[empresa].membros.splice(i,1);render();}
+function ssBrigadaHtml(){
+  const b=SS_BRIGADA[empresa];const ed=ssPodeEditar();
+  let h='<div class="card"><h3>🧯 Brigada de Emergência</h3><p class="sub">Quem faz parte da brigada. Aparece também no portal do colaborador, para todos saberem a quem procurar numa emergência.</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px">';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">Coordenador(a)</small><br><b>'+b.coordenador+'</b></div>';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">Vice-Coordenador(a)</small><br><b>'+b.vice+'</b></div></div>';
+  const linhas=b.membros.map(function(m,i){return '<tr><td>'+m.nome+'</td><td>'+ssSetorDe(m.nome)+'</td>'+(ed?'<td><button class="acao" onclick="ssBrigDel('+i+')">✖ Remover</button></td>':'')+'</tr>';}).join("");
+  h+=tabJusta(ed?["Brigadista","Setor","Ações"]:["Brigadista","Setor"],linhas,ed?[52,30,18]:[58,42]);
+  if(ed){h+='<div style="margin-top:14px;border-top:1px dashed #e5d5c3;padding-top:12px"><b>✏️ Cadastrar / ajustar a Brigada</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><label>Coordenador(a) <select id="ssBrigCoord">'+ssOptsFunc(b.coordenador)+'</select></label><label>Vice <select id="ssBrigVice">'+ssOptsFunc(b.vice)+'</select></label><button class="acao" onclick="ssBrigSalvar()">✔ Salvar</button></div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><label>Brigadista <select id="ssBrigNovoFunc">'+ssOptsFunc("")+'</select></label><button class="acao" onclick="ssBrigAdd()">➕ Adicionar brigadista</button></div></div>';}
+  h+='</div>';return h;
+}
+function ssBrigSalvar(){const b=SS_BRIGADA[empresa];b.coordenador=document.getElementById("ssBrigCoord").value;b.vice=document.getElementById("ssBrigVice").value;render();}
+function ssBrigAdd(){const nome=document.getElementById("ssBrigNovoFunc").value;SS_BRIGADA[empresa].membros.push({nome:nome});render();}
+function ssBrigDel(i){SS_BRIGADA[empresa].membros.splice(i,1);render();}
+function ssCatTag(tipo){if(tipo==="Típico")return '<span class="tag rosa">Típico</span>';if(tipo==="Trajeto")return '<span class="tag amarelo">Trajeto</span>';return '<span class="tag amarelo">'+tipo+'</span>';}
+function ssCatHtml(){
+  const lista=SS_CATS[empresa]||[];const ed=ssPodeEditar();const calc=ssCalcAcidentes();
+  let h='<div class="card"><h3>🚑 CAT — Comunicação de Acidente de Trabalho</h3><p class="sub">Cada acidente registrado com os documentos dele: a CAT, a investigação, o afastamento e o atestado.</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px">';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">🛡️ Estamos há</small><br><b style="font-size:22px">'+(calc.dias===null?"—":calc.dias)+' dias</b><br><small style="color:#8a7364">sem acidentes</small></div>';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">🚑 Acidentes no Mês</small><br><b style="font-size:22px">'+calc.mes+'</b></div>';
+  h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">📅 Acidentes no Ano</small><br><b style="font-size:22px">'+calc.ano+'</b></div></div>';
+  if(ed){h+='<div style="border:1px dashed #d9c3ae;border-radius:12px;padding:12px;margin-bottom:14px"><b>➕ Registrar nova CAT</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><label>Funcionário <select id="ssCatFunc">'+ssOptsFunc("")+'</select></label><label>Data <input type="date" id="ssCatData"></label><label>Tipo <select id="ssCatTipo"><option>Típico</option><option>Trajeto</option><option>Doença ocupacional</option></select></label><input id="ssCatDesc" placeholder="O que aconteceu (resumo)" style="flex:1;min-width:200px"><button class="acao" onclick="ssCatNova()">✔ Registrar</button></div></div>';}
+  if(!lista.length)h+='<p style="color:#8a7364">Nenhuma CAT registrada. 🎉</p>';
+  lista.forEach(function(c,i){
+    h+='<div style="border:1px solid #eee0d2;border-radius:12px;padding:12px 14px;margin-bottom:12px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>'+c.func+'</b>'+ssCatTag(c.tipo)+'<span style="color:#8a7364">'+c.data+'</span></div><p style="margin:6px 0 10px;color:#6b5847">'+c.desc+'</p>';
+    h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">';
+    SS_CAT_DOCS.forEach(function(dt){const d=c.docs[dt.k];
+      h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:10px;padding:10px"><b style="font-size:13px">'+dt.nome+'</b><br>'+(d?'<span class="tag verde">✔ Anexado</span><br><small style="color:#8a7364">'+d.arquivo+' • '+d.data+'</small>':'<span class="tag amarelo">Pendente</span>');
+      h+='<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">';
+      if(d)h+='<button class="acao" onclick="ssCatBaixar('+i+',\''+dt.k+'\')">⬇️ Baixar</button>';
+      if(ed)h+='<label class="acao" style="cursor:pointer;margin:0">'+(d?'🔄 Trocar':'📎 Anexar')+'<input type="file" style="display:none" onchange="ssCatAnexar('+i+',\''+dt.k+'\',this)"></label>';
+      h+='</div></div>';});
+    h+='</div></div>';});
+  h+='</div>';return h;
+}
+function ssCatNova(){const func=document.getElementById("ssCatFunc").value;const dv=document.getElementById("ssCatData").value;const tipo=document.getElementById("ssCatTipo").value;const desc=document.getElementById("ssCatDesc").value.trim();if(!dv){alert("Escolha a data do acidente.");return;}const p=dv.split("-");const data=p[2]+"/"+p[1]+"/"+p[0];SS_CATS[empresa].unshift({func:func,data:data,tipo:tipo,desc:desc||"Sem descrição.",docs:{cat:null,investigacao:null,afastamento:null,atestado:null}});render();}
+function ssCatAnexar(i,tipo,inp){if(!inp.files||!inp.files[0])return;SS_CATS[empresa][i].docs[tipo]={arquivo:inp.files[0].name,data:"09/12/2026"};render();}
+function ssCatBaixar(i,tipo){const c=SS_CATS[empresa][i];const d=c.docs[tipo];if(!d)return;const meta=SS_CAT_DOCS.find(function(t){return t.k===tipo;});baixarPdf("cat-"+tipo+"-"+i+".pdf",meta.nome+" — "+c.func,["Funcionário: "+c.func,"Data do acidente: "+c.data,"Tipo: "+c.tipo,"Descrição: "+c.desc,"Arquivo anexado: "+d.arquivo,"Anexado em: "+d.data]);}
+
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -2573,7 +2683,7 @@ const b=document.createElement("button");b.className="acao btn-voltar";b.textCon
 sec.insertBefore(b,sec.firstChild);
 }
 function voltarPagina(){const _cs=document.getElementById("curriculos");if(typeof CV_ADM_IDX!=="undefined"&&CV_ADM_IDX!==null&&_cs&&getComputedStyle(_cs).display!=="none"){cvFecharAdmissao();return;}const ant=HIST_PAG.pop();VOLTANDO=true;mostrar(ant||(perfil==="funcionario"?"meuPainel":perfil==="pj"?"meuPainelPJ":"painel"));VOLTANDO=false;}
-function mostrar(id,btn){const _epi152=(id==="epi");if(_epi152)id="aso";const _vag165=(id==="vagas");if(_vag165)id="curriculos";if(id==="solic-rh")id="solicitacoes";if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
+function mostrar(id,btn){const _epi152=(id==="epi");if(_epi152){id="aso";SS_ABA="epi";}const _vag165=(id==="vagas");if(_vag165)id="curriculos";if(id==="solic-rh")id="solicitacoes";if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
 if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(perfil==="pj"&&id==="painel")id="meuPainelPJ";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(id==="meuPainelPJ"&&perfil!=="pj")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
 document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||perfil==="pj"||perfil==="rh"||(typeof paLogado==="function"&&paLogado()))?"none":"";if(_epi152){const _eb=document.getElementById("epiBloco");if(_eb)setTimeout(function(){_eb.scrollIntoView({behavior:"smooth",block:"start"});},60);}if(_vag165){const _vb=document.getElementById("vagasBloco");if(_vb)setTimeout(function(){_vb.scrollIntoView({behavior:"smooth",block:"start"});},60);}try{voltarHook(id);}catch(e){}}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
@@ -3226,6 +3336,7 @@ const ebl152=document.getElementById("epiBloco");if(ebl152)ebl152.style.display=
 renderSolicGestaoRH();
 renderEpiMatriz();
 if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL){const pa=epiPendentesAlmox();g136.innerHTML=epiBannerAlmox()}mostrar('epi');}
+renderSS();
 }
 function grafico(id,tipo,labels,dados,cor){const cores=id==="grafClima"?["#8fa98a","#d9b98a","#b5654a"]:id==="grafSexo"?["#cf8ba0","#86a8c0"]:cor;const ehDonut=tipo==="doughnut";CHARTS[id]=new Chart(document.getElementById(id),{type:tipo,data:{labels:labels,datasets:[{label:"",data:dados,...((id==="grafFolha"||id==="grafFunil"||id==="grafSexo"||id==="grafEscol"||id==="grafIdade")?{categoryPercentage:.5,barPercentage:.6}:{}),backgroundColor:cores,borderColor:ehDonut?"#fff":cores,borderWidth:ehDonut?2:1,fill:false}]},options:{responsive:true,maintainAspectRatio:!ehDonut,aspectRatio:ehDonut?1:2,cutout:ehDonut?"62%":undefined,plugins:{legend:{display:false}}}});}
 /* ===== PORTAL DO COLABORADOR — dados e status centralizados =====
