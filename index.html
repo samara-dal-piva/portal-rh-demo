@@ -2421,7 +2421,7 @@ const gestaoEPI=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
 const pe136=document.getElementById("epiEntrega");if(pe136)pe136.style.display=(gestaoEPI||perfil==="almox")?"":"none";
 const bf136=document.getElementById("epiBuscaFicha");if(bf136)bf136.style.display=gestaoEPI?"":"none";
 const nw149=document.getElementById("epiNovoWrap");if(nw149)nw149.style.display=(perfil==="almox")?"":"none";
-const srb151=document.getElementById("solicRhBloco");if(srb151)srb151.style.display=(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor")?"":"none";
+const srb151=document.getElementById("solicRhBloco");if(srb151)srb151.style.display=(perfil==="gestor")?"":"none";
 const ebl152=document.getElementById("epiBloco");if(ebl152)ebl152.style.display=(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor"||perfil==="almox")?"":"none";
 renderSolicGestaoRH();
 renderEpiMatriz();
