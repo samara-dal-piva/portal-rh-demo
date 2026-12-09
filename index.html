@@ -905,7 +905,7 @@ canvas{max-width:100%!important}
 <button class="acao" onclick="alert('Demo: solicitação enviada ao coordenador. Fluxo: Coordenador → Gerente/Diretor → RH.')">Enviar solicitação</button></div>
 </div>
 <table><thead><tr><th>Tipo</th><th>Quem</th><th>Status</th></tr></thead><tbody id="tabSolic"></tbody></table>
-<div id="solicRhBloco">
+<div id="solicRhHome"><div id="solicRhBloco">
 
 <h3 style="margin-top:20px">📨 Solicitações ao RH — do coordenador/gerente para o RH</h3><p class="sub">O coordenador ou gerente pede, o RH decide no final. Fluxo: Coordenador/Gestor → RH (ok final).</p>
 <div class="painel"><h3>Nova Solicitação ao RH (Demo)</h3>
@@ -913,8 +913,7 @@ canvas{max-width:100%!important}
 <input placeholder="Funcionário envolvido"><textarea rows="2" placeholder="Motivo..."></textarea>
 <button class="acao" onclick="alert('Demo: solicitação enviada ao RH. O RH dará o ok final.')">Enviar ao RH</button></div>
 <table><thead><tr><th>Tipo</th><th>Funcionário</th><th>Solicitante</th><th>Status</th></tr></thead><tbody id="tabSolicRh"></tbody></table>
-</div>
-</section>
+</div></div></section>
 
 <!-- CONSULTORIA -->
 <section id="consultoria">
@@ -1899,17 +1898,51 @@ let FALE_RESP_IDX=-1;
 function solicSetorDe(n){const f=FUNC.find(function(x){return x.nome===n;});if(f)return f.area;const a=(EMP().aso||[]).find(function(x){return x.func===n;});if(a)return a.area;const e=(EMP().epi||[]).find(function(x){return x.func===n;});return e?e.area:"—";}
 function solicTagStatus(s){const c=/recusado/i.test(s)?"rosa":/aprovado/i.test(s)?"verde":"amarelo";return '<span class="tag '+c+'">'+s+'</span>';}
 function solicFaltaAprovar(s){if(/aguardando rh/i.test(s))return "RH (ok final)";if(/aguardando gestor/i.test(s))return "Coordenador / Gestor";if(/aprovado pelo gestor/i.test(s))return "Gerente / Diretor";if(/aprovado/i.test(s))return "✔ Concluído";return "—";}
-function solicAprovarRH(o,i){if(o==="c")EMP().solicDetalhe[i].status="Aprovado pelo RH ✔";else SOLIC_RH[i].status="Aprovado pelo RH ✔";render();mostrar('solicitacoes');}
-function solicRecusarRH(o,i){if(o==="c")EMP().solicDetalhe[i].status="Recusado pelo RH";else SOLIC_RH[i].status="Recusado pelo RH";render();mostrar('solicitacoes');}
+function solicAprovarRH(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];x.status="Aprovado pelo RH ✔";x.rhData="09/12/2026";render();mostrar('solicitacoes');}
+function solicRecusarRH(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];x.status="Recusado pelo RH";x.rhData="09/12/2026";render();mostrar('solicitacoes');}
 function solicAgendaConfirmar(i){AGENDA_RH_DEMO[empresa][i].status="Confirmado";renderSolicGestaoRH();}
 function solicFaleResponder(i){FALE_RESP_IDX=i;renderSolicGestaoRH();}
 function solicFaleEnviar(i){const t=document.getElementById("faleRespTxt");if(t&&t.value.trim()){FALE_RH_DEMO[empresa][i].resposta=t.value.trim();FALE_RESP_IDX=-1;}renderSolicGestaoRH();}
+
+function solicDataEtapa(nome,salto){let h=0;for(let i=0;i<nome.length;i++)h+=nome.charCodeAt(i);const d=1+((h+salto*2)%6);return (d<10?"0"+d:d)+"/12";}
+function solicEtapasC(x){
+ const st=x.status;
+ if(/recusado/i.test(st))return [{n:"Coordenação",s:"✔ "+solicDataEtapa(x.nome,0)},{n:"Gerente / Diretor",s:"✔ "+solicDataEtapa(x.nome,1)},{n:"RH",s:"✖ recusado "+(x.rhData||"")}];
+ if(/aguardando gestor/i.test(st))return [{n:"Coordenação",s:"⏳ aguardando"},{n:"Gerente / Diretor",s:"—"},{n:"RH",s:"—"}];
+ if(/aprovado pelo gestor/i.test(st))return [{n:"Coordenação",s:"✔ "+solicDataEtapa(x.nome,0)},{n:"Gerente / Diretor",s:"⏳ aguardando"},{n:"RH",s:"—"}];
+ if(/aguardando rh/i.test(st))return [{n:"Coordenação",s:"✔ "+solicDataEtapa(x.nome,0)},{n:"Gerente / Diretor",s:"✔ "+solicDataEtapa(x.nome,1)},{n:"RH",s:"⏳ aguardando"}];
+ if(/aprovado/i.test(st))return [{n:"Coordenação",s:"✔ "+solicDataEtapa(x.nome,0)},{n:"Gerente / Diretor",s:"✔ "+solicDataEtapa(x.nome,1)},{n:"RH",s:"✔ "+(x.rhData||solicDataEtapa(x.nome,2))}];
+ return [{n:"Coordenação",s:"⏳ aguardando"},{n:"Gerente / Diretor",s:"—"},{n:"RH",s:"—"}];
+}
+function solicEtapasR(x){
+ const st=x.status;
+ if(/recusado/i.test(st))return [{n:"Gestor solicitou",s:"✔ "+solicDataEtapa(x.func,0)},{n:"RH",s:"✖ recusado "+(x.rhData||"")}];
+ if(/aprovado/i.test(st))return [{n:"Gestor solicitou",s:"✔ "+solicDataEtapa(x.func,0)},{n:"RH",s:"✔ "+(x.rhData||solicDataEtapa(x.func,2))}];
+ return [{n:"Gestor solicitou",s:"✔ "+solicDataEtapa(x.func,0)},{n:"RH",s:"⏳ aguardando"}];
+}
+function solicFluxoTxt(x,o){
+ const etapas=o==="c"?solicEtapasC(x):solicEtapasR(x);
+ return etapas.map(function(e){if(e.s.indexOf("✔")===0)return '<b style="color:#5a7a4a">'+e.n+" "+e.s+"</b>";if(e.s.indexOf("⏳")===0)return "<b>"+e.n+" "+e.s+"</b>";return e.n+" "+e.s;}).join(" → ");
+}
+function solicProvDe(tipo){
+ if(/férias/i.test(tipo))return {txt:"Gerar o recibo de férias",btn:"📄 Gerar recibo",doc:"Recibo de férias"};
+ if(/folga/i.test(tipo))return {txt:"Lançar a folga no ponto",btn:"⏱️ Lançar no ponto"};
+ if(/hora extra|banco de horas/i.test(tipo))return {txt:"Lançar no ponto (saldo de horas)",btn:"⏱️ Lançar no ponto"};
+ if(/salário/i.test(tipo))return {txt:"Lançar o reajuste na folha de pagamento",btn:"💰 Lançar na folha"};
+ if(/cargo/i.test(tipo))return {txt:"Atualizar a função na ficha do colaborador",btn:"🔄 Atualizar a ficha"};
+ if(/transferência/i.test(tipo))return {txt:"Atualizar o setor na ficha do colaborador",btn:"🔄 Atualizar a ficha"};
+ if(/advertência/i.test(tipo))return {txt:"Gerar o termo de advertência",btn:"📄 Gerar termo",doc:"Termo de advertência"};
+ if(/desligamento/i.test(tipo))return {txt:"Abrir o processo de desligamento",btn:"🚪 Abrir desligamento"};
+ return {txt:"Registrar a providência",btn:"✔ Registrar"};
+}
+function solicProvFazer(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];const p=solicProvDe(x.tipo);x.provFeita="09/12/2026";if(p.doc)baixarDoc(p.doc+" — "+(o==="c"?x.nome:x.func));renderSolicGestaoRH();}
 function renderSolicGestaoRH(){
  const g=document.getElementById("solicGestaoRH");if(!g)return;
  const ehG=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
  const sg=document.getElementById("solicGeral");if(sg)sg.style.display=ehG?"none":"";
  const tb=document.getElementById("tabSolic");if(tb&&tb.closest("table"))tb.closest("table").style.display=ehG?"none":"";
- if(!ehG){g.innerHTML="";return;}
+ const bloco=document.getElementById("solicRhBloco");
+ if(!ehG){const home=document.getElementById("solicRhHome");if(home&&bloco&&bloco.parentElement!==home)home.appendChild(bloco);g.innerHTML="";return;}
  const E=EMP();const cols=(E.solicDetalhe||[]);
  const filaC=cols.map(function(x,i){return {x:x,i:i,o:"c"};}).filter(function(p){return /aguardando rh/i.test(p.x.status);});
  const filaR=SOLIC_RH.map(function(x,i){return {x:x,i:i,o:"r"};}).filter(function(p){return /pendente/i.test(p.x.status);});
@@ -1921,9 +1954,19 @@ function renderSolicGestaoRH(){
  fila.forEach(function(p){const x=p.x;const quem=p.o==="c"?x.nome:x.func;const oque=p.o==="c"?(x.tipo+" — "+x.periodo):(x.tipo+" (pedido de "+x.solic+")");
   h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+quem+'</b> <small style="color:#8a7364">'+solicSetorDe(quem)+'</small><br><small>'+oque+'</small></span><button class="acao" onclick="solicAprovarRH(\''+p.o+'\','+p.i+')">✔ Aprovar (ok final)</button><button class="acao" onclick="solicRecusarRH(\''+p.o+'\','+p.i+')">✖ Recusar</button></div>';});
  h+='</div>';
- h+='<div class="painel"><h3>📋 O que estão solicitando</h3><table><thead><tr><th>Quem</th><th>Setor</th><th>O que pediu</th><th>Período</th><th>Status</th><th>Falta aprovar</th></tr></thead><tbody>';
- cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'</td><td>'+x.periodo+'</td><td>'+solicTagStatus(x.status)+'</td><td>'+solicFaltaAprovar(x.status)+'</td></tr>';});
+ h+='<div class="painel"><h3>📌 Status das solicitações — onde está cada uma</h3><p style="margin:2px 0 8px"><small>Fluxo dos colaboradores: Coordenação → Gerente / Diretor → RH (ok final). Nos pedidos dos gestores, o gestor solicita e o RH decide.</small></p><table><thead><tr><th>Quem</th><th>Setor</th><th>Pedido</th><th>Origem</th><th>Fluxo — aprovações e datas</th><th>Situação</th></tr></thead><tbody>';
+ cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'<br><small>'+x.periodo+'</small></td><td>Colaborador</td><td><small>'+solicFluxoTxt(x,'c')+'</small></td><td>'+solicTagStatus(x.status)+'</td></tr>';});
+ SOLIC_RH.forEach(function(x){h+='<tr>'+celFoto(x.func)+'<td>'+solicSetorDe(x.func)+'</td><td>'+x.tipo+'</td><td>Gestor<br><small>'+x.solic+'</small></td><td><small>'+solicFluxoTxt(x,'r')+'</small></td><td>'+solicTagStatus(x.status)+'</td></tr>';});
  h+='</tbody></table></div>';
+ h+='<div id="solicRhSlot"></div>';
+ const apC=cols.map(function(x,i){return {x:x,i:i,o:"c"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status);});
+ const apR=SOLIC_RH.map(function(x,i){return {x:x,i:i,o:"r"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status);});
+ const aps=apC.concat(apR);
+ h+='<div class="painel"><h3>🚀 Aprovadas — providências do RH</h3>';
+ if(!aps.length)h+='<p>Nenhuma aprovada ainda.</p>';
+ aps.forEach(function(p){const x=p.x;const quem=p.o==="c"?x.nome:x.func;const pv=solicProvDe(x.tipo);
+  h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+quem+'</b> <small style="color:#8a7364">'+x.tipo+'</small><br><small>Providência: '+pv.txt+'</small></span>'+(x.provFeita?'<span class="tag verde">✔ Feito em '+x.provFeita+'</span>':'<button class="acao" onclick="solicProvFazer(\''+p.o+'\','+p.i+')">'+pv.btn+'</button>')+'</div>';});
+ h+='</div>';
  const ag=AGENDA_RH_DEMO[empresa]||[];
  h+='<div class="painel"><h3>🗓️ Agenda — falar com o RH pessoalmente</h3>';
  if(!ag.length)h+='<p>Nenhum horário agendado.</p>';
@@ -1939,6 +1982,7 @@ function renderSolicGestaoRH(){
   h+='</div>';});
  h+='</div>';
  g.innerHTML=h;
+ const slot=document.getElementById("solicRhSlot");if(slot&&bloco&&bloco.parentElement!==slot)slot.appendChild(bloco);
 }
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
