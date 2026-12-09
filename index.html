@@ -2098,8 +2098,13 @@ const pos=ab.reduce(function(a,v){return a+(v.qtd||1);},0);
 const dias=ab.map(function(v){return parseInt(vagaDiasAbertos(v),10);}).filter(function(n){return !isNaN(n);});
 const media=dias.length?Math.round(dias.reduce(function(a,b){return a+b;},0)/dias.length):0;
 const porSetor={};ab.forEach(function(v){porSetor[v.area]=(porSetor[v.area]||0)+(v.qtd||1);});
-const linhas=Object.keys(porSetor).sort().map(function(a){return '<div style="margin-top:2px">🏢 '+a+': <b>'+porSetor[a]+'</b></div>';}).join("");
-return '<b>📊 Totais das vagas</b><div style="margin-top:6px">🔓 Vagas em aberto: <b>'+ab.length+'</b> ('+pos+' posições)</div>'+linhas+'<div style="margin-top:2px">⏱️ Média de dias em aberto: <b>'+media+' dias</b></div>';
+const mini=function(t,v){return '<div style="background:#ffffff;border:1px solid #f0e2cc;border-radius:12px;padding:12px;text-align:center"><div style="font-size:13px;color:#8a5a44">'+t+'</div><div style="font-size:20px;font-weight:800;margin-top:2px">'+v+'</div></div>';};
+let h='<b>📊 Totais das vagas</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px">';
+h+=mini("🔓 Vagas em aberto",ab.length);
+h+=mini("👥 Posições",pos);
+Object.keys(porSetor).sort().forEach(function(a){h+=mini("🏢 "+a,porSetor[a]);});
+h+=mini("⏱️ Média de dias em aberto",media+" dias");
+return h+'</div>';
 }
 let CV_ADM_IDX=null;
 let CV_ADM_ABERTO=null;
