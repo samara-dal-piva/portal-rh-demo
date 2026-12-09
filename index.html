@@ -643,7 +643,7 @@ canvas{max-width:100%!important}
 <select id="cvFiltroStatus" onchange="renderCV()" style="flex:1;min-width:160px"><option value="">Todos os status</option><option>Novo</option><option>Em análise</option><option>Entrevista</option><option>Aprovado</option><option>Reprovado</option><option>Banco de talentos</option></select>
 </div></div>
 <div id="cvDetalhe"></div>
-<table><thead><tr><th>Candidato</th><th>Cargo / Área</th><th>Vaga vinculada</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabCV"></tbody></table>
+<table><thead><tr><th>Candidato</th><th>Cargo / Área</th><th>Resumo do currículo</th><th>Vaga vinculada</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabCV"></tbody></table>
 <p style="margin-top:12px">💡 Dica: um currículo do banco pode ser vinculado a uma vaga aberta em <b>Abertura de Vagas</b> — o candidato entra no processo de Recrutamento e Seleção.</p>
 </div>
 <div id="vagasBloco">
@@ -2081,7 +2081,7 @@ const status=document.getElementById("cvFiltroStatus").value;
 if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades).toLowerCase().includes(busca));
 if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>c.status===status);
-el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr><td>${c.nome}</td><td>${c.cargo}<br><small>${c.area}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button></td></tr>`;}).join(""):`<tr><td colspan="5">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
+el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
 }
 function verCV(i){const c=CURRICULOS[i];if(!c)return;document.getElementById("cvDetalhe").innerHTML=`<div class="painel"><h3>👤 ${c.nome} — ${c.cargo}</h3><ul><li><b>E-mail:</b> ${c.email}</li><li><b>Telefone:</b> ${c.fone}</li><li><b>Área:</b> ${c.area}</li><li><b>Escolaridade:</b> ${c.escolaridade}</li><li><b>Experiência:</b> ${c.experiencia}</li><li><b>Habilidades:</b> ${c.habilidades}</li><li><b>Pretensão salarial:</b> ${c.salario}</li><li><b>Vaga vinculada:</b> ${c.vaga}</li><li><b>Status:</b> <span class="tag ${statusTag(c.status)}">${c.status}</span></li></ul><p style="margin-top:10px">Vinculado a: ${c.vaga==="Banco de talentos"?"Banco de talentos (sem vaga no momento)":"vaga de "+c.vaga+" — ver em Abertura de Vagas e Recrutamento e Seleção."}</p><button class="acao" onclick="ir('vagas')">Ver vaga vinculada</button></div>`;document.getElementById("cvDetalhe").scrollIntoView({behavior:"smooth",block:"nearest"});}
 function adicionarCV(){
