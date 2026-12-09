@@ -1947,6 +1947,9 @@ function solicSetorDe(n){const f=FUNC.find(function(x){return x.nome===n;});if(f
 function solicTagStatus(s){if(/recusado/i.test(s))return '<span class="tag rosa">'+s+'</span>';if(/aprovado/i.test(s))return '<span class="tag verde">'+s+'</span>';if(/aguardando rh|pendente no rh/i.test(s))return '<span class="tag rosa">'+s+'</span>';return '<span class="tag amarelo">'+s+'</span>';}
 function solicFaltaAprovar(s){if(/aguardando rh/i.test(s))return "RH (ok final)";if(/aguardando gestor/i.test(s))return "Coordenador / Gestor";if(/aprovado pelo gestor/i.test(s))return "Gerente / Diretor";if(/aprovado/i.test(s))return "✔ Concluído";return "—";}
 function solicAprovarRH(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];x.status="Aprovado pelo RH ✔";x.rhData="09/12/2026";render();mostrar('solicitacoes');}
+let SOLIC_MOTIVO_IDX=null;
+function solicMotivoToggle(o,i){SOLIC_MOTIVO_IDX=(o===null?null:(SOLIC_MOTIVO_IDX===o+i?null:o+i));renderSolicGestaoRH();}
+function solicSalvarMotivo(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];const t=document.getElementById("solicMotivoTxt");x.motivoRecusa=t?t.value.trim():"";SOLIC_MOTIVO_IDX=null;render();mostrar('solicitacoes');}
 function solicRecusarRH(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];x.status="Recusado pelo RH";x.rhData="09/12/2026";render();mostrar('solicitacoes');}
 function solicAgendaConfirmar(i){AGENDA_RH_DEMO[empresa][i].status="Confirmado";renderSolicGestaoRH();}
 const AG_HORAS=["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30"];
@@ -2002,8 +2005,8 @@ function renderSolicGestaoRH(){
  const aguardGestor=cols.filter(function(x){return !/aguardando rh/i.test(x.status)&&!/aprovado/i.test(x.status);}).length;
  let h='<div class="painel" style="background:#fdf6ec"><h3 style="margin-top:0">📊 Painel de gestão das solicitações</h3><p style="margin:4px 0 0">'+cols.length+' solicitações dos colaboradores • <b>'+fila.length+' aguardando você (RH)</b> • '+aguardGestor+' aguardando gestor/coordenador</p></div>';
  h+='<div class="painel"><h3>📌 Status das solicitações — onde está cada uma</h3><p style="margin:2px 0 8px"><small>Fluxo dos colaboradores: Coordenação → Gerente / Diretor → RH (ok final). Nos pedidos dos gestores, o gestor solicita e o RH decide.</small></p><table><thead><tr><th>Quem</th><th>Setor</th><th>Pedido</th><th>Origem</th><th>Fluxo — aprovações e datas</th><th>Situação</th></tr></thead><tbody>';
- cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'<br><small>'+x.periodo+'</small></td><td>Colaborador</td><td><small>'+solicFluxoTxt(x,'c')+'</small></td><td>'+(x.provFeita?'<span class="tag verde">✔ Finalizado</span><br><small>providência em '+x.provFeita+'</small>':solicTagStatus(x.status))+'</td></tr>';});
- SOLIC_RH.forEach(function(x){h+='<tr>'+celFoto(x.func)+'<td>'+solicSetorDe(x.func)+'</td><td>'+x.tipo+'</td><td>Gestor<br><small>'+x.solic+'</small></td><td><small>'+solicFluxoTxt(x,'r')+'</small></td><td>'+(x.provFeita?'<span class="tag verde">✔ Finalizado</span><br><small>providência em '+x.provFeita+'</small>':solicTagStatus(x.status))+'</td></tr>';});
+ cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'<br><small>'+x.periodo+'</small></td><td>Colaborador</td><td><small>'+solicFluxoTxt(x,'c')+'</small></td><td>'+(x.provFeita?'<span class="tag verde">✔ Finalizado</span><br><small>providência em '+x.provFeita+'</small>':solicTagStatus(x.status))+(x.motivoRecusa?'<br><small style="color:#8a5a44">motivo: '+x.motivoRecusa+'</small>':'')+'</td></tr>';});
+ SOLIC_RH.forEach(function(x){h+='<tr>'+celFoto(x.func)+'<td>'+solicSetorDe(x.func)+'</td><td>'+x.tipo+'</td><td>Gestor<br><small>'+x.solic+'</small></td><td><small>'+solicFluxoTxt(x,'r')+'</small></td><td>'+(x.provFeita?'<span class="tag verde">✔ Finalizado</span><br><small>providência em '+x.provFeita+'</small>':solicTagStatus(x.status))+(x.motivoRecusa?'<br><small style="color:#8a5a44">motivo: '+x.motivoRecusa+'</small>':'')+'</td></tr>';});
  h+='</tbody></table></div>';
  h+='<div class="painel"><h3>✍️ Para você aprovar — ok final do RH</h3>';
  if(!fila.length)h+='<p>✨ Nada aguardando você agora.</p>';
@@ -2034,6 +2037,14 @@ function renderSolicGestaoRH(){
   else if(FALE_RESP_IDX===i){h+='<div style="margin-top:6px"><textarea id="faleRespTxt" rows="2" placeholder="Escreva a resposta..." style="width:100%"></textarea><div style="margin-top:6px"><button class="acao" onclick="solicFaleEnviar('+i+')">📨 Enviar resposta</button> <button class="acao" onclick="solicFaleResponder(-1)">Cancelar</button></div></div>';}
   else{h+=' <button class="acao" style="margin-left:8px" onclick="solicFaleResponder('+i+')">💬 Responder</button>';}
   h+='</div>';});
+ h+='</div>';
+ const recC=cols.map(function(x,i){return {x:x,i:i,o:"c"};}).filter(function(p){return /recusad/i.test(p.x.status);});
+ const recR=SOLIC_RH.map(function(x,i){return {x:x,i:i,o:"r"};}).filter(function(p){return /recusad/i.test(p.x.status);});
+ const recs=recC.concat(recR);
+ h+='<div class="painel"><h3>✖ Recusados</h3>';
+ if(!recs.length)h+='<p>✨ Nenhuma solicitação recusada por aqui.</p>';
+ recs.forEach(function(p){const x=p.x;const quem=p.o==="c"?x.nome:x.func;const oque=p.o==="c"?(x.tipo+" — "+x.periodo):(x.tipo+" (pedido de "+x.solic+")");const aberto=SOLIC_MOTIVO_IDX===p.o+p.i;
+  h+='<div style="padding:7px 0;border-bottom:1px solid #f0e4d3"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px"><b>'+quem+'</b> <small style="color:#8a7364">'+solicSetorDe(quem)+'</small><br><small>'+oque+'</small>'+(x.rhData?'<br><small>recusado em '+x.rhData+'</small>':'')+'</span><span class="tag rosa">✖ Recusado</span><button class="acao" onclick="solicMotivoToggle(\''+p.o+'\','+p.i+')">'+(x.motivoRecusa?'✏️ Editar motivo':'✏️ Motivo')+'</button></div>'+(x.motivoRecusa?'<p style="margin:4px 0 0"><small><b>Motivo:</b> '+x.motivoRecusa+'</small></p>':'')+(aberto?'<div style="margin-top:6px"><textarea id="solicMotivoTxt" rows="2" placeholder="Escreva o motivo da recusa..." style="width:100%">'+(x.motivoRecusa||'')+'</textarea><div style="margin-top:6px"><button class="acao" onclick="solicSalvarMotivo(\''+p.o+'\','+p.i+')">💾 Salvar motivo</button> <button class="acao" onclick="solicMotivoToggle(null,0)">Cancelar</button></div></div>':'')+'</div>';});
  h+='</div>';
  g.innerHTML=h;
  if(bloco){const home=document.getElementById("solicRhHome");if(home&&bloco.parentElement!==home)home.appendChild(bloco);}
