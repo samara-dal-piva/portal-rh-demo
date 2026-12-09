@@ -851,6 +851,7 @@ canvas{max-width:100%!important}
 <!-- SOLICITAÇÕES -->
 <section id="solicitacoes">
 <h2>📨 Solicitações ao RH</h2><p class="sub">Folga, férias e hora extra — fluxo: Coordenador → Gerente / Diretor → RH (ok final).</p>
+<div id="solicGestaoRH"></div>
 <div id="feriasFunc" style="display:none">
 <div class="painel"><h3>📋 Minhas Solicitações — Escolha o Tipo</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="acao" id="abaBtnFerias" onclick="solicMostrarAba('ferias')">🏖️ Férias</button><button class="acao" id="abaBtnFolga" onclick="solicMostrarAba('folga')">📅 Folga</button><button class="acao" id="abaBtnHe" onclick="solicMostrarAba('he')">⏰ Hora extra</button><button class="acao" id="abaBtnAgend" onclick="solicMostrarAba('agend')">🗓️ Agendar horário com o RH</button></div><p style="font-size:13px;color:#666">Cada pedido vai para o fluxo <b>Coordenador → Gerente/Diretor → RH</b> (ok final). Você acompanha o status aqui. O atestado <b>não</b> entra aqui — ele fica em 🩺 <b>Atestados</b> no menu.</p></div>
 <div id="abaFerias">
@@ -1891,6 +1892,54 @@ function epiObrigAdd(){
  EPI_OBRIG[empresa].push({setor:setor,funcao:funcao,epi:epi,ca:ca,qtde:q});
  renderEpiMatriz();epiSugestoes();
 }
+
+const AGENDA_RH_DEMO={sol:[{nome:"Carlos Silva",quando:"10/12/2026 às 14h00",assunto:"Dúvida sobre horas extras",status:"Aguardando confirmação"},{nome:"Beatriz Lima",quando:"11/12/2026 às 10h00",assunto:"Conversar sobre as férias",status:"Confirmado"}],horizonte:[{nome:"Juliana Prado",quando:"10/12/2026 às 09h00",assunto:"Dúvida sobre o holerite",status:"Aguardando confirmação"}]};
+const FALE_RH_DEMO={sol:[{nome:"João Pedro",assunto:"Folga",duvida:"Como faço para trocar o dia da minha folga?",data:"08/12/2026",resposta:""},{nome:"Ana Souza",assunto:"Holerite / pagamento",duvida:"O holerite de novembro já está disponível para baixar?",data:"05/12/2026",resposta:"Já está sim, Ana! Fica em Holerite, no seu portal. 💰"}],horizonte:[{nome:"Rafael Torres",assunto:"Férias",duvida:"Posso vender 10 dias das minhas férias?",data:"07/12/2026",resposta:""}]};
+let FALE_RESP_IDX=-1;
+function solicSetorDe(n){const f=FUNC.find(function(x){return x.nome===n;});if(f)return f.area;const a=(EMP().aso||[]).find(function(x){return x.func===n;});if(a)return a.area;const e=(EMP().epi||[]).find(function(x){return x.func===n;});return e?e.area:"—";}
+function solicTagStatus(s){const c=/recusado/i.test(s)?"rosa":/aprovado/i.test(s)?"verde":"amarelo";return '<span class="tag '+c+'">'+s+'</span>';}
+function solicFaltaAprovar(s){if(/aguardando rh/i.test(s))return "RH (ok final)";if(/aguardando gestor/i.test(s))return "Coordenador / Gestor";if(/aprovado pelo gestor/i.test(s))return "Gerente / Diretor";if(/aprovado/i.test(s))return "✔ Concluído";return "—";}
+function solicAprovarRH(o,i){if(o==="c")EMP().solicDetalhe[i].status="Aprovado pelo RH ✔";else SOLIC_RH[i].status="Aprovado pelo RH ✔";render();mostrar('solicitacoes');}
+function solicRecusarRH(o,i){if(o==="c")EMP().solicDetalhe[i].status="Recusado pelo RH";else SOLIC_RH[i].status="Recusado pelo RH";render();mostrar('solicitacoes');}
+function solicAgendaConfirmar(i){AGENDA_RH_DEMO[empresa][i].status="Confirmado";renderSolicGestaoRH();}
+function solicFaleResponder(i){FALE_RESP_IDX=i;renderSolicGestaoRH();}
+function solicFaleEnviar(i){const t=document.getElementById("faleRespTxt");if(t&&t.value.trim()){FALE_RH_DEMO[empresa][i].resposta=t.value.trim();FALE_RESP_IDX=-1;}renderSolicGestaoRH();}
+function renderSolicGestaoRH(){
+ const g=document.getElementById("solicGestaoRH");if(!g)return;
+ const ehG=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
+ const sg=document.getElementById("solicGeral");if(sg)sg.style.display=ehG?"none":"";
+ const tb=document.getElementById("tabSolic");if(tb&&tb.closest("table"))tb.closest("table").style.display=ehG?"none":"";
+ if(!ehG){g.innerHTML="";return;}
+ const E=EMP();const cols=(E.solicDetalhe||[]);
+ const filaC=cols.map(function(x,i){return {x:x,i:i,o:"c"};}).filter(function(p){return /aguardando rh/i.test(p.x.status);});
+ const filaR=SOLIC_RH.map(function(x,i){return {x:x,i:i,o:"r"};}).filter(function(p){return /pendente/i.test(p.x.status);});
+ const fila=filaC.concat(filaR);
+ const aguardGestor=cols.filter(function(x){return !/aguardando rh/i.test(x.status)&&!/aprovado/i.test(x.status);}).length;
+ let h='<div class="painel" style="background:#fdf6ec"><h3 style="margin-top:0">📊 Painel de gestão — Solicitações ao RH</h3><p style="margin:4px 0 0">'+cols.length+' solicitações dos colaboradores • <b>'+fila.length+' aguardando você (RH)</b> • '+aguardGestor+' aguardando gestor/coordenador</p></div>';
+ h+='<div class="painel"><h3>✍️ Para você aprovar — ok final do RH</h3>';
+ if(!fila.length)h+='<p>✨ Nada aguardando você agora.</p>';
+ fila.forEach(function(p){const x=p.x;const quem=p.o==="c"?x.nome:x.func;const oque=p.o==="c"?(x.tipo+" — "+x.periodo):(x.tipo+" (pedido de "+x.solic+")");
+  h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+quem+'</b> <small style="color:#8a7364">'+solicSetorDe(quem)+'</small><br><small>'+oque+'</small></span><button class="acao" onclick="solicAprovarRH(\''+p.o+'\','+p.i+')">✔ Aprovar (ok final)</button><button class="acao" onclick="solicRecusarRH(\''+p.o+'\','+p.i+')">✖ Recusar</button></div>';});
+ h+='</div>';
+ h+='<div class="painel"><h3>📋 O que estão solicitando</h3><table><thead><tr><th>Quem</th><th>Setor</th><th>O que pediu</th><th>Período</th><th>Status</th><th>Falta aprovar</th></tr></thead><tbody>';
+ cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'</td><td>'+x.periodo+'</td><td>'+solicTagStatus(x.status)+'</td><td>'+solicFaltaAprovar(x.status)+'</td></tr>';});
+ h+='</tbody></table></div>';
+ const ag=AGENDA_RH_DEMO[empresa]||[];
+ h+='<div class="painel"><h3>🗓️ Agenda — falar com o RH pessoalmente</h3>';
+ if(!ag.length)h+='<p>Nenhum horário agendado.</p>';
+ ag.forEach(function(a,i){h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+a.nome+'</b> <small style="color:#8a7364">'+solicSetorDe(a.nome)+'</small><br><small>📅 '+a.quando+' • '+a.assunto+'</small></span><span class="tag '+(a.status==="Confirmado"?"verde":"amarelo")+'">'+a.status+'</span>'+(a.status!=="Confirmado"?'<button class="acao" onclick="solicAgendaConfirmar('+i+')">✔ Confirmar horário</button>':'')+'</div>';});
+ h+='</div>';
+ const fl=FALE_RH_DEMO[empresa]||[];
+ const semResp=fl.filter(function(x){return !x.resposta;}).length;
+ h+='<div class="painel"><h3>💬 Dúvidas do Fale com o RH'+(semResp?' — '+semResp+' sem resposta':'')+'</h3>';
+ fl.forEach(function(x,i){h+='<div style="padding:8px 0;border-bottom:1px solid #f0e4d3"><b>'+x.nome+'</b> <small style="color:#8a7364">'+solicSetorDe(x.nome)+' • '+x.data+' • Assunto: '+x.assunto+'</small><br><span>“'+x.duvida+'”</span>';
+  if(x.resposta){h+='<br><span style="color:#5a7a4a">✔ <b>Resposta do RH:</b> '+x.resposta+'</span>';}
+  else if(FALE_RESP_IDX===i){h+='<div style="margin-top:6px"><textarea id="faleRespTxt" rows="2" placeholder="Escreva a resposta..." style="width:100%"></textarea><div style="margin-top:6px"><button class="acao" onclick="solicFaleEnviar('+i+')">📨 Enviar resposta</button> <button class="acao" onclick="solicFaleResponder(-1)">Cancelar</button></div></div>';}
+  else{h+=' <button class="acao" style="margin-left:8px" onclick="solicFaleResponder('+i+')">💬 Responder</button>';}
+  h+='</div>';});
+ h+='</div>';
+ g.innerHTML=h;
+}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -2323,6 +2372,7 @@ const bf136=document.getElementById("epiBuscaFicha");if(bf136)bf136.style.displa
 const nw149=document.getElementById("epiNovoWrap");if(nw149)nw149.style.display=(perfil==="almox")?"":"none";
 const srb151=document.getElementById("solicRhBloco");if(srb151)srb151.style.display=(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor")?"":"none";
 const ebl152=document.getElementById("epiBloco");if(ebl152)ebl152.style.display=(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor"||perfil==="almox")?"":"none";
+renderSolicGestaoRH();
 renderEpiMatriz();
 if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL){const pa=epiPendentesAlmox();g136.innerHTML=epiBannerAlmox()}mostrar('epi');}
 }
