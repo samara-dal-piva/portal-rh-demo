@@ -2070,7 +2070,7 @@ function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 function ir(modulo){if(modulo==="epi"){mostrar("epi");return;}if(modulo==="vagas"){mostrar("vagas");return;}const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
 function irDocumentos(btn){mostrar("assinaturas",btn);}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
-function statusTag(s){return s==="Entrevista"||s==="Aprovado"?"verde":s==="Novo"||s==="Em análise"?"amarelo":s==="Reprovado"?"rosa":"roxo";}
+function statusTag(s){return s==="Entrevista"||s==="Entrevista agendada"||s==="Aprovado"?"verde":s==="Novo"||s==="Em análise"||s==="Com o gestor"?"amarelo":s==="Reprovado"?"rosa":"roxo";}
 function renderCV(){
 const el=document.getElementById("tabCV");if(!el)return;
 let lista=CURRICULOS;
@@ -2083,7 +2083,40 @@ if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>c.status===status);
 el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
 }
-function verCV(i){const c=CURRICULOS[i];if(!c)return;document.getElementById("cvDetalhe").innerHTML=`<div class="painel"><h3>👤 ${c.nome} — ${c.cargo}</h3><ul><li><b>E-mail:</b> ${c.email}</li><li><b>Telefone:</b> ${c.fone}</li><li><b>Área:</b> ${c.area}</li><li><b>Escolaridade:</b> ${c.escolaridade}</li><li><b>Experiência:</b> ${c.experiencia}</li><li><b>Habilidades:</b> ${c.habilidades}</li><li><b>Pretensão salarial:</b> ${c.salario}</li><li><b>Vaga vinculada:</b> ${c.vaga}</li><li><b>Status:</b> <span class="tag ${statusTag(c.status)}">${c.status}</span></li></ul><p style="margin-top:10px">Vinculado a: ${c.vaga==="Banco de talentos"?"Banco de talentos (sem vaga no momento)":"vaga de "+c.vaga+" — ver em Abertura de Vagas e Recrutamento e Seleção."}</p><button class="acao" onclick="ir('vagas')">Ver vaga vinculada</button></div>`;document.getElementById("cvDetalhe").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function cvEtapas(c){
+const et=[["Ok do RH",!!c.envGestor||c.status==="Aprovado"],["Com o gestor",!!c.envGestor],["Entrevista",!!c.entrevista],["Aprovado",c.status==="Aprovado"],["Cadastro dele",!!c.cadastroOk],["Contratos e documentos",!!c.rhOk],["Assinou",!!c.assinou],["Integração",!!c.integracao]];
+return '<div class="fluxo">'+et.map(function(e){return '<span class="'+(e[1]?"ativo":"")+'">'+(e[1]?"✔ ":"")+e[0]+'</span>';}).join("→")+'</div>';
+}
+function cvAcoes(c,i){
+if(c.status==="Reprovado")return '<p style="margin-top:10px">🚫 Não aprovado — ele fica no <b>banco de talentos</b>, guardado para as próximas vagas.</p>';
+let h="";
+if(c.status==="Aprovado"){
+if(!c.cadastroOk)h+='<p style="margin-top:10px">🔓 <b>Login liberado na ficha de registro</b> — aguardando o cadastro dele.</p><button class="acao" onclick="cvCadastroOk('+i+')">📝 Ele finalizou o cadastro</button>';
+else if(!c.rhOk)h+='<p style="margin-top:10px">📝 Cadastro dele finalizado ✔ — agora é a sua parte, RH.</p><button class="acao" onclick="cvLiberarContratos('+i+')">🗂️ Fazer a parte do RH e liberar contratos e documentos</button>';
+else if(!c.assinou)h+='<p style="margin-top:10px">📄 Contratos e documentos liberados — as pendências estão em <b>Assinaturas e Documentos</b>, aguardando ele assinar.</p><button class="acao" onclick="cvAssinou('+i+')">✍️ Ele assinou</button>';
+else if(!c.integracao)h+='<p style="margin-top:10px">✍️ Assinado ✔ — <b>integração liberada</b>, aguardando realizar.</p><button class="acao" onclick="cvIntegracao('+i+')">🎉 Marcar integração feita</button>';
+else h+='<p style="margin-top:10px">🎉 <b>Integração feita</b> ✔ — processo concluído!</p>';
+return h;
+}
+if(!c.envGestor)h+='<button class="acao" onclick="cvEnviarGestor('+i+')">✔ Dar o ok e enviar ao gestor</button> ';
+else h+='<p style="margin-top:10px">📨 Currículo com <b>'+(c.gestorNome||"o gestor da área")+'</b> desde '+c.envGestor+'.</p>';
+if(!c.entrevista)h+='<button class="acao" onclick="cvAgendarToggle('+i+')">📅 Agendar entrevista</button> ';
+else h+='<p style="margin-top:6px">📅 Entrevista agendada: <b>'+c.entrevista.data+' às '+c.entrevista.hora+'</b> — já lançada na sua agenda, em Gestão de Solicitações.</p>';
+h+='<div style="margin-top:8px"><button class="acao" onclick="cvAprovar('+i+')">✔ Aprovar</button> <button class="acao" onclick="cvReprovar('+i+')">✖ Não aprovar</button></div>';
+return h;
+}
+let CV_AG_IDX=null;
+function cvEnviarGestor(i){const c=CURRICULOS[i];if(!c)return;c.envGestor="09/12/2026";c.gestorNome=gerenteDoSetor(c.area);if(c.status==="Novo"||c.status==="Em análise")c.status="Com o gestor";renderCV();verCV(i);}
+function cvAgendarToggle(i){CV_AG_IDX=i;const f=document.getElementById("cvAgForm");if(!f)return;f.innerHTML='<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="date" id="cvAgData" value="2026-12-10" onchange="cvAgHoras()" style="width:auto"><select id="cvAgHora" style="width:auto"></select><button class="acao" onclick="cvAgendarSalvar()">Salvar e lançar na agenda</button></div>';cvAgHoras();}
+function cvAgHoras(){const d=document.getElementById("cvAgData");const sel=document.getElementById("cvAgHora");if(!d||!sel)return;const data=asoFmtInput(d.value);const oc={};(AGENDA_RH_DEMO[empresa]||[]).forEach(function(a){if(a.data===data)oc[a.hora]=1;});sel.innerHTML=AG_HORAS.map(function(h){return '<option value="'+h+'"'+(oc[h]?" disabled":"")+'>'+h+(oc[h]?" — ocupado":"")+'</option>';}).join("");}
+function cvAgendarSalvar(){const c=CURRICULOS[CV_AG_IDX];if(!c)return;const d=document.getElementById("cvAgData"),s=document.getElementById("cvAgHora");if(!d||!d.value||!s||!s.value){alert("Escolha a data e um horário livre.");return;}const data=asoFmtInput(d.value);AGENDA_RH_DEMO[empresa].push({nome:c.nome,data:data,hora:s.value,assunto:"Entrevista — "+c.cargo,status:"Confirmado"});c.entrevista={data:data,hora:s.value};if(c.status!=="Aprovado"&&c.status!=="Reprovado")c.status="Entrevista agendada";renderCV();verCV(CV_AG_IDX);}
+function cvAprovar(i){const c=CURRICULOS[i];if(!c)return;c.status="Aprovado";renderCV();verCV(i);}
+function cvReprovar(i){const c=CURRICULOS[i];if(!c)return;c.status="Reprovado";renderCV();verCV(i);}
+function cvCadastroOk(i){const c=CURRICULOS[i];if(!c)return;c.cadastroOk=true;verCV(i);}
+function cvLiberarContratos(i){const c=CURRICULOS[i];if(!c)return;c.rhOk=true;if(!c.virouColab){c.virouColab=true;const E=EMP();const salN=parseInt(String(c.salario||"").replace(/\D/g,""),10);FUNC.push({nome:c.nome,area:c.area,cargo:c.cargo,adm:"09/12/2026",sal:isNaN(salN)||!salN?3000:salN,equipe:"—"});E.aso.push({func:c.nome,area:c.area,tipo:"Admissional",exame:"—",validade:"—",medico:"—",status:"Pendente"});E.assinPend.push({quem:c.nome,doc:"Contrato de trabalho",dias:0});E.assinPend.push({quem:c.nome,doc:"Termo de confidencialidade",dias:0});}render();mostrar('curriculos');renderCV();verCV(i);}
+function cvAssinou(i){const c=CURRICULOS[i];if(!c)return;c.assinou=true;const E=EMP();const meus=E.assinPend.filter(function(x){return x.quem===c.nome;});E.assinPend=E.assinPend.filter(function(x){return x.quem!==c.nome;});meus.forEach(function(x){E.assinOk.unshift({quem:x.quem,doc:x.doc,data:"09/12/2026",meio:"Gov.br"});});render();mostrar('curriculos');renderCV();verCV(i);}
+function cvIntegracao(i){const c=CURRICULOS[i];if(!c)return;c.integracao=true;verCV(i);}
+function verCV(i){const c=CURRICULOS[i];if(!c)return;document.getElementById("cvDetalhe").innerHTML=`<div class="painel"><h3>👤 ${c.nome} — ${c.cargo}</h3><ul><li><b>E-mail:</b> ${c.email}</li><li><b>Telefone:</b> ${c.fone}</li><li><b>Área:</b> ${c.area}</li><li><b>Escolaridade:</b> ${c.escolaridade}</li><li><b>Experiência:</b> ${c.experiencia}</li><li><b>Habilidades:</b> ${c.habilidades}</li><li><b>Pretensão salarial:</b> ${c.salario}</li><li><b>Vaga vinculada:</b> ${c.vaga}</li><li><b>Status:</b> <span class="tag ${statusTag(c.status)}">${c.status}</span></li></ul><h4 style="margin:14px 0 6px">🧭 Andamento do processo</h4>${cvEtapas(c)}<div>${cvAcoes(c,i)}</div><div id="cvAgForm"></div><p style="margin-top:12px"><button class="acao" onclick="ir('vagas')">Ver vaga vinculada</button></p></div>`;document.getElementById("cvDetalhe").scrollIntoView({behavior:"smooth",block:"nearest"});}
 function adicionarCV(){
 const nome=document.getElementById("cvNome").value.trim();
 if(!nome){alert("Demo: preencha ao menos o nome do candidato.");return;}
