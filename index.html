@@ -1002,7 +1002,8 @@ canvas{max-width:100%!important}
 <input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiSugestoes()"><datalist id="epiFuncLista"></datalist>
 <input id="epiNome" placeholder="Selecione o EPI cadastrado..." list="epiCatalogoLista" autocomplete="off" oninput="epiPuxaCA()"><datalist id="epiCatalogoLista"></datalist><div id="epiSugestao" style="margin:2px 0 8px"></div><input id="epiCA" placeholder="Nº do CA"><input id="epiTam" placeholder="Tamanho"><input id="epiQtde" type="number" value="1" min="1" style="max-width:90px">
 <select id="epiMotivo"><option>Entrega</option><option>Troca</option><option>Devolução</option></select>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><button class="acao" onclick="epiAbrirFacial('entrega')">🦺 Lançar EPI</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div><div id="epiNovoWrap" style="display:none;margin-top:10px;border-top:1px solid #ead9c2;padding-top:8px"><button type="button" class="acao" onclick="epiNovoToggle()">➕ Cadastrar novo EPI ou novo CA</button><div id="epiNovoBox" style="display:none;margin-top:8px"><input id="epiNovoNome" placeholder="Nome do EPI (ex.: Botina de segurança nova)"> <input id="epiNovoCA" placeholder="Novo CA"> <button class="acao" onclick="epiCadastrarNovo()">✔ Cadastrar</button><div id="epiNovoOk" style="margin-top:4px"></div></div></div></div>
+<div id="epiFotoBox" style="margin-top:10px;border:2px dashed #7ba05b;background:#eef7ee;border-radius:12px;padding:10px 12px"><b>📸 Foto de quem está recebendo</b> <span style="font-size:12px;color:#6b543a">— é a assinatura facial da entrega: no celular abre a câmera; no computador, anexe a foto</span><div style="margin-top:6px"><input type="file" id="epiFoto" accept="image/*" capture="user" onchange="epiFotoPrev()"></div><div id="epiFotoPrev" style="margin-top:6px"></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><button class="acao" onclick="epiLancarEntrega()">🦺 Lançar EPI</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div><div id="epiNovoWrap" style="display:none;margin-top:10px;border-top:1px solid #ead9c2;padding-top:8px"><button type="button" class="acao" onclick="epiNovoToggle()">➕ Cadastrar novo EPI ou novo CA</button><div id="epiNovoBox" style="display:none;margin-top:8px"><input id="epiNovoNome" placeholder="Nome do EPI (ex.: Botina de segurança nova)"> <input id="epiNovoCA" placeholder="Novo CA"> <button class="acao" onclick="epiCadastrarNovo()">✔ Cadastrar</button><div id="epiNovoOk" style="margin-top:4px"></div></div></div></div>
 </section>
 
 <!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
@@ -1818,6 +1819,18 @@ function epiBuscaAcoes(){
 function epiLancarPara(nome){
  const inp=document.getElementById("epiFunc");if(inp)inp.value=nome;const cc=document.getElementById("epiFormCampos");if(cc)cc.style.display="";epiSugestoes();
  const p=document.getElementById("epiEntrega");if(p)p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function epiFotoPrev(){const inp=document.getElementById("epiFoto");const pv=document.getElementById("epiFotoPrev");if(!inp||!pv)return;const f=inp.files&&inp.files[0];if(!f){pv.innerHTML="";return;}const url=URL.createObjectURL(f);pv.innerHTML='<img src="'+url+'" alt="Foto de quem esta recebendo" style="width:84px;height:84px;object-fit:cover;border-radius:50%;border:3px solid #7ba05b;vertical-align:middle"> ✔ <b>Foto registrada</b> ('+f.name+') — é ela que assina a entrega.';}
+function epiLancarEntrega(){
+ const func=document.getElementById("epiFunc").value.trim();const epi=document.getElementById("epiNome").value.trim();
+ if(!func||!epi){alert("Demo: escolha o funcionário e o EPI para registrar a entrega.");return;}
+ const inp=document.getElementById("epiFoto");const foto=inp&&inp.files&&inp.files[0];
+ if(!foto){alert("Falta a foto de quem está recebendo 📸 — é ela que vale como assinatura da entrega.");const bx=document.getElementById("epiFotoBox");if(bx)bx.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ const f=FUNC.find(function(y){return y.nome===func;});const st=epiStamp(func,epi);st.foto=foto.name;
+ EPI.unshift({func:func,area:f?f.area:"Operações/Produção",epi:epi,ca:document.getElementById("epiCA").value.trim()||"—",tam:document.getElementById("epiTam").value.trim()||"Único",qtde:document.getElementById("epiQtde").value||"1",motivo:document.getElementById("epiMotivo").value,entrega:"08/12/2026",troca:"—",ass:"🤳 Facial",facial:st});
+ inp.value="";const pv=document.getElementById("epiFotoPrev");if(pv)pv.innerHTML="";
+ render();mostrar('epi');
+ document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">✔ Entrega registrada e assinada com o rosto por <b>'+func+'</b> — já está na ficha de EPI dela, com data, hora e código de validação.</div>';
 }
 function epiNovoToggle(){const b=document.getElementById("epiNovoBox");if(b)b.style.display=b.style.display==="none"?"":"none";}
 function epiCadastrarNovo(){
