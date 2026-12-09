@@ -2376,7 +2376,7 @@ window._ultimaSec=id;
 sec.querySelectorAll("button").forEach(function(x){if(/voltar/i.test(x.textContent||""))x.classList.add("btn-voltar");});
 if(VOLTAR_SKIP.indexOf(id)>=0)return;
 if(sec.querySelector(":scope > .btn-voltar"))return;
-const b=document.createElement("button");b.className="acao btn-voltar";b.textContent="← Voltar";b.style.marginBottom="12px";b.onclick=function(){voltarPagina();};
+const b=document.createElement("button");b.className="acao btn-voltar";b.textContent="← Voltar";b.style.cssFloat="right";b.style.margin="0 0 12px 12px";b.onclick=function(){voltarPagina();};
 sec.insertBefore(b,sec.firstChild);
 }
 function voltarPagina(){const ant=HIST_PAG.pop();VOLTANDO=true;mostrar(ant||(perfil==="funcionario"?"meuPainel":perfil==="pj"?"meuPainelPJ":"painel"));VOLTANDO=false;}
