@@ -2287,8 +2287,8 @@ if(perfil==="gestor")novos=novos.filter(function(c){return c.area===SETOR_GESTOR
 let h='<div class="painel"><h3>🧑‍💼 Gestão de Candidatos</h3>';
 if(!novos.length){h+='<p>✔ Ninguém aguardando análise. Quem entra pela ficha de interesse aparece aqui pra você analisar.</p>';}
 else{
-h+='<p class="sub">Aguardando a sua análise: <b>'+novos.length+'</b> — baixe o currículo que a pessoa cadastrou na ficha de interesse e decida: vai para o banco de talentos ou segue no processo.</p>';
-h+=novos.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:8px 0"><div style="display:flex;align-items:center;gap:10px;min-width:220px">'+fotoHtml(c.nome,34)+'<span><b>'+c.nome+'</b><br><small>'+c.cargo+' • '+c.area+' • entrou em '+(c.data||"—")+'</small></span></div><span style="flex:1"></span><button class="acao" onclick="cvBaixarCurriculo('+i+')">⬇️ Baixar currículo</button><button class="acao" onclick="cvParaBanco('+i+')">🗂️ Vai para o banco</button><button class="acao" onclick="cvSeguirProcesso('+i+')">▶️ Seguir no processo</button></div>';}).join("");
+h+='<p class="sub">Aguardando a sua análise: <b>'+novos.length+'</b> — baixe o currículo que a pessoa cadastrou na ficha de interesse e decida: vai para o banco de talentos ou você envia ao gestor.</p>';
+h+=novos.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:8px 0"><div style="display:flex;align-items:center;gap:10px;min-width:220px">'+fotoHtml(c.nome,34)+'<span><b>'+c.nome+'</b><br><small>'+c.cargo+' • '+c.area+' • entrou em '+(c.data||"—")+'</small></span></div><span style="flex:1"></span><button class="acao" onclick="cvBaixarCurriculo('+i+')">⬇️ Baixar currículo</button><button class="acao" onclick="cvParaBanco('+i+')">🗂️ Vai para o banco</button><button class="acao" onclick="cvEnviarGestor('+i+')">✔ Enviar ao gestor</button></div>';}).join("");
 }
 el.innerHTML=h+'</div>';
 }
@@ -2534,7 +2534,7 @@ if(typeof NOVO!=="undefined"&&NOVO&&normNome(NOVO.nome)===normNome(c.nome)){NOVO
 }catch(e){}
 }
 function cvProximaAcao(c,i){
-if(c.status==="Novo")return '<button class="acao" onclick="cvSeguirProcesso('+i+')">▶️ Seguir no processo</button> <button class="acao" onclick="cvParaBanco('+i+')">🗂️ Banco</button>';
+if(c.status==="Novo")return '<button class="acao" onclick="cvEnviarGestor('+i+')">✔ Enviar ao gestor</button> <button class="acao" onclick="cvParaBanco('+i+')">🗂️ Banco</button>';
 if(c.status==="Aprovado"){
 if(!c.loginOk)return '⏳ Aguardando o 1º login dele (automático)';
 if(!c.cadastroOk)return '⏳ Aguardando ele enviar os dados (automático)';
