@@ -3966,7 +3966,7 @@ grafico("grafIdade","bar",["18–24","25–34","35–44","45–54","55+"],[14,31
 grafico("grafRot2","line",["1º tri","2º tri","3º tri","4º tri"],[2.4,2.1,1.9,1.8],"#8fa98a");
 grafico("grafClima2","doughnut",["Satisfeitos","Neutros","Insatisfeitos"],[72,19,9],"#8fa98a");
 paRenderDisc();fiRenderDisc();atualizarFluxo();paCarregar();aplicarModoCandidato();
-/* Links de teste rapido (lote 194): ?teste=candidato|funcionario preenche tudo; ?ir=secao abre direto no modulo; ?adm=N abre a admissao do candidato N */
+/* Links de teste rapido (lote 194): ?teste=candidato|funcionario preenche tudo; ?ir=secao abre direto no modulo; ?adm=N abre a admissao do candidato N; ?vai=id rola ate o elemento do ajuste */
 (function(){
 const q=new URLSearchParams(location.search);
 const ir=q.get("ir"),adm=q.get("adm"),teste=q.get("teste");
@@ -3982,6 +3982,7 @@ if(teste==="funcionario"){PA_LOGADO=true;paAplicarNovo();}
 }
 if(ir){try{mostrar(ir);}catch(e){}}
 if(adm!==null&&adm!==""){try{mostrar("curriculos");cvAbrirAdmissao(+adm);}catch(e){}}
+const vai=q.get("vai");if(vai){setTimeout(function(){const e=document.getElementById(vai);if(e)e.scrollIntoView({block:"start"});},500);}
 })();
 </script>
 </body>
