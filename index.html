@@ -2097,7 +2097,7 @@ g("cvAdmMat","matricula");g("cvAdmFolha","folha");g("cvAdmSal","salario");g("cvA
 const ini=document.getElementById("cvAdmInicio");if(ini&&ini.value)c.inicio=asoFmtInput(ini.value);
 c.cadastroRH=r;
 cvAplicarCadastroRH(c);
-renderAdmissaoTela();
+render();cvAbrirAdmissao(CV_ADM_IDX);
 }
 function cvAdmAsoAgendar(){
 const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
@@ -2106,23 +2106,23 @@ if(!d||!d.value){alert("Escolhe a data do exame.");return;}
 ASO_AGENDA[c.nome]={data:asoFmtInput(d.value),hora:hh?hh.value:"08:00",tipo:"Admissional"};
 const EA=EMP();
 const exA=EA.aso.find(function(a){return a.func===c.nome&&a.tipo==="Admissional";});
-if(exA){exA.exame=asoFmtInput(d.value);exA.status="Agendado";exA.area=c.area;}
-else EA.aso.push({func:c.nome,area:c.area,tipo:"Admissional",exame:asoFmtInput(d.value),validade:"—",medico:"—",status:"Agendado"});
-renderAdmissaoTela();
+if(exA){exA.exame=asoFmtInput(d.value);exA.validade=asoFmtInput(d.value);exA.status="Agendado";exA.area=c.area;}
+else EA.aso.push({func:c.nome,area:c.area,tipo:"Admissional",exame:asoFmtInput(d.value),validade:asoFmtInput(d.value),medico:"—",status:"Agendado"});
+render();cvAbrirAdmissao(CV_ADM_IDX);
 }
 function cvAdmEnviarDocNome(doc){
 const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
 const E=EMP();
 if(E.assinPend.some(function(x){return x.quem===c.nome&&x.doc===doc;})||E.assinOk.some(function(x){return x.quem===c.nome&&x.doc===doc;}))return;
 E.assinPend.unshift({quem:c.nome,doc:doc,dias:0});
-renderAdmissaoTela();
+render();cvAbrirAdmissao(CV_ADM_IDX);
 }
 function cvProvToggle(chave){
 const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
 c.prov=c.prov||{};
 const atual=c.prov[chave]||{};
 c.prov[chave]={ok:!atual.ok,data:"09/12/2026"};
-renderAdmissaoTela();
+render();cvAbrirAdmissao(CV_ADM_IDX);
 }
 function renderSeguroConta(){
 const el=document.getElementById("seguroContaConteudo");if(!el)return;
