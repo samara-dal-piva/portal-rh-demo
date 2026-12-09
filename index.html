@@ -1958,7 +1958,6 @@ function renderSolicGestaoRH(){
  cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'<br><small>'+x.periodo+'</small></td><td>Colaborador</td><td><small>'+solicFluxoTxt(x,'c')+'</small></td><td>'+solicTagStatus(x.status)+'</td></tr>';});
  SOLIC_RH.forEach(function(x){h+='<tr>'+celFoto(x.func)+'<td>'+solicSetorDe(x.func)+'</td><td>'+x.tipo+'</td><td>Gestor<br><small>'+x.solic+'</small></td><td><small>'+solicFluxoTxt(x,'r')+'</small></td><td>'+solicTagStatus(x.status)+'</td></tr>';});
  h+='</tbody></table></div>';
- h+='<div id="solicRhSlot"></div>';
  const apC=cols.map(function(x,i){return {x:x,i:i,o:"c"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status);});
  const apR=SOLIC_RH.map(function(x,i){return {x:x,i:i,o:"r"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status);});
  const aps=apC.concat(apR);
@@ -1982,7 +1981,7 @@ function renderSolicGestaoRH(){
   h+='</div>';});
  h+='</div>';
  g.innerHTML=h;
- const slot=document.getElementById("solicRhSlot");if(slot&&bloco&&bloco.parentElement!==slot)slot.appendChild(bloco);
+ if(bloco){const home=document.getElementById("solicRhHome");if(home&&bloco.parentElement!==home)home.appendChild(bloco);}
 }
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
