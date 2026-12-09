@@ -269,7 +269,7 @@ canvas{max-width:100%!important}
 <button onclick="mostrar('folha',this)">💰 Holerite</button>
 <button onclick="mostrar('beneficios',this)">💙 Meus Benefícios</button>
 <button onclick="mostrar('atestados',this)">🩺 Atestados</button>
-<button onclick="mostrar('aso',this)">🏥 ASO — Saúde Ocupacional</button>
+<button onclick="mostrar('aso',this)">🛡️ Saúde e Segurança</button>
 <button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
 <button onclick="mostrar('fale-rh',this)">🎧 Fale com o RH</button>
 <div class="menu-grupo">Gestão</div>
@@ -288,7 +288,6 @@ canvas{max-width:100%!important}
 <button onclick="mostrar('controle-acesso',this)">🔐 Controle de Acesso</button>
 <button onclick="mostrar('configuracoes',this)">⚙️ Configurações</button>
 <div class="menu-grupo">Módulos</div>
-<button onclick="mostrar('epi',this)">🦺 Ficha de EPI</button>
 <button onclick="mostrar('contratos',this)">📄 Contratos PJ</button>
 <button onclick="mostrar('trilha',this)">🛤️ Trilha de Treinamentos</button>
 <button onclick="mostrar('tempo',this)">🏅 Tempo de Empresa</button>
@@ -991,24 +990,11 @@ canvas{max-width:100%!important}
 </section>
 
 <!-- FICHA DE EPI -->
-<section id="epi">
-<h2>🦺 Ficha de EPI</h2><p class="sub" id="epiSub"></p>
-<div class="painel" style="background:#fef3c7" id="epiAlerta"></div>
-<div id="epiGestao"></div>
-<div class="painel" id="epiBuscaFicha"><h3>🔎 Pesquisar funcionário — ver ou baixar a ficha</h3><input id="epiBuscaNome" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiBuscaAcoes()"><button class="acao" onclick="epiBaixarFicha()">⬇️ Baixar ficha</button> <button class="acao" onclick="epiVerDaBusca()">👁️ Ver ficha</button><div id="epiBuscaAcoes" style="margin-top:8px"></div></div>
-<div id="epiMatriz"></div>
-<table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th></tr></thead><tbody id="tabEpi"></tbody></table>
-<div class="painel" id="epiEntrega"><h3>📦 Nova entrega de EPI — Almoxarifado</h3><p class="sub">Quem recebe assina com o rosto, na câmera do celular do almoxarifado — igual ao sistema atual de vocês.</p>
-<input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiSugestoes()"><datalist id="epiFuncLista"></datalist>
-<input id="epiNome" placeholder="Selecione o EPI cadastrado..." list="epiCatalogoLista" autocomplete="off" oninput="epiPuxaCA()"><datalist id="epiCatalogoLista"></datalist><div id="epiSugestao" style="margin:2px 0 8px"></div><input id="epiCA" placeholder="Nº do CA"><input id="epiTam" placeholder="Tamanho"><input id="epiQtde" type="number" value="1" min="1" style="max-width:90px">
-<select id="epiMotivo"><option>Entrega</option><option>Troca</option><option>Devolução</option></select>
-<div id="epiFotoBox" style="margin-top:10px;border:2px dashed #7ba05b;background:#eef7ee;border-radius:12px;padding:10px 12px"><b>📸 Foto de quem está recebendo</b> <span style="font-size:12px;color:#6b543a">— é a assinatura facial da entrega: no celular abre a câmera; no computador, anexe a foto</span><div style="margin-top:6px"><input type="file" id="epiFoto" accept="image/*" capture="user" onchange="epiFotoPrev()"></div><div id="epiFotoPrev" style="margin-top:6px"></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><button class="acao" onclick="epiLancarEntrega()">🦺 Lançar EPI</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div><div id="epiNovoWrap" style="display:none;margin-top:10px;border-top:1px solid #ead9c2;padding-top:8px"><button type="button" class="acao" onclick="epiNovoToggle()">➕ Cadastrar novo EPI ou novo CA</button><div id="epiNovoBox" style="display:none;margin-top:8px"><input id="epiNovoNome" placeholder="Nome do EPI (ex.: Botina de segurança nova)"> <input id="epiNovoCA" placeholder="Novo CA"> <button class="acao" onclick="epiCadastrarNovo()">✔ Cadastrar</button><div id="epiNovoOk" style="margin-top:4px"></div></div></div></div>
-</section>
+
 
 <!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
 <section id="aso">
-<h2>🏥 ASO — Atestado de Saúde Ocupacional</h2><p class="sub" id="asoSub"></p>
+<h2 id="asoTitulo">🛡️ Saúde e Segurança</h2><p class="sub" id="asoSub"></p><h3>🏥 ASO — Atestado de Saúde Ocupacional</h3>
 <div class="painel" id="asoAlertasPainel" style="background:#fef3c7"><b>⚠️ Alertas de vencimento:</b> <span id="asoAlertas"></span></div>
 <div id="asoGestao"></div>
 <div id="asoMeu"></div>
@@ -1028,7 +1014,21 @@ canvas{max-width:100%!important}
 <select id="asoFiltroArea" onchange="renderASO()" style="flex:1;min-width:160px"><option value="">Todas as áreas</option><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Operações/Produção</option><option>Comercial/Vendas</option><option>Marketing</option><option>Logística</option><option>Qualidade</option></select>
 </div></div>
 <table id="asoTabela"><thead><tr><th>Funcionário</th><th>Área</th><th>Tipo de ASO</th><th>Exame</th><th>Validade</th><th>Médico</th><th>Status</th></tr></thead><tbody id="tabAso"></tbody></table>
-<div class="painel" style="background:#fdf6ec"><b>📜 Regra do ASO:</b> o ASO tem uma data de validade. Se faltar mais de 30 dias, está <b>Em dia</b>. Se faltar 30 dias ou menos, aparece <b>Vence em X dias</b>. Depois da data de vencimento, a empresa tem <b>30 dias para regularizar</b> (fazer o novo exame) — nesse período aparece <b>Em período de regularização</b>. Só depois desses 30 dias o ASO fica <b>Vencido</b>. Quando chega um ASO novo, a validade atualiza aqui.<br><br><b>🚪 Regra dos 3 meses (demissional):</b> o último exame <b>admissional ou periódico</b> vale por <b>3 meses</b> para o desligamento. Se a pessoa pedir para sair (ou for desligada) antes de fechar esses 3 meses, <b>não precisa fazer o exame demissional</b> — o desligamento é liberado com o último exame. Passou de 3 meses, o exame demissional é obrigatório.</div>
+<div class="painel" id="asoRegra" style="background:#fdf6ec"><b>📜 Regra do ASO:</b> o ASO tem uma data de validade. Se faltar mais de 30 dias, está <b>Em dia</b>. Se faltar 30 dias ou menos, aparece <b>Vence em X dias</b>. Depois da data de vencimento, a empresa tem <b>30 dias para regularizar</b> (fazer o novo exame) — nesse período aparece <b>Em período de regularização</b>. Só depois desses 30 dias o ASO fica <b>Vencido</b>. Quando chega um ASO novo, a validade atualiza aqui.<br><br><b>🚪 Regra dos 3 meses (demissional):</b> o último exame <b>admissional ou periódico</b> vale por <b>3 meses</b> para o desligamento. Se a pessoa pedir para sair (ou for desligada) antes de fechar esses 3 meses, <b>não precisa fazer o exame demissional</b> — o desligamento é liberado com o último exame. Passou de 3 meses, o exame demissional é obrigatório.</div>
+<div id="epiBloco">
+<h3 style="margin-top:24px">🦺 Ficha de EPI</h3><p class="sub" id="epiSub"></p>
+<div class="painel" style="background:#fef3c7" id="epiAlerta"></div>
+<div id="epiGestao"></div>
+<div class="painel" id="epiBuscaFicha"><h3>🔎 Pesquisar funcionário — ver ou baixar a ficha</h3><input id="epiBuscaNome" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiBuscaAcoes()"><button class="acao" onclick="epiBaixarFicha()">⬇️ Baixar ficha</button> <button class="acao" onclick="epiVerDaBusca()">👁️ Ver ficha</button><div id="epiBuscaAcoes" style="margin-top:8px"></div></div>
+<div id="epiMatriz"></div>
+<table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th></tr></thead><tbody id="tabEpi"></tbody></table>
+<div class="painel" id="epiEntrega"><h3>📦 Nova entrega de EPI — Almoxarifado</h3><p class="sub">Quem recebe assina com o rosto, na câmera do celular do almoxarifado — igual ao sistema atual de vocês.</p>
+<input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiSugestoes()"><datalist id="epiFuncLista"></datalist>
+<input id="epiNome" placeholder="Selecione o EPI cadastrado..." list="epiCatalogoLista" autocomplete="off" oninput="epiPuxaCA()"><datalist id="epiCatalogoLista"></datalist><div id="epiSugestao" style="margin:2px 0 8px"></div><input id="epiCA" placeholder="Nº do CA"><input id="epiTam" placeholder="Tamanho"><input id="epiQtde" type="number" value="1" min="1" style="max-width:90px">
+<select id="epiMotivo"><option>Entrega</option><option>Troca</option><option>Devolução</option></select>
+<div id="epiFotoBox" style="margin-top:10px;border:2px dashed #7ba05b;background:#eef7ee;border-radius:12px;padding:10px 12px"><b>📸 Foto de quem está recebendo</b> <span style="font-size:12px;color:#6b543a">— é a assinatura facial da entrega: no celular abre a câmera; no computador, anexe a foto</span><div style="margin-top:6px"><input type="file" id="epiFoto" accept="image/*" capture="user" onchange="epiFotoPrev()"></div><div id="epiFotoPrev" style="margin-top:6px"></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><button class="acao" onclick="epiLancarEntrega()">🦺 Lançar EPI</button> <button class="acao" onclick="epiModoAlmox(true)">📱 Tela do almoxarifado (celular)</button></div><div id="epiNovoWrap" style="display:none;margin-top:10px;border-top:1px solid #ead9c2;padding-top:8px"><button type="button" class="acao" onclick="epiNovoToggle()">➕ Cadastrar novo EPI ou novo CA</button><div id="epiNovoBox" style="display:none;margin-top:8px"><input id="epiNovoNome" placeholder="Nome do EPI (ex.: Botina de segurança nova)"> <input id="epiNovoCA" placeholder="Novo CA"> <button class="acao" onclick="epiCadastrarNovo()">✔ Cadastrar</button><div id="epiNovoOk" style="margin-top:4px"></div></div></div></div>
+</div>
 </section>
 
 <!-- TRILHA DE TREINAMENTOS -->
@@ -1729,9 +1729,10 @@ function epiBaixarFicha(quem){
  const a=document.createElement("a");a.href=url;a.download="Ficha-de-EPI-"+nome.replace(/ /g,"-")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);
 }
 function epiModoAlmox(on){
- document.querySelectorAll("section").forEach(function(sec){sec.style.display=on?(sec.id==="epi"?"":"none"):"";});
+ document.querySelectorAll("section").forEach(function(sec){sec.style.display=on?(sec.id==="aso"?"":"none"):"";});
  const tb=document.getElementById("tabEpi").closest("table");if(tb)tb.style.display=on?"none":"";
  const al=document.getElementById("epiAlerta");if(al)al.style.display=on?"none":"";const bf=document.getElementById("epiBuscaFicha");if(bf)bf.style.display=on?"none":"";
+ ["asoTitulo","asoSub","asoAlertasPainel","asoGestao","asoMeu","asoRegistro","asoFiltros","asoTabela","asoRegra"].forEach(function(i){const e=document.getElementById(i);if(e)e.style.display=on?"none":"";});
  if(on){document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">📱 <b>Modo almoxarifado:</b> esta é a tela que ele vê no celular — só as entregas de EPI, nada mais do portal. <button class="acao" onclick="epiModoAlmox(false)">↩ Voltar à tela completa</button></div>';document.getElementById("epiEntrega").scrollIntoView({behavior:"smooth",block:"start"});}
  else{document.getElementById("epiGestao").innerHTML="";render();mostrar('epi');}
  const nw149b=document.getElementById("epiNovoWrap");if(nw149b&&on)nw149b.style.display="";
@@ -1952,11 +1953,11 @@ function baixarTermoRescisao(){const e=EMP().eu,emp=EMP().nome,nome=e.nome;const
 
 function validarTermoRescisao(){TERMO_RESCISAO.validado=true;TERMO_RESCISAO.enviado=true;render();mostrar("entrevista");alert("Demo: termo de rescisão validado pelo RH. Pagamento liberado no portal.");}
 function simularDesligamentoAna(){desligamentoAna=true;DESL.unshift({nome:EU(),area:SETOR_GESTOR(),tipo:"Pedido de demissão",data:"04/12/2026",status:"Aguardando entrevista"});render();alert("Demo: desligamento de "+EU()+" gerado. Troque o perfil para Funcionário para ver a entrevista de desligamento.");}
-function mostrar(id,btn){if(id==="solic-rh")id="solicitacoes";if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
+function mostrar(id,btn){const _epi152=(id==="epi");if(_epi152)id="aso";if(id==="solic-rh")id="solicitacoes";if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
 if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(perfil==="pj"&&id==="painel")id="meuPainelPJ";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(id==="meuPainelPJ"&&perfil!=="pj")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
-document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||perfil==="pj"||perfil==="rh"||(typeof paLogado==="function"&&paLogado()))?"none":"";}
+document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||perfil==="pj"||perfil==="rh"||(typeof paLogado==="function"&&paLogado()))?"none":"";if(_epi152){const _eb=document.getElementById("epiBloco");if(_eb)setTimeout(function(){_eb.scrollIntoView({behavior:"smooth",block:"start"});},60);}}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
-function ir(modulo){const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
+function ir(modulo){if(modulo==="epi"){mostrar("epi");return;}const m=norm(modulo);const b=[...document.querySelectorAll("nav button")].find(x=>norm(x.textContent).includes(m));if(b)b.click();}
 function irDocumentos(btn){mostrar("assinaturas",btn);}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
 function statusTag(s){return s==="Entrevista"||s==="Aprovado"?"verde":s==="Novo"||s==="Em análise"?"amarelo":s==="Reprovado"?"rosa":"roxo";}
@@ -1986,7 +1987,7 @@ function asoTag(s){return s==="Em dia"||s==="Feito"?"verde":s==="A vencer"||s===
 function renderASO(){const dlAso=document.getElementById("asoFuncLista");if(dlAso)dlAso.innerHTML=FUNC.map(function(f){return '<option value="'+f.nome+'">';}).join("");
 const el=document.getElementById("tabAso");if(!el)return;
 const ehFaso=perfil==="funcionario";
-["asoRegistro","asoFiltros","asoTabela","asoAlertasPainel"].forEach(id=>{const el2=document.getElementById(id);if(el2)el2.style.display=ehFaso?"none":"";});
+["asoRegistro","asoFiltros","asoTabela","asoAlertasPainel"].forEach(id=>{const el2=document.getElementById(id);if(el2)el2.style.display=(ehFaso||perfil==="almox")?"none":"";});
 let lista=ASO;
 if(perfil==="funcionario")lista=lista.filter(a=>a.func===EU());
 if(perfil==="gestor")lista=lista.filter(a=>a.area===SETOR_GESTOR());
@@ -2319,6 +2320,7 @@ const pe136=document.getElementById("epiEntrega");if(pe136)pe136.style.display=(
 const bf136=document.getElementById("epiBuscaFicha");if(bf136)bf136.style.display=gestaoEPI?"":"none";
 const nw149=document.getElementById("epiNovoWrap");if(nw149)nw149.style.display=(perfil==="almox")?"":"none";
 const srb151=document.getElementById("solicRhBloco");if(srb151)srb151.style.display=(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor")?"":"none";
+const ebl152=document.getElementById("epiBloco");if(ebl152)ebl152.style.display=(perfil==="admin"||perfil==="rh"||perfil==="direcao"||perfil==="gestor"||perfil==="almox")?"":"none";
 renderEpiMatriz();
 if(perfil==="almox"){const asd=document.querySelector("aside");if(asd)asd.style.display="none";epiModoAlmox(true);const g136=document.getElementById("epiGestao");if(g136&&!EPI_FACIAL){const pa=epiPendentesAlmox();g136.innerHTML=epiBannerAlmox()}mostrar('epi');}
 }
