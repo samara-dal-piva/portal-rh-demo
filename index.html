@@ -252,6 +252,10 @@ canvas{max-width:100%!important}
 }
 .tabela-justa{display:table;width:100%;table-layout:fixed;white-space:normal}.tabela-justa td{padding:6px 12px}.tabela-justa th{padding:8px 12px;text-align:left}
 #contratosGestao .tabela-justa td{padding:4px 10px;overflow-wrap:break-word}#contratosGestao .tabela-justa th{padding:6px 10px}
+#cardIndicadores .cartao{padding:10px 8px;min-height:0}
+#cardIndicadores .cartao .emoji{font-size:20px}
+#cardIndicadores .cartao h3{font-size:14px;margin:3px 0}
+#cardIndicadores .cartao .numero{font-size:24px}
 </style>
 </head>
 <body>
@@ -351,7 +355,7 @@ canvas{max-width:100%!important}
 <div class="cartao" style="text-align:center;cursor:pointer" onclick="indDetalhe('desl')"><div class="emoji">🚪</div><h3>Desligamentos</h3><div class="numero" id="indDeslNum">4</div><small style="color:#8a7364;font-size:10.5px">👆 clique para ver quem</small></div>
 <div class="cartao" style="text-align:center"><div class="emoji">⏰</div><h3>Absenteísmo</h3><div class="numero">2,9%</div></div>
 <div class="cartao" style="text-align:center"><div class="emoji">🔄</div><h3>Turnover</h3><div class="numero">1,8%</div></div>
-<div class="cartao" style="text-align:center;cursor:pointer" onclick="irSSCat()"><div class="emoji">🛡️</div><h3>Dias sem Acidentes</h3><div class="numero" id="indDiasSemAc">—</div><small style="color:#8a7364;font-size:10.5px">👆 clique para ver as CATs</small></div>
+<div class="cartao" style="text-align:center;cursor:pointer" onclick="irSSCat()"><div class="emoji">🛡️</div><h3>Dias sem Acidentes</h3><div class="numero" id="indDiasSemAc">—</div></div>
 <div class="cartao" style="text-align:center;cursor:pointer" onclick="irSSCat()"><div class="emoji">🚑</div><h3>Acidentes no Mês</h3><div class="numero" id="indAcMes">—</div></div>
 <div class="cartao" style="text-align:center;cursor:pointer" onclick="irSSCat()"><div class="emoji">📅</div><h3>Acidentes no Ano</h3><div class="numero" id="indAcAno">—</div></div>
 </div>
