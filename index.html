@@ -1565,6 +1565,32 @@ function alinharNumeros(raiz){if(!raiz)return;raiz.querySelectorAll("table").for
 function gpEnviarWhats(){window.open("https://wa.me/?text="+encodeURIComponent(GP.comunicado||""),"_blank");}
 function gpCopiarComunicado(){const t=GP.comunicado||"";const m=document.getElementById("gpCopMsg");const ok=function(){if(m)m.textContent="✅ Copiado! É só colar no grupo de gestão.";};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){if(m)m.textContent="Não consegui copiar sozinho — selecione o texto acima e copie.";});}else if(m){m.textContent="Selecione o texto acima e copie.";}}
 function gpAprovarGestor(nome){GP.solic[nome]="aprovadoGestor";renderSolicGestor();}
+function gpVerAtestado(nome){
+ const E=EMP();const x=(E.atestDetalhe||[]).find(function(a){return a.nome===nome;});if(!x)return;
+ const semCid=gpSemCID(nome);const aceito=GP.atest[nome];
+ let ov=document.getElementById("atestadoOverlay");if(ov)ov.remove();
+ ov=document.createElement("div");ov.id="atestadoOverlay";
+ ov.style.cssText="position:fixed;inset:0;background:rgba(61,47,40,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
+ ov.innerHTML='<div style="background:#fffdf8;max-width:520px;width:100%;border-radius:16px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-height:92vh;overflow:auto">'
+ +'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">🩺 Atestado médico</h3><button class="acao" onclick="document.getElementById(\'atestadoOverlay\').remove()">✖ Fechar</button></div>'
+ +'<div style="border:2px solid #e2d3c0;border-radius:12px;padding:14px;margin-top:12px;background:#fff">'
+ +'<p style="margin:2px 0"><b>Paciente:</b> '+x.nome+' ('+x.funcao+')</p>'
+ +'<p style="margin:2px 0"><b>Setor:</b> '+x.setor+'</p>'
+ +'<p style="margin:2px 0"><b>Motivo:</b> '+x.motivo+'</p>'
+ +'<p style="margin:2px 0"><b>Afastamento:</b> '+x.horas+'h</p>'
+ +'<p style="margin:2px 0"><b>CID:</b> '+(semCid?'<span class="tag rosa">⚠️ Sem CID — lançado como desconto</span>':'informado no atestado')+'</p>'
+ +'<p style="margin:2px 0"><b>Médico(a):</b> Dra. Helena Costa — CRM/SC 12.345 (demo)</p>'
+ +'<p style="margin:2px 0"><b>Status:</b> '+(aceito?'✅ Aceito — na fila do Secullum':'⏳ Aguardando o aceite do RH')+'</p>'
+ +'<div style="margin-top:10px;border:1px dashed #cbb79f;border-radius:10px;padding:10px;background:#fbf6ee;font-size:13px;color:#8a7364">📄 Aqui aparece a imagem do atestado que o colaborador enviou pelo portal (foto ou PDF) — é este documento que você está consultando.</div>'
+ +'</div>'
+ +'<div style="margin-top:12px"><button class="acao" onclick="gpBaixarAtestado(\''+nome.replace(/'/g,"\\'")+'\')">⬇️ Baixar atestado (PDF)</button></div>'
+ +'</div>';
+ document.body.appendChild(ov);
+}
+function gpBaixarAtestado(nome){
+ const E=EMP();const x=(E.atestDetalhe||[]).find(function(a){return a.nome===nome;});if(!x)return;
+ baixarPdf('atestado-'+nome.replace(/\s+/g,'-')+'.pdf','Atestado médico — '+nome,['Paciente: '+x.nome+' ('+x.funcao+')','Setor: '+x.setor,'Motivo: '+x.motivo,'Afastamento: '+x.horas+'h','CID: '+(gpSemCID(nome)?'não informado (sem CID — lançado como desconto)':'informado no atestado'),'Médico(a): Dra. Helena Costa — CRM/SC 12.345 (demo)','Status: '+(GP.atest[nome]?'Aceito — na fila do Secullum':'Aguardando o aceite do RH')]);
+}
 function renderGestaoPonto(){
  const E=EMP();const at=document.getElementById("gpAtestados");if(!at)return;
  const gb=document.getElementById("gpBusca");
@@ -1577,7 +1603,7 @@ function renderGestaoPonto(){
  let setorAtual="";
  lista.forEach(function(x){if(x.setor!==setorAtual){setorAtual=x.setor;h+='<p style="font-weight:800;margin:7px 0 2px;color:#7a4a21">'+setorAtual+'</p>';}
   const aceito=GP.atest[x.nome];
-  h+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:250px"><b>'+x.nome+'</b> <small style="color:#8a7364">('+x.funcao+')</small></span><span style="flex:1;min-width:180px">'+x.motivo+' — <b>'+x.horas+'h</b></span>'+(aceito?(gpSemCID(x.nome)?'<span class="tag rosa">🟠 Aceito sem CID — lançado como desconto</span>':'<span class="tag verde">✅ Aceito — na fila do Secullum</span>'):(gpSemCID(x.nome)?'<span class="tag rosa">⚠️ Sem CID</span> ':'')+'<span class="tag verde" style="cursor:pointer" title="Clique para aceitar" onclick="gpAceitarAtest(\''+x.nome+'\',\''+x.setor+'\')">✔ Aceitar atestado</span>')+'</div>';});
+  h+='<div style="display:flex;align-items:center;gap:10px;padding:2px 2px;border-bottom:1px solid #efe4d3;flex-wrap:wrap"><span style="min-width:250px"><b>'+x.nome+'</b> <small style="color:#8a7364">('+x.funcao+')</small></span><span style="flex:1;min-width:180px">'+x.motivo+' — <b>'+x.horas+'h</b></span>'+'<span class="tag amarelo" style="cursor:pointer" title="Ver o atestado enviado" onclick="gpVerAtestado(\''+x.nome+'\')">👁️ Ver atestado</span> '+(aceito?(gpSemCID(x.nome)?'<span class="tag rosa">🟠 Aceito sem CID — lançado como desconto</span>':'<span class="tag verde">✅ Aceito — na fila do Secullum</span>'):(gpSemCID(x.nome)?'<span class="tag rosa">⚠️ Sem CID</span> ':'')+'<span class="tag verde" style="cursor:pointer" title="Clique para aceitar" onclick="gpAceitarAtest(\''+x.nome+'\',\''+x.setor+'\')">✔ Aceitar atestado</span>')+'</div>';});
  h+='</div>';at.innerHTML=h;
  const fl=document.getElementById("gpFila");
  let h2='<div class="painel"><h3>🔄 Ajustes no Secullum — automáticos</h3><p style="font-size:13px;color:#8a7364">O sistema ajusta sozinho no Secullum tudo que é aceito/concluído aqui — sem marcar um por um.</p>';
