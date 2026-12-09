@@ -1040,7 +1040,7 @@ canvas{max-width:100%!important}
 
 <!-- ASO — ATESTADO DE SAÚDE OCUPACIONAL -->
 <section id="aso">
-<h2 id="asoTitulo">🛡️ Saúde e Segurança</h2><p class="sub" id="asoSub"></p><div id="ssAbas" style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px"></div><div id="ssAso">
+<h2 id="asoTitulo">🛡️ Saúde e Segurança</h2><p class="sub" id="asoSub"></p><div id="ssAbas" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:2px 0 16px"></div><div id="ssAso">
 <h3>🏥 ASO — Atestado de Saúde Ocupacional</h3>
 <div class="painel" id="asoAlertasPainel" style="background:#fef3c7"><b>⚠️ Alertas de vencimento:</b> <span id="asoAlertas"></span></div>
 <div id="asoGestao"></div>
@@ -2521,7 +2521,7 @@ function ssSetorDe(nome){const f=FUNC.find(function(x){return x.nome===nome;});r
 function renderSS(){
   const perm=ssPermitidas();if(perm.indexOf(SS_ABA)<0)SS_ABA=perm[0];
   const abasEl=document.getElementById("ssAbas");
-  if(abasEl){if(perfil==="almox"){abasEl.style.display="none";}else{abasEl.style.display="flex";const defs=[["aso","🏥 ASO"],["laudos","📋 Laudos"],["epi","🦺 Fichas de EPI"],["cipa","🗳️ CIPA"],["brigada","🧯 Brigada"],["cat","🚑 CAT"]];abasEl.innerHTML=defs.filter(function(d){return perm.indexOf(d[0])>=0;}).map(function(d){const at=SS_ABA===d[0];return '<button onclick="ssAba(\''+d[0]+'\')" style="border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;cursor:pointer;'+(at?'background:#8a5a44;color:#fff;border:1.5px solid #8a5a44':'background:#fff;color:#8a5a44;border:1.5px solid #d9c3ae')+'">'+d[1]+'</button>';}).join("");}}
+  if(abasEl){if(perfil==="almox"){abasEl.style.display="none";}else{abasEl.style.display="grid";const calcAbas=ssCalcAcidentes();const dicas={aso:((EMP()&&EMP().aso)?EMP().aso.length:0)+" ASOs",laudos:Object.keys(SS_LAUDOS[empresa]||{}).length+" anos de laudos",epi:"Fichas e entregas",cipa:"Gestão "+SS_CIPA[empresa].gestao,brigada:SS_BRIGADA[empresa].membros.length+" brigadistas",cat:(calcAbas.dias===null?"—":calcAbas.dias)+" dias sem acidentes"};const defs=[["aso","🏥","ASO"],["laudos","📋","Laudos"],["epi","🦺","Fichas de EPI"],["cipa","🗳️","CIPA"],["brigada","🧯","Brigada"],["cat","🚑","CAT"]];abasEl.innerHTML=defs.filter(function(d){return perm.indexOf(d[0])>=0;}).map(function(d){const at=SS_ABA===d[0];return '<button onclick="ssAba(\''+d[0]+'\')" style="border-radius:16px;padding:16px 10px 13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;'+(at?'background:linear-gradient(135deg,#b08968,#8a5a44);color:#fff;border:1.5px solid #8a5a44;box-shadow:0 4px 14px rgba(138,90,68,.35)':'background:#fff;color:#6b5847;border:1.5px solid #e5d5c3')+'"><span style="font-size:28px;line-height:1">'+d[1]+'</span><span style="font-weight:800;font-size:16px">'+d[2]+'</span><span style="font-size:12px;'+(at?'color:#ffe9d6':'color:#a08b76')+'">'+dicas[d[0]]+'</span></button>';}).join("");}}
   const mapa={aso:"ssAso",laudos:"ssLaudos",epi:"ssEpi",cipa:"ssCipa",brigada:"ssBrigada",cat:"ssCat"};
   Object.keys(mapa).forEach(function(k){const el=document.getElementById(mapa[k]);if(el)el.style.display=(SS_ABA===k)?"":"none";});
   const elL=document.getElementById("ssLaudos");if(elL)elL.innerHTML=ssLaudosHtml();
