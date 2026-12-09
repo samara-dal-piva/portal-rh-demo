@@ -1463,7 +1463,7 @@ function cartaoDetalhe(i){
   case 7:{titulo="🎓 Treinamentos — pendências e destaques";corpo='<h4 style="margin:4px 0 8px">⏳ Quem falta fazer treinamentos obrigatórios</h4>'+tabD(["Colaborador","Treinamento","Prazo"],(E.treinPend||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td>'+x.treinamento+'</td><td>'+x.prazo+'</td></tr>').join(""))+'<h4 style="margin:14px 0 8px">🏆 Quem mais fez treinamentos</h4>'+tabD(["Colaborador","Função","Concluídos"],(E.treinTop||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td>'+cargoDe(x.nome)+'</td><td><b>'+x.qtd+'</b></td></tr>').join(""));mod="treinamentos";moduloLabel="Treinamentos";break;}
   case 19:{titulo="🛤️ Trilha de treinamentos";corpo=tabD(["Treinamento","Tipo","Status"],(E.treinamentos||[]).map(t=>'<tr><td>'+t.nome+'</td><td>'+t.tipo+'</td><td>'+t.status+'</td></tr>').join(""))+'<h4 style="margin:14px 0 8px">🏆 Quem mais fez</h4>'+tabD(["Colaborador","Concluídos"],(E.treinTop||[]).map(x=>'<tr>'+celFoto(x.nome)+'<td><b>'+x.qtd+'</b></td></tr>').join(""));mod="trilha";moduloLabel="Trilha de treinamentos";break;}
   case 8:{titulo="✍️ Assinaturas pendentes — quem e há quantos dias";corpo=tabD(["Quem","Documento","Esperando há"],(E.assinPend||[]).map(x=>'<tr><td><b>'+x.quem+'</b></td><td>'+x.doc+'</td><td>'+(x.dias>=7?'<span class="tag rosa">'+x.dias+' dias</span>':x.dias+' dias')+'</td></tr>').join(""));mod="assinaturas";moduloLabel="Assinaturas e Documentos";break;}
-  case 9:{titulo="📨 Solicitações ao RH";const pendC=(E.solicDetalhe||[]).filter(x=>!/aprovado/i.test(x.status)).map(x=>({quem:x.nome,pedido:x.tipo+" — "+x.periodo,origem:"Colaborador",etapa:solicFaltaAprovar(x.status),dias:9-parseInt(solicDataEtapa(x.nome,0),10)}));const pendR=SOLIC_RH.filter(x=>/pendente/i.test(x.status)).map(x=>({quem:x.func,pedido:x.tipo,origem:"Gestor ("+x.solic+")",etapa:"RH (ok final)",dias:9-parseInt(solicDataEtapa(x.func,0),10)}));const pend=pendC.concat(pendR).sort((a,b)=>b.dias-a.dias);corpo='<p style="margin:2px 0 8px"><small>⏰ Só as mais atrasadas — as que ainda aguardam aprovação. Todas as solicitações ficam no módulo.</small></p>'+tabD(["Quem","Pedido","Origem","Aguardando","Há"],pend.map(p=>'<tr>'+celFoto(p.quem)+'<td>'+p.pedido+'</td><td>'+p.origem+'</td><td>'+p.etapa+'</td><td><b>'+p.dias+' dias</b></td></tr>').join(""));mod="solicitacoes";moduloLabel="Solicitações ao RH";break;}
+  case 9:{titulo="📨 Solicitações ao RH";const pendC=(E.solicDetalhe||[]).filter(x=>!/aprovado/i.test(x.status)).map(x=>({quem:x.nome,pedido:x.tipo+" — "+x.periodo,origem:"Colaborador",etapa:solicFaltaAprovar(x.status),dias:9-parseInt(solicDataEtapa(x.nome,0),10)}));const pendR=SOLIC_RH.filter(x=>/pendente/i.test(x.status)).map(x=>({quem:x.func,pedido:x.tipo,origem:"Gestor ("+x.solic+")",etapa:"RH (ok final)",dias:9-parseInt(solicDataEtapa(x.func,0),10)}));const pend=pendC.concat(pendR).sort((a,b)=>b.dias-a.dias);corpo='<p style="margin:2px 0 8px"><small>⏰ Só as mais atrasadas — as que ainda aguardam aprovação. Todas as solicitações ficam no módulo.</small></p>'+tabD(["Quem","Pedido","Origem","Aguardando","Há"],pend.map(p=>'<tr>'+celFoto(p.quem)+'<td>'+p.pedido+'</td><td>'+p.origem+'</td><td><span class="tag amarelo">'+p.etapa+'</span></td><td>'+(p.dias>=5?'<span style="background:#f6d5d8;color:#8c3b42;padding:3px 10px;border-radius:999px;font-weight:700">'+p.dias+' dias</span>':(p.dias>=3?'<span class="tag amarelo">'+p.dias+' dias</span>':'<span class="tag verde">'+p.dias+' dias</span>'))+'</td></tr>').join(""));mod="solicitacoes";moduloLabel="Solicitações ao RH";break;}
   case 10:{titulo="🚪 Desligamentos";corpo=tabD(["Colaborador","Função","Saída","Status"],DESL_ORD.map(x=>'<tr>'+celFoto(x.nome)+'<td>'+(x.cargo||"—")+'</td><td>'+x.data+'</td><td>'+x.status+'</td></tr>').join(""));mod="desligamentos";moduloLabel="Desligamentos";break;}
   case 11:{titulo="🎤 Entrevistas de desligamento pendentes";const pd=DESL_ORD.filter(x=>x.status!=="Concluído");corpo=pd.length?tabD(["Colaborador","Saída","Status"],pd.map(x=>'<tr>'+celFoto(x.nome)+'<td>'+x.data+'</td><td>'+x.status+'</td></tr>').join("")):'<p>Nenhuma entrevista pendente.</p>';mod="entrevista";moduloLabel="Entrevistas";break;}
   case 12:{titulo="📨 Solicitações ao RH";corpo=tabD(["Tipo","Colaborador","Solicitante","Status"],SOLIC_RH.map(x=>'<tr><td>'+x.tipo+'</td>'+celFoto(x.func)+'<td>'+x.solic+'</td><td>'+x.status+'</td></tr>').join(""));mod="solicitacoes";moduloLabel="Solicitações ao RH";break;}
@@ -1892,7 +1892,7 @@ function epiObrigAdd(){
  renderEpiMatriz();epiSugestoes();
 }
 
-const AGENDA_RH_DEMO={sol:[{nome:"Carlos Silva",quando:"10/12/2026 às 14h00",assunto:"Dúvida sobre horas extras",status:"Aguardando confirmação"},{nome:"Beatriz Lima",quando:"11/12/2026 às 10h00",assunto:"Conversar sobre as férias",status:"Confirmado"}],horizonte:[{nome:"Juliana Prado",quando:"10/12/2026 às 09h00",assunto:"Dúvida sobre o holerite",status:"Aguardando confirmação"}]};
+const AGENDA_RH_DEMO={sol:[{nome:"Carlos Silva",data:"10/12/2026",hora:"14:00",assunto:"Dúvida sobre horas extras",status:"Aguardando confirmação"},{nome:"Beatriz Lima",data:"11/12/2026",hora:"10:00",assunto:"Conversar sobre as férias",status:"Confirmado"}],horizonte:[{nome:"Juliana Prado",data:"10/12/2026",hora:"09:00",assunto:"Dúvida sobre o holerite",status:"Aguardando confirmação"}]};
 const FALE_RH_DEMO={sol:[{nome:"João Pedro",assunto:"Folga",duvida:"Como faço para trocar o dia da minha folga?",data:"08/12/2026",resposta:""},{nome:"Ana Souza",assunto:"Holerite / pagamento",duvida:"O holerite de novembro já está disponível para baixar?",data:"05/12/2026",resposta:"Já está sim, Ana! Fica em Holerite, no seu portal. 💰"}],horizonte:[{nome:"Rafael Torres",assunto:"Férias",duvida:"Posso vender 10 dias das minhas férias?",data:"07/12/2026",resposta:""}]};
 let FALE_RESP_IDX=-1;
 function solicSetorDe(n){const f=FUNC.find(function(x){return x.nome===n;});if(f)return f.area;const a=(EMP().aso||[]).find(function(x){return x.func===n;});if(a)return a.area;const e=(EMP().epi||[]).find(function(x){return x.func===n;});return e?e.area:"—";}
@@ -1901,6 +1901,10 @@ function solicFaltaAprovar(s){if(/aguardando rh/i.test(s))return "RH (ok final)"
 function solicAprovarRH(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];x.status="Aprovado pelo RH ✔";x.rhData="09/12/2026";render();mostrar('solicitacoes');}
 function solicRecusarRH(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];x.status="Recusado pelo RH";x.rhData="09/12/2026";render();mostrar('solicitacoes');}
 function solicAgendaConfirmar(i){AGENDA_RH_DEMO[empresa][i].status="Confirmado";renderSolicGestaoRH();}
+const AG_HORAS=["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30"];
+function solicAgendaOcupados(data){return (AGENDA_RH_DEMO[empresa]||[]).filter(function(a){return a.data===data;}).map(function(a){return a.hora;});}
+function solicAgendaHoras(){const d=document.getElementById("agData");const s=document.getElementById("agHora");if(!d||!s)return;const data=d.value?asoFmtInput(d.value):"";const oc=solicAgendaOcupados(data);s.innerHTML=AG_HORAS.map(function(h){const o=oc.indexOf(h)>=0;return '<option value="'+h+'"'+(o?' disabled':'')+'>'+h+(o?' — ocupado':'')+'</option>';}).join("");}
+function solicAgendaNovo(){const nome=(document.getElementById("agNome").value||"").trim();const dv=document.getElementById("agData").value;const hora=document.getElementById("agHora").value;const assunto=(document.getElementById("agAssunto").value||"").trim()||"Atendimento no RH";if(!nome||!dv||!hora){alert("Escolha a pessoa, a data e um horário livre.");return;}const data=asoFmtInput(dv);if(solicAgendaOcupados(data).indexOf(hora)>=0){alert("⚠️ Já tem um atendimento lançado nesse horário ("+data+" às "+hora+"). Escolha outro horário.");return;}AGENDA_RH_DEMO[empresa].push({nome:nome,data:data,hora:hora,assunto:assunto,status:"Aguardando confirmação"});renderSolicGestaoRH();}
 function solicFaleResponder(i){FALE_RESP_IDX=i;renderSolicGestaoRH();}
 function solicFaleEnviar(i){const t=document.getElementById("faleRespTxt");if(t&&t.value.trim()){FALE_RH_DEMO[empresa][i].resposta=t.value.trim();FALE_RESP_IDX=-1;}renderSolicGestaoRH();}
 
@@ -1925,17 +1929,17 @@ function solicFluxoTxt(x,o){
  return etapas.map(function(e){if(e.s.indexOf("✔")===0)return '<b style="color:#5a7a4a">'+e.n+" "+e.s+"</b>";if(e.s.indexOf("⏳")===0)return "<b>"+e.n+" "+e.s+"</b>";return e.n+" "+e.s;}).join(" → ");
 }
 function solicProvDe(tipo){
- if(/férias/i.test(tipo))return {txt:"Gerar o recibo de férias",btn:"📄 Gerar recibo",doc:"Recibo de férias"};
- if(/folga/i.test(tipo))return {txt:"Lançar a folga no ponto",btn:"⏱️ Lançar no ponto"};
- if(/hora extra|banco de horas/i.test(tipo))return {txt:"Lançar no ponto (saldo de horas)",btn:"⏱️ Lançar no ponto"};
- if(/salário/i.test(tipo))return {txt:"Lançar o reajuste na folha de pagamento",btn:"💰 Lançar na folha"};
- if(/cargo/i.test(tipo))return {txt:"Atualizar a função na ficha do colaborador",btn:"🔄 Atualizar a ficha"};
- if(/transferência/i.test(tipo))return {txt:"Atualizar o setor na ficha do colaborador",btn:"🔄 Atualizar a ficha"};
- if(/advertência/i.test(tipo))return {txt:"Gerar o termo de advertência",btn:"📄 Gerar termo",doc:"Termo de advertência"};
- if(/desligamento/i.test(tipo))return {txt:"Abrir o processo de desligamento",btn:"🚪 Abrir desligamento"};
- return {txt:"Registrar a providência",btn:"✔ Registrar"};
+ if(/férias/i.test(tipo))return {txt:"Gerar o recibo de férias",btn:"📄 Ir gerar o recibo — Folha de Pagamento",dest:"folha",doc:"Recibo de férias"};
+ if(/folga/i.test(tipo))return {txt:"Lançar a folga no ponto",btn:"⏱️ Ir lançar — Gestão Ponto",dest:"gestaoPonto"};
+ if(/hora extra|banco de horas/i.test(tipo))return {txt:"Lançar no ponto (saldo de horas)",btn:"⏱️ Ir lançar — Gestão Ponto",dest:"gestaoPonto"};
+ if(/salário/i.test(tipo))return {txt:"Lançar o reajuste na folha de pagamento",btn:"💰 Ir lançar — Folha de Pagamento",dest:"folha"};
+ if(/cargo/i.test(tipo))return {txt:"Atualizar a função na ficha do colaborador",btn:"🔄 Ir atualizar — ficha do colaborador",dest:"ficha"};
+ if(/transferência/i.test(tipo))return {txt:"Atualizar o setor na ficha do colaborador",btn:"🔄 Ir atualizar — ficha do colaborador",dest:"ficha"};
+ if(/advertência/i.test(tipo))return {txt:"Gerar o termo de advertência (fica na ficha)",btn:"📄 Ir gerar — ficha do colaborador",dest:"ficha",doc:"Termo de advertência"};
+ if(/desligamento/i.test(tipo))return {txt:"Abrir o processo de desligamento",btn:"🚪 Ir abrir — Desligamentos",dest:"desligamentos"};
+ return {txt:"Registrar a providência",btn:"✔ Registrar",dest:""};
 }
-function solicProvFazer(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];const p=solicProvDe(x.tipo);x.provFeita="09/12/2026";if(p.doc)baixarDoc(p.doc+" — "+(o==="c"?x.nome:x.func));renderSolicGestaoRH();}
+function solicProvIr(o,i){const x=o==="c"?EMP().solicDetalhe[i]:SOLIC_RH[i];const quem=o==="c"?x.nome:x.func;const p=solicProvDe(x.tipo);x.provFeita="09/12/2026";if(p.doc)baixarDoc(p.doc+" — "+quem);if(p.dest==="ficha"){render();mostrar('funcionarios');if(typeof abrirFichaColab==="function")abrirFichaColab(quem);}else if(p.dest){render();mostrar(p.dest);}else{renderSolicGestaoRH();}}
 function renderSolicGestaoRH(){
  const g=document.getElementById("solicGestaoRH");if(!g)return;
  const ehG=(perfil==="admin"||perfil==="rh"||perfil==="direcao");
@@ -1949,27 +1953,30 @@ function renderSolicGestaoRH(){
  const fila=filaC.concat(filaR);
  const aguardGestor=cols.filter(function(x){return !/aguardando rh/i.test(x.status)&&!/aprovado/i.test(x.status);}).length;
  let h='<div class="painel" style="background:#fdf6ec"><h3 style="margin-top:0">📊 Painel de gestão — Solicitações ao RH</h3><p style="margin:4px 0 0">'+cols.length+' solicitações dos colaboradores • <b>'+fila.length+' aguardando você (RH)</b> • '+aguardGestor+' aguardando gestor/coordenador</p></div>';
+ h+='<div class="painel"><h3>📌 Status das solicitações — onde está cada uma</h3><p style="margin:2px 0 8px"><small>Fluxo dos colaboradores: Coordenação → Gerente / Diretor → RH (ok final). Nos pedidos dos gestores, o gestor solicita e o RH decide.</small></p><table><thead><tr><th>Quem</th><th>Setor</th><th>Pedido</th><th>Origem</th><th>Fluxo — aprovações e datas</th><th>Situação</th></tr></thead><tbody>';
+ cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'<br><small>'+x.periodo+'</small></td><td>Colaborador</td><td><small>'+solicFluxoTxt(x,'c')+'</small></td><td>'+(x.provFeita?'<span class="tag verde">✔ Finalizado</span><br><small>providência em '+x.provFeita+'</small>':solicTagStatus(x.status))+'</td></tr>';});
+ SOLIC_RH.forEach(function(x){h+='<tr>'+celFoto(x.func)+'<td>'+solicSetorDe(x.func)+'</td><td>'+x.tipo+'</td><td>Gestor<br><small>'+x.solic+'</small></td><td><small>'+solicFluxoTxt(x,'r')+'</small></td><td>'+(x.provFeita?'<span class="tag verde">✔ Finalizado</span><br><small>providência em '+x.provFeita+'</small>':solicTagStatus(x.status))+'</td></tr>';});
+ h+='</tbody></table></div>';
  h+='<div class="painel"><h3>✍️ Para você aprovar — ok final do RH</h3>';
  if(!fila.length)h+='<p>✨ Nada aguardando você agora.</p>';
  fila.forEach(function(p){const x=p.x;const quem=p.o==="c"?x.nome:x.func;const oque=p.o==="c"?(x.tipo+" — "+x.periodo):(x.tipo+" (pedido de "+x.solic+")");
   h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+quem+'</b> <small style="color:#8a7364">'+solicSetorDe(quem)+'</small><br><small>'+oque+'</small></span><button class="acao" onclick="solicAprovarRH(\''+p.o+'\','+p.i+')">✔ Aprovar (ok final)</button><button class="acao" onclick="solicRecusarRH(\''+p.o+'\','+p.i+')">✖ Recusar</button></div>';});
  h+='</div>';
- h+='<div class="painel"><h3>📌 Status das solicitações — onde está cada uma</h3><p style="margin:2px 0 8px"><small>Fluxo dos colaboradores: Coordenação → Gerente / Diretor → RH (ok final). Nos pedidos dos gestores, o gestor solicita e o RH decide.</small></p><table><thead><tr><th>Quem</th><th>Setor</th><th>Pedido</th><th>Origem</th><th>Fluxo — aprovações e datas</th><th>Situação</th></tr></thead><tbody>';
- cols.forEach(function(x){h+='<tr>'+celFoto(x.nome)+'<td>'+solicSetorDe(x.nome)+'</td><td>'+x.tipo+'<br><small>'+x.periodo+'</small></td><td>Colaborador</td><td><small>'+solicFluxoTxt(x,'c')+'</small></td><td>'+solicTagStatus(x.status)+'</td></tr>';});
- SOLIC_RH.forEach(function(x){h+='<tr>'+celFoto(x.func)+'<td>'+solicSetorDe(x.func)+'</td><td>'+x.tipo+'</td><td>Gestor<br><small>'+x.solic+'</small></td><td><small>'+solicFluxoTxt(x,'r')+'</small></td><td>'+solicTagStatus(x.status)+'</td></tr>';});
- h+='</tbody></table></div>';
- const apC=cols.map(function(x,i){return {x:x,i:i,o:"c"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status);});
- const apR=SOLIC_RH.map(function(x,i){return {x:x,i:i,o:"r"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status);});
+ const apC=cols.map(function(x,i){return {x:x,i:i,o:"c"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status)&&!p.x.provFeita;});
+ const apR=SOLIC_RH.map(function(x,i){return {x:x,i:i,o:"r"};}).filter(function(p){return /aprovado pelo rh/i.test(p.x.status)&&!p.x.provFeita;});
  const aps=apC.concat(apR);
  h+='<div class="painel"><h3>🚀 Aprovadas — providências do RH</h3>';
- if(!aps.length)h+='<p>Nenhuma aprovada ainda.</p>';
+ if(!aps.length)h+='<p>✨ Nenhuma providência pendente — tudo lançado. As finalizadas ficam no histórico da tabela de Status, aqui em cima.</p>';
  aps.forEach(function(p){const x=p.x;const quem=p.o==="c"?x.nome:x.func;const pv=solicProvDe(x.tipo);
-  h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+quem+'</b> <small style="color:#8a7364">'+x.tipo+'</small><br><small>Providência: '+pv.txt+'</small></span>'+(x.provFeita?'<span class="tag verde">✔ Feito em '+x.provFeita+'</span>':'<button class="acao" onclick="solicProvFazer(\''+p.o+'\','+p.i+')">'+pv.btn+'</button>')+'</div>';});
+  h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+quem+'</b> <small style="color:#8a7364">'+x.tipo+'</small><br><small>Providência: '+pv.txt+'</small></span>'+(x.provFeita?'<span class="tag verde">✔ Feito em '+x.provFeita+'</span>':'<button class="acao" onclick="solicProvIr(\''+p.o+'\','+p.i+')">'+pv.btn+'</button>')+'</div>';});
  h+='</div>';
  const ag=AGENDA_RH_DEMO[empresa]||[];
- h+='<div class="painel"><h3>🗓️ Agenda — falar com o RH pessoalmente</h3>';
- if(!ag.length)h+='<p>Nenhum horário agendado.</p>';
- ag.forEach(function(a,i){h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f0e4d3"><span style="flex:1;min-width:220px"><b>'+a.nome+'</b> <small style="color:#8a7364">'+solicSetorDe(a.nome)+'</small><br><small>📅 '+a.quando+' • '+a.assunto+'</small></span><span class="tag '+(a.status==="Confirmado"?"verde":"amarelo")+'">'+a.status+'</span>'+(a.status!=="Confirmado"?'<button class="acao" onclick="solicAgendaConfirmar('+i+')">✔ Confirmar horário</button>':'')+'</div>';});
+ h+='<div class="painel"><h3>🗓️ Agenda — falar com o RH pessoalmente</h3><p style="margin:2px 0 8px"><small>Um atendimento por horário: se já tiver algo lançado naquele dia e hora, o horário fica <b>ocupado</b> e não dá pra marcar outro junto.</small></p>';
+ const diasAg={};ag.forEach(function(a,i){(diasAg[a.data]=diasAg[a.data]||[]).push({a:a,i:i});});
+ const ordemDias=Object.keys(diasAg).sort(function(x,y){const px=x.split("/"),py=y.split("/");return (px[2]+px[1]+px[0]).localeCompare(py[2]+py[1]+py[0]);});
+ if(!ordemDias.length)h+='<p>Nenhum horário agendado.</p>';
+ ordemDias.forEach(function(d){h+='<p style="margin:10px 0 2px"><b>📅 '+d+'</b></p>';diasAg[d].sort(function(p,q){return p.a.hora.localeCompare(q.a.hora);}).forEach(function(p){const a=p.a;h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #f0e4d3"><span class="tag amarelo" style="min-width:56px;text-align:center">🕐 '+a.hora+'</span><span style="flex:1;min-width:200px"><b>'+a.nome+'</b> <small style="color:#8a7364">'+solicSetorDe(a.nome)+'</small><br><small>'+a.assunto+'</small></span><span class="tag '+(a.status==="Confirmado"?"verde":"amarelo")+'">'+a.status+'</span>'+(a.status!=="Confirmado"?'<button class="acao" onclick="solicAgendaConfirmar('+p.i+')">✔ Confirmar horário</button>':'')+'</div>';});});
+ h+='<div style="margin-top:12px"><b>➕ Novo agendamento</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="agNome" list="agFuncLista" placeholder="Quem vai ser atendido" style="flex:1;min-width:170px"><datalist id="agFuncLista">'+FUNC.map(function(f){return '<option value="'+f.nome+'">';}).join("")+'</datalist><input type="date" id="agData" onchange="solicAgendaHoras()"><select id="agHora"></select><input id="agAssunto" placeholder="Assunto" style="flex:1;min-width:150px"><button class="acao" onclick="solicAgendaNovo()">📅 Agendar</button></div><small style="color:#8a7364">Escolha a data: os horários já lançados aparecem como “ocupado” e não podem ser escolhidos de novo.</small></div>';
  h+='</div>';
  const fl=FALE_RH_DEMO[empresa]||[];
  const semResp=fl.filter(function(x){return !x.resposta;}).length;
@@ -1982,6 +1989,7 @@ function renderSolicGestaoRH(){
  h+='</div>';
  g.innerHTML=h;
  if(bloco){const home=document.getElementById("solicRhHome");if(home&&bloco.parentElement!==home)home.appendChild(bloco);}
+ solicAgendaHoras();
 }
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
