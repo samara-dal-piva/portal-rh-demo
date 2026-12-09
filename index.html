@@ -1752,7 +1752,7 @@ let EPI_OBRIG={sol:[{setor:"Operações/Produção",funcao:"Todos do setor",epi:
 let EPI_FICHAS_GERADAS={"Pedro Santos":"08/12/2026"};
 function epiObrigDe(){return EPI_OBRIG[empresa]||[];}
 function epiObrigPara(f){if(!f)return [];return epiObrigDe().filter(function(o){return o.setor===f.area&&(o.funcao===f.cargo||o.funcao==="Todos do setor");});}
-function epiPendentes(func){const f=FUNC.find(function(y){return y.nome===func;});const obs=epiObrigPara(f);const entregues=EPI.filter(function(x){return x.func===func;}).map(function(x){return x.epi.toLowerCase();});return obs.filter(function(o){return !entregues.includes(o.epi.toLowerCase());});}
+function epiPendentes(func){const cand=(typeof CURRICULOS!=="undefined"&&CURRICULOS)?CURRICULOS.find(function(x){return x.nome===func;}):null;if(cand&&cand.status==="Aprovado"&&!cand.iniciou)return [];const f=FUNC.find(function(y){return y.nome===func;});const obs=epiObrigPara(f);const entregues=EPI.filter(function(x){return x.func===func;}).map(function(x){return x.epi.toLowerCase();});return obs.filter(function(o){return !entregues.includes(o.epi.toLowerCase());});}
 function epiPendentesAlmox(){return Object.keys(EPI_FICHAS_GERADAS).map(function(n){return {nome:n,pend:epiPendentes(n),f:FUNC.find(function(y){return y.nome===n;})};}).filter(function(x){return x.pend.length>0;});}
 function renderEpiMatriz(){
  const el=document.getElementById("epiMatriz");if(!el)return;
@@ -2072,12 +2072,19 @@ h+=bloco("salario","💰 Salário e adicionais",!!r.salario,r.salario?"R$ "+r.sa
 h+=bloco("ponto","⏱️ Ponto (Secullum)",!!(p.ponto&&p.ponto.ok),(p.ponto&&p.ponto.ok)?"enviado ✔":"pendente",'<div '+grid+'><label><small>Nº folha (ponto)</small><br><input id="cvAdmFolha" value="'+(r.folha||"")+'" placeholder="Nº no sistema de ponto" '+inp+'></label><label><small>Horário de trabalho</small><br><select id="cvAdmHor" '+inp+'>'+horas.map(function(x){return '<option'+(r.horario===x?" selected":"")+'>'+x+'</option>';}).join("")+'</select></label></div>'+salvar+provBtn("ponto","Marcar enviado pro ponto"));
 h+=bloco("conta","🏦 Conta no banco",!!(p.conta&&p.conta.ok),(p.conta&&p.conta.ok)?"conta aberta ✔":"pendente",'<div '+grid+'><label><small>Banco</small><br><input id="cvAdmBanco" value="'+(r.banco||"")+'" placeholder="Ex.: Sicoob" '+inp+'></label><label><small>Agência</small><br><input id="cvAdmAg" value="'+(r.agencia||"")+'" placeholder="Ex.: 0123-4" '+inp+'></label><label><small>Conta</small><br><input id="cvAdmConta" value="'+(r.conta||"")+'" placeholder="Ex.: 12345-6" '+inp+'></label></div>'+salvar+provBtn("conta","Marcar conta aberta")+'<button class="acao" style="margin-top:10px;margin-left:8px" onclick="mostrar(\'seguroConta\')">🏦 Ir para o módulo de contas e seguro</button>');
 h+=bloco("seguro","🛡️ Seguro de vida",!!(p.seguro&&p.seguro.ok),(p.seguro&&p.seguro.ok)?"incluído ✔":"pendente",'<div '+grid+'><label><small>Seguradora</small><br><input id="cvAdmSeguradora" value="'+(r.seguradora||"")+'" placeholder="Ex.: Porto Seguro" '+inp+'></label><label><small>Cobertura (R$)</small><br><input id="cvAdmSeguroValor" value="'+(r.seguroValor||"")+'" placeholder="Ex.: 50000" '+inp+'></label></div>'+salvar+provBtn("seguro","Marcar incluído no seguro")+'<button class="acao" style="margin-top:10px;margin-left:8px" onclick="mostrar(\'seguroConta\')">🛡️ Ir para o módulo de contas e seguro</button>');
-h+=bloco("aso","🩺 ASO admissional",!!ag,ag?"agendado "+ag.data+" às "+ag.hora:(aso?aso.status:"nasce na admissão"),'<p style="font-size:13px">Exame na <b>UNO Medicina do Trabalho — São Miguel do Oeste</b>. '+(aso?("Situação do ASO dele: <b>"+aso.status+"</b>. "):"")+(ag?("✔ Já agendado para <b>"+ag.data+" às "+ag.hora+"</b> — está na agenda de Comunicados."):"Agenda aqui e ele entra na agenda de exames:")+'</p><div '+grid+'><label><small>Data do exame</small><br><input id="cvAdmAsoData" type="date" value="2026-12-12" '+inp+'></label><label><small>Horário</small><br><select id="cvAdmAsoHora" '+inp+'>'+AG_HORAS.map(function(x){return '<option>'+x+'</option>';}).join("")+'</select></label></div><button class="acao" style="margin-top:10px" onclick="cvAdmAsoAgendar()">📅 Agendar o exame</button> <button class="acao" style="margin-top:10px" onclick="mostrar(\'aso\')">Abrir Saúde e Segurança</button>');
-h+=bloco("epi","🦺 Ficha de EPI",nasceu&&!nEpi,nasceu?(nEpi?nEpi+" EPIs pendentes":"entregues ✔"):"nasce na admissão",'<p style="font-size:13px">A ficha nasce sozinha na admissão, com os EPIs obrigatórios do setor dele. As entregas são feitas pelo almoxarifado, com a foto de quem recebe.</p><button class="acao" onclick="mostrar(\'epi\')">Abrir ficha de EPI</button>');
+h+=bloco("aso","🩺 ASO admissional",!!c.asoFeito,c.asoFeito?"exame realizado ✔":(ag?"agendado "+ag.data+" às "+ag.hora:(aso?aso.status:"a agendar")),'<p style="font-size:13px">Exame na <b>UNO Medicina do Trabalho — São Miguel do Oeste</b>. '+(aso?("Situação do ASO dele: <b>"+aso.status+"</b>. "):"")+(ag?("✔ Já agendado para <b>"+ag.data+" às "+ag.hora+"</b> — está na agenda de Comunicados."):"Agenda aqui e ele entra na agenda de exames:")+'</p><div '+grid+'><label><small>Data do exame</small><br><input id="cvAdmAsoData" type="date" value="2026-12-12" '+inp+'></label><label><small>Horário</small><br><select id="cvAdmAsoHora" '+inp+'>'+AG_HORAS.map(function(x){return '<option>'+x+'</option>';}).join("")+'</select></label></div><button class="acao" style="margin-top:10px" onclick="cvAdmAsoAgendar()">📅 Agendar o exame</button> <button class="acao" style="margin-top:10px" onclick="mostrar(\'aso\')">Abrir Saúde e Segurança</button>');
+h+=bloco("epi","🦺 Ficha de EPI",!!(c.iniciou&&nasceu&&!nEpi),!c.iniciou?"só gera ao finalizar a admissão":(nasceu?(nEpi?nEpi+" EPIs pendentes":"entregues ✔"):"aguardando"),'<p style="font-size:13px">A ficha de EPI só é gerada quando o processo de admissão finalizar (ele iniciou) — aí os EPIs obrigatórios do setor dele entram como pendentes pro almoxarifado.</p><button class="acao" onclick="mostrar(\'epi\')">Abrir ficha de EPI</button>');
 const docsLista=["Contrato de trabalho","Termo de confidencialidade","Contrato de experiência","Ficha de registro","Termo de uso de equipamentos","Autorização de desconto em folha"];
+const docEstado=function(doc){
+const ok=E.assinOk.find(function(x){return x.quem===c.nome&&x.doc===doc;});
+if(ok)return {t:'<span class="tag verde">✔ assinado em '+ok.data+'</span>',b:""};
+if(E.assinPend.some(function(x){return x.quem===c.nome&&x.doc===doc;}))return {t:'<span class="tag amarelo">📨 enviado — aguardando ele assinar</span>',b:""};
+return {t:'<span class="tag rosa">não enviado</span>',b:'<button class="acao" onclick="cvAdmEnviarDocNome(\''+doc+'\')">📨 Enviar</button>'};
+};
+const docsHtml=docsLista.map(function(doc){const e=docEstado(doc);return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:7px 0"><span style="flex:1;min-width:200px">📄 <b>'+doc+'</b></span>'+e.t+e.b+'</div>';}).join("");
 const meusPend=E.assinPend.filter(function(x){return x.quem===c.nome;});
 const meusOk=E.assinOk.filter(function(x){return x.quem===c.nome;});
-h+=bloco("docs","📄 Documentos para ele assinar",!!meusOk.length,(meusPend.length?meusPend.length+" aguardando assinatura":(meusOk.length?"assinados ✔":"nenhum lançado")),'<p style="font-size:13px">Lança aqui e o documento aparece na hora no portal dele, em Assinaturas, pra ele assinar.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="cvAdmDoc" '+inp.replace("width:100%","max-width:320px")+'>'+docsLista.map(function(x){return '<option>'+x+'</option>';}).join("")+'</select><button class="acao" onclick="cvAdmEnviarDoc()">📨 Enviar para ele assinar</button></div>'+(meusPend.length?'<p style="margin-top:8px;font-size:13px">⏳ Aguardando ele assinar: '+meusPend.map(function(x){return "<b>"+x.doc+"</b>";}).join(", ")+'</p>':"")+(meusOk.length?'<p style="margin-top:4px;font-size:13px">✔ Já assinados: '+meusOk.map(function(x){return "<b>"+x.doc+"</b> ("+x.data+")";}).join(", ")+'</p>':""));
+h+=bloco("docs","📄 Documentos para ele assinar",!!meusOk.length&&!meusPend.length,(meusPend.length?meusPend.length+" enviado(s) aguardando assinatura":(meusOk.length?"assinados ✔":"nenhum enviado")),'<p style="font-size:13px">Cada documento tem o seu botão — envia um por um, e ele aparece na hora no portal dele, em Assinaturas, pra ele assinar.</p>'+docsHtml);
 el.innerHTML=h+'</div>';
 }
 function cvAdmSalvar(){
@@ -2095,13 +2102,16 @@ const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
 const d=document.getElementById("cvAdmAsoData");const hh=document.getElementById("cvAdmAsoHora");
 if(!d||!d.value){alert("Escolhe a data do exame.");return;}
 ASO_AGENDA[c.nome]={data:asoFmtInput(d.value),hora:hh?hh.value:"08:00",tipo:"Admissional"};
+const EA=EMP();
+const exA=EA.aso.find(function(a){return a.func===c.nome&&a.tipo==="Admissional";});
+if(exA){exA.exame=asoFmtInput(d.value);exA.status="Agendado";exA.area=c.area;}
+else EA.aso.push({func:c.nome,area:c.area,tipo:"Admissional",exame:asoFmtInput(d.value),validade:"—",medico:"—",status:"Agendado"});
 renderAdmissaoTela();
 }
-function cvAdmEnviarDoc(){
+function cvAdmEnviarDocNome(doc){
 const c=CURRICULOS[CV_ADM_IDX];if(!c)return;
-const s=document.getElementById("cvAdmDoc");if(!s)return;
-const doc=s.value;const E=EMP();
-if(E.assinPend.some(function(x){return x.quem===c.nome&&x.doc===doc;})||E.assinOk.some(function(x){return x.quem===c.nome&&x.doc===doc;})){alert("Esse documento já está com ele (aguardando assinatura ou já assinado).");return;}
+const E=EMP();
+if(E.assinPend.some(function(x){return x.quem===c.nome&&x.doc===doc;})||E.assinOk.some(function(x){return x.quem===c.nome&&x.doc===doc;}))return;
 E.assinPend.unshift({quem:c.nome,doc:doc,dias:0});
 renderAdmissaoTela();
 }
@@ -2267,7 +2277,7 @@ if(c.status==="Aprovado"){
 if(!c.loginOk||!c.cadastroOk)h+='';
 
 else if(!c.aceite){const f=cvDocsFaltam(c);if(f.length)h+='<button class="acao" disabled style="opacity:.55;cursor:not-allowed" title="Faltam documentos: '+f.join(", ")+'">🔒 Aceitar documentação</button>';else h+='<button class="acao" onclick="cvAceitarDocs('+i+')">✔ Aceitar documentação e concluir o cadastro</button>';}
-else if(!c.rhOk)h+='<button class="acao" onclick="cvLiberarContratos('+i+')">🗂️ Liberar contratos e documentos</button>';
+else if(!c.rhOk){if(!c.asoFeito)h+='<button class="acao" disabled style="opacity:.55;cursor:not-allowed" title="Ele precisa realizar o exame admissional primeiro">🔒 Liberar contratos e documentos</button>';else h+='<button class="acao" onclick="cvLiberarContratos('+i+')">🗂️ Liberar contratos e documentos</button>';}
 else if(!c.assinou)h+='';
 else if(!c.integracao)h+='<button class="acao" onclick="cvIntegracao('+i+')">🎓 Liberar integração e treinamentos</button>';
 else if(!c.inicio)h+='<button class="acao" onclick="cvInicioToggle('+i+')">📅 Agendar início</button>';
@@ -2357,7 +2367,7 @@ if(c.status==="Aprovado"){
 if(!c.loginOk)return '⏳ Aguardando o 1º login dele (automático)';
 if(!c.cadastroOk)return '⏳ Aguardando ele enviar os dados (automático)';
 if(!c.aceite){const f=cvDocsFaltam(c);if(f.length)return '⏳ Aguardando documentação (faltam '+f.length+')';return '<button class="acao" onclick="cvAceitarDocs('+i+')">✔ Aceitar documentação</button>';}
-if(!c.rhOk)return '<button class="acao" onclick="cvLiberarContratos('+i+')">🗂️ Liberar contratos</button>';
+if(!c.rhOk){if(!c.asoFeito)return '⏳ Aguardando ele realizar o exame admissional';return '<button class="acao" onclick="cvLiberarContratos('+i+')">🗂️ Liberar contratos</button>';}
 if(!c.assinou)return '⏳ Aguardando ele assinar (automático)';
 if(!c.integracao)return '<button class="acao" onclick="cvIntegracao('+i+')">🎓 Liberar integração</button>';
 if(!c.inicio)return '<button class="acao" onclick="cvInicioBoard('+i+')">📅 Agendar início</button>';
@@ -2383,6 +2393,9 @@ const oks=E.assinOk.filter(function(x){return x.quem===c.nome;}).length;
 if(!pend&&oks>=2)c.assinou=true;
 }
 if(c.inicio&&!c.iniciou&&asoParseData(c.inicio)<=asoParseData("09/12/2026"))c.iniciou=true;
+const asoAdm=EMP().aso.find(function(a){return a.func===c.nome&&a.tipo==="Admissional";});
+if(asoAdm&&(asoAdm.status==="Feito"||asoAdm.anexo))c.asoFeito=true;
+if(c.iniciou&&typeof EPI_FICHAS_GERADAS!=="undefined"&&!EPI_FICHAS_GERADAS[c.nome])EPI_FICHAS_GERADAS[c.nome]="09/12/2026";
 });
 }
 function renderGestorPanel(){
@@ -2422,7 +2435,7 @@ cols.forEach(function(titulo,ci){
 const pessoas=lista.filter(function(c){return cvColuna(c)===ci;});
 h+='<div style="flex:1 0 218px;background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><b style="font-size:13.5px">'+titulo+'</b><span class="tag amarelo">'+pessoas.length+'</span></div>';
 if(!pessoas.length)h+='<p style="font-size:12.5px;color:#8a7a6a">—</p>';
-h+=pessoas.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="background:#fff;border:1px solid #ead9c2;border-radius:10px;padding:9px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px">'+fotoHtml(c.nome,36)+'<div><b style="font-size:13.5px">'+c.nome+'</b><br><small>'+c.cargo+'</small></div></div><small>💼 '+(c.vaga||"—")+' • 👔 '+cvGestorDe(c)+'</small>'+(c.entrevista?'<br><small>📅 entrevista '+c.entrevista.data+' às '+c.entrevista.hora+'</small>':"")+'<br><small>🕐 '+cvDiasCard(c)+' no processo</small><div style="margin-top:7px">'+cvProximaAcao(c,i)+'</div></div>';}).join("");
+h+=pessoas.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="background:#fff;border:1px solid #ead9c2;border-radius:10px;padding:9px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px">'+fotoHtml(c.nome,36)+'<div><b style="font-size:13.5px">'+c.nome+'</b><br><small>'+c.cargo+'</small></div></div><small>💼 '+(c.vaga||"—")+' • 👔 '+cvGestorDe(c)+'</small>'+(c.entrevista?'<br><small>📅 entrevista '+c.entrevista.data+' às '+c.entrevista.hora+'</small>':"")+(c.status==="Aprovado"?'<br><small>🩺 exame admissional: '+(c.asoFeito?'<b>✔ realizado</b>':(ASO_AGENDA[c.nome]?'agendado '+ASO_AGENDA[c.nome].data:'⏳ não agendado'))+'</small>':"")+'<br><small>🕐 '+cvDiasCard(c)+' no processo</small><div style="margin-top:7px">'+cvProximaAcao(c,i)+'</div></div>';}).join("");
 h+='</div>';
 });
 el.innerHTML=h+'</div></div>';
@@ -2440,7 +2453,7 @@ function cvReprovarToggle(i){const f=document.getElementById("cvAgForm");if(!f)r
 function cvReprovarConfirm(i){const c=CURRICULOS[i];if(!c)return;const m=document.getElementById("cvMotivoReprov");const motivo=m?m.value.trim():"";if(!motivo){alert("Escreve o motivo — ele aparece pro candidato na ficha dele.");return;}c.motivoReprov=motivo;c.status="Reprovado";cvSincronizarCandidato(c);cvRefresh(i);}
 function cvCadastroOk(i){const c=CURRICULOS[i];if(!c)return;c.cadastroOk=true;cvRefresh(i);}
 function cvAceitarDocs(i){const c=CURRICULOS[i];if(!c)return;const f=cvDocsFaltam(c);if(f.length){alert("Ainda faltam documentos: "+f.join(", ")+". O aceite só libera com a documentação completa.");return;}c.aceite=true;cvRefresh(i);}
-function cvLiberarContratos(i){const c=CURRICULOS[i];if(!c)return;if(!c.aceite){alert("Antes de liberar os contratos: ele precisa enviar os dados e você dar o aceite na documentação.");return;}c.rhOk=true;if(!c.virouColab){c.virouColab=true;const E=EMP();const sal=parseInt(String(c.salario||"").replace(/\D/g,""))||3000;const novoF={nome:c.nome,area:c.area,cargo:c.cargo,adm:c.inicio||"09/12/2026",sal:sal,equipe:"—"};
+function cvLiberarContratos(i){const c=CURRICULOS[i];if(!c)return;if(!c.asoFeito){alert("Antes de liberar os contratos, ele precisa ter REALIZADO o exame admissional — o ASO dele fica como Feito quando o exame é anexado em Saúde e Segurança.");return;}if(!c.aceite){alert("Antes de liberar os contratos: ele precisa enviar os dados e você dar o aceite na documentação.");return;}c.rhOk=true;if(!c.virouColab){c.virouColab=true;const E=EMP();const sal=parseInt(String(c.salario||"").replace(/\D/g,""))||3000;const novoF={nome:c.nome,area:c.area,cargo:c.cargo,adm:c.inicio||"09/12/2026",sal:sal,equipe:"—"};
 if(c.cadastroRH){const r=c.cadastroRH;if(r.matricula)novoF.matricula=r.matricula;if(r.folha)novoF.folha=r.folha;if(r.horario){novoF.horario=r.horario;if(typeof FICHA_HOR!=="undefined")FICHA_HOR[c.nome]=r.horario;}const s2=parseInt(String(r.salario||"").replace(/\D/g,""));if(s2)novoF.sal=s2;if(r.banco)novoF.contaSalario=r.banco+" — Ag. "+(r.agencia||"")+" — Conta salário "+(r.conta||"");}
 FUNC.push(novoF);E.aso.push({func:c.nome,area:c.area,tipo:"Admissional",exame:"—",validade:"—",medico:"—",status:"Pendente"});E.assinPend.push({quem:c.nome,doc:"Contrato de trabalho",dias:0});E.assinPend.push({quem:c.nome,doc:"Termo de confidencialidade",dias:0});}render();mostrar('curriculos');cvRefresh(i);}
 function cvAssinou(i){const c=CURRICULOS[i];if(!c)return;c.assinou=true;const E=EMP();["Contrato de trabalho","Termo de confidencialidade"].forEach(function(doc){const k=E.assinPend.findIndex(function(x){return x.quem===c.nome&&x.doc===doc;});if(k>=0){E.assinPend.splice(k,1);E.assinOk.push({quem:c.nome,doc:doc,data:"09/12/2026",meio:"Gov.br"});}});render();mostrar('curriculos');cvRefresh(i);}
