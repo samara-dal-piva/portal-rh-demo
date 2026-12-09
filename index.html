@@ -1209,7 +1209,7 @@ admRecentes:[
 {vaga:"Analista de DP",area:"RH",qtd:1,sal:"R$ 5.000 – R$ 6.500",just:"Aumento do volume de folha e eSocial",status:"Aprovada pela Direção",aberta:"01/12/2026"},
 {vaga:"Operador de Produção",area:"Operações/Produção",qtd:2,sal:"R$ 2.800 – R$ 3.200",just:"Nova linha de produção",status:"Em análise no RH",aberta:"25/11/2026"},
 {vaga:"Vendedor",area:"Comercial/Vendas",qtd:1,sal:"R$ 3.500 + comissão",just:"Substituição de desligamento",status:"Aguardando Direção",aberta:"05/12/2026"},
-{vaga:"Técnico de Segurança",area:"RH",qtd:1,sal:"R$ 4.500 – R$ 5.500",just:"Reforço em segurança do trabalho",status:"Solicitada pelo gestor",aberta:"08/12/2026"}],
+{vaga:"Técnico de Segurança",area:"RH",qtd:1,sal:"R$ 4.500 – R$ 5.500",just:"Reforço em segurança do trabalho",status:"Solicitada pelo gestor",aberta:"08/12/2026"},{vaga:"Auxiliar Administrativo",area:"Administrativo",qtd:1,sal:"R$ 2.600 – R$ 3.000",just:"Reposição de quadro",status:"Fechada",aberta:"10/11/2026",fechou:"02/12/2026"}],
  curriculos:[
 {nome:"Mariana Costa",email:"mariana.costa@exemplo.com",fone:"(49) 98811-2233",cargo:"Analista de DP",area:"RH",escolaridade:"Superior completo em Administração",experiencia:"6 anos em DP: folha, eSocial, férias e rescisões.",habilidades:"eSocial, Excel, Questor",salario:"R$ 6.000",vaga:"Analista de DP",status:"Entrevista",data:"09/12/2026"},
 {nome:"Rafael Torres",email:"rafael.torres@exemplo.com",fone:"(49) 98822-3344",cargo:"Auxiliar Administrativo",area:"Administrativo",escolaridade:"Superior cursando Administração",experiencia:"2 anos em rotinas administrativas e atendimento.",habilidades:"Excel, atendimento, organização",salario:"R$ 3.000",vaga:"Banco de talentos",status:"Em análise",data:"09/12/2026"},
@@ -1338,7 +1338,7 @@ admRecentes:[
 {vaga:"Auxiliar de Produção",area:"Operações/Produção",qtd:2,sal:"R$ 2.600 – R$ 3.000",just:"Nova linha de produção",status:"Aprovada pela Direção",aberta:"02/12/2026"},
 {vaga:"Analista de RH",area:"RH",qtd:1,sal:"R$ 4.800 – R$ 5.800",just:"Reforço no RH",status:"Em análise no RH",aberta:"20/11/2026"},
 {vaga:"Vendedor",area:"Comercial/Vendas",qtd:1,sal:"R$ 3.200 + comissão",just:"Substituição de desligamento",status:"Aguardando Direção",aberta:"06/12/2026"},
-{vaga:"Motorista",area:"Logística",qtd:1,sal:"R$ 3.400 – R$ 3.900",just:"Ampliação da frota",status:"Solicitada pelo gestor",aberta:"09/12/2026"}],
+{vaga:"Motorista",area:"Logística",qtd:1,sal:"R$ 3.400 – R$ 3.900",just:"Ampliação da frota",status:"Solicitada pelo gestor",aberta:"09/12/2026"},{vaga:"Motorista",area:"Logística",qtd:1,sal:"R$ 3.200 – R$ 3.800",just:"Ampliação de rota",status:"Fechada",aberta:"05/11/2026",fechou:"28/11/2026"}],
  curriculos:[
 {nome:"Larissa Mendes",email:"larissa.mendes@exemplo.com",fone:"(49) 97711-2233",cargo:"Analista de DP",area:"RH",escolaridade:"Superior completo em Administração",experiencia:"5 anos em DP: folha, eSocial e férias.",habilidades:"eSocial, Excel",salario:"R$ 5.500",vaga:"Analista de RH",status:"Entrevista",data:"09/12/2026"},
 {nome:"Bruno Cardoso",email:"bruno.cardoso@exemplo.com",fone:"(49) 97722-3344",cargo:"Auxiliar Administrativo",area:"Administrativo",escolaridade:"Superior cursando Administração",experiencia:"1 ano em rotinas administrativas.",habilidades:"Excel, atendimento",salario:"R$ 2.800",vaga:"Banco de talentos",status:"Em análise",data:"07/12/2026"},
@@ -1992,7 +1992,7 @@ function renderSolicGestaoRH(){
  solicAgendaHoras();
 }
 function vagaTagStatus(s){s=String(s||"");if(/aprovad|publicad|fechad|encerrad|contratad/i.test(s))return"verde";if(/análise no rh|analise no rh/i.test(s))return"rosa";if(/reprovad|cancelad/i.test(s))return"rosa";return"amarelo";}
-function vagaDiasAbertos(v){if(!v||!v.aberta)return"—";const base=new Date(2026,11,9);const d=Math.round((base-asoParseData(v.aberta))/86400000);return d<0?"—":d+" dia"+(d===1?"":"s");}
+function vagaDiasAbertos(v){if(!v||!v.aberta)return"—";const fim=v.fechou?asoParseData(v.fechou):new Date(2026,11,9);const d=Math.round((fim-asoParseData(v.aberta))/86400000);return d<0?"—":d+" dia"+(d===1?"":"s");}
 function cvResumoHtml(){const hoje="09/12/2026",ontem="08/12/2026";const nH=CURRICULOS.filter(c=>c.data===hoje).length;const nO=CURRICULOS.filter(c=>c.data===ontem).length;const meses={};CURRICULOS.forEach(c=>{if(!c.data)return;const m=c.data.slice(3);meses[m]=(meses[m]||0)+1;});const nomes={"11/2026":"novembro","12/2026":"dezembro"};const mm=Object.keys(meses).sort().map(m=>(nomes[m]||m)+": <b>"+meses[m]+"</b>").join(" • ");return '<div style="background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px 12px;margin-bottom:10px">📊 <b>Resumo dos currículos</b><br>📅 Hoje (09/12): <b>'+nH+'</b> entraram • Ontem: <b>'+nO+'</b><br>🗓️ Mês a mês: '+mm+' • <b>Total no banco: '+CURRICULOS.length+'</b></div>';}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
