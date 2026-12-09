@@ -636,13 +636,12 @@ canvas{max-width:100%!important}
 <section id="curriculos">
 <h2>📋 Gestão de Currículos e Vagas</h2><p class="sub" id="cvSub"></p>
 <div id="vagasBloco">
-<h3>📢 Solicitação e Aprovação de Abertura de Novas Vagas</h3><p class="sub">Fluxo: Gestor solicita → RH analisa → Direção aprova. Só depois a vaga vai para divulgação.</p>
-<div class="fluxo"><span class="ativo">1. Gestor solicita</span>→<span>2. RH analisa</span>→<span>3. Direção aprova</span>→<span>4. Vaga publicada</span></div>
 <div id="vagasTotais" style="background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px 12px;margin:10px 0"></div>
 <table><thead><tr><th>Vaga</th><th>Área</th><th>Qtd.</th><th>Faixa salarial</th><th>Justificativa</th><th>Aberta em</th><th>Dias em aberto</th><th>Fechou em</th><th>Status</th></tr></thead><tbody id="tabVagas"></tbody></table>
 </div>
 <div id="cvGestao"></div>
 <div id="cvFunil"></div>
+<div id="cvGestorPanel"></div>
 <div id="cvConteudo">
 <div class="painel"><h3>🔎 Buscar no Banco de Currículos</h3>
 <input id="cvBusca" placeholder="Buscar por nome, cargo ou habilidade..." oninput="renderCV()">
@@ -1218,7 +1217,7 @@ admRecentes:[
 {nome:"Rafael Torres",email:"rafael.torres@exemplo.com",fone:"(49) 98822-3344",cargo:"Auxiliar Administrativo",area:"Administrativo",escolaridade:"Superior cursando Administração",experiencia:"2 anos em rotinas administrativas e atendimento.",habilidades:"Excel, atendimento, organização",salario:"R$ 3.000",vaga:"Banco de talentos",status:"Em análise",data:"09/12/2026"},
 {nome:"Tatiana Ribeiro",email:"tatiana.ribeiro@exemplo.com",fone:"(49) 98833-4455",cargo:"Técnica de Segurança do Trabalho",area:"RH",escolaridade:"Técnico em Segurança do Trabalho",experiencia:"4 anos em segurança do trabalho e treinamentos de NR.",habilidades:"NR-35, NR-06, treinamentos",salario:"R$ 5.000",vaga:"Técnico de Segurança",status:"Novo",data:"08/12/2026"},
 {nome:"Diego Ramos",email:"diego.ramos@exemplo.com",fone:"(49) 98844-5566",cargo:"Operador de Produção",area:"Operações/Produção",escolaridade:"Ensino médio completo",experiencia:"3 anos em linha de produção e qualidade.",habilidades:"Produção, qualidade, EPI",salario:"R$ 3.000",vaga:"Operador de Produção",status:"Banco de talentos",data:"05/12/2026"},
-{nome:"Camila Ferreira",email:"camila.ferreira@exemplo.com",fone:"(49) 98855-6677",cargo:"Assistente de RH",area:"RH",escolaridade:"Superior completo em Gestão de RH",experiencia:"5 anos em recrutamento, admissão e benefícios.",habilidades:"Recrutamento, admissão, benefícios",salario:"R$ 4.200",vaga:"Analista de DP",status:"Aprovado",data:"28/11/2026",docs:{"RG":1,"CPF":1,"CTPS":1},envGestor:"25/11/2026",gestorRetorno:{ok:true,texto:"Aprovado na entrevista.",data:"26/11/2026"},entrevista:{data:"02/12/2026",hora:"14:00"}},
+{nome:"Camila Ferreira",email:"camila.ferreira@exemplo.com",fone:"(49) 98855-6677",cargo:"Assistente de RH",area:"RH",escolaridade:"Superior completo em Gestão de RH",experiencia:"5 anos em recrutamento, admissão e benefícios.",habilidades:"Recrutamento, admissão, benefícios",salario:"R$ 4.200",vaga:"Analista de DP",status:"Aprovado",data:"28/11/2026",docs:{"RG":1,"CPF":1,"CTPS":1},envGestor:"25/11/2026",gestorRetorno:{ok:true,texto:"Aprovado na entrevista.",data:"26/11/2026"},entrevista:{data:"02/12/2026",hora:"14:00"},loginOk:true,cadastroOk:true},
 {nome:"Thiago Nunes",email:"thiago.nunes@exemplo.com",fone:"(49) 98866-7788",cargo:"Analista Financeiro",area:"Administrativo",escolaridade:"Superior completo em Ciências Contábeis",experiencia:"2 anos em contas a pagar e conciliação.",habilidades:"Contas a pagar, conciliação",salario:"R$ 5.500",vaga:"Banco de talentos",status:"Reprovado",data:"15/11/2026"}],
  aniv:[
 {dia:"04/12",nome:"Lucas Mendes",area:"Comercial/Vendas",nota:"🎉 Hoje!"},
@@ -1347,7 +1346,7 @@ admRecentes:[
 {nome:"Bruno Cardoso",email:"bruno.cardoso@exemplo.com",fone:"(49) 97722-3344",cargo:"Auxiliar Administrativo",area:"Administrativo",escolaridade:"Superior cursando Administração",experiencia:"1 ano em rotinas administrativas.",habilidades:"Excel, atendimento",salario:"R$ 2.800",vaga:"Banco de talentos",status:"Em análise",data:"07/12/2026"},
 {nome:"Patrícia Nunes",email:"patricia.nunes@exemplo.com",fone:"(49) 97733-4455",cargo:"Técnica de Segurança do Trabalho",area:"RH",escolaridade:"Técnico em Segurança do Trabalho",experiencia:"3 anos em segurança do trabalho.",habilidades:"NR-35, NR-06",salario:"R$ 4.800",vaga:"Banco de talentos",status:"Novo",data:"08/12/2026"},
 {nome:"Gabriel Souza",email:"gabriel.souza@exemplo.com",fone:"(49) 97744-5566",cargo:"Operador de Produção",area:"Operações/Produção",escolaridade:"Ensino médio completo",experiencia:"2 anos em linha de produção.",habilidades:"Produção, qualidade",salario:"R$ 2.900",vaga:"Auxiliar de Produção",status:"Banco de talentos",data:"02/12/2026"},
-{nome:"Aline Ferreira",email:"aline.ferreira@exemplo.com",fone:"(49) 97755-6677",cargo:"Assistente de RH",area:"RH",escolaridade:"Superior completo em Gestão de RH",experiencia:"4 anos em recrutamento e admissão.",habilidades:"Recrutamento, admissão",salario:"R$ 4.000",vaga:"Analista de RH",status:"Aprovado",data:"25/11/2026",docs:{"RG":1,"CPF":1,"CTPS":1},envGestor:"25/11/2026",gestorRetorno:{ok:true,texto:"Aprovado na entrevista.",data:"26/11/2026"},entrevista:{data:"02/12/2026",hora:"14:00"}},
+{nome:"Aline Ferreira",email:"aline.ferreira@exemplo.com",fone:"(49) 97755-6677",cargo:"Assistente de RH",area:"RH",escolaridade:"Superior completo em Gestão de RH",experiencia:"4 anos em recrutamento e admissão.",habilidades:"Recrutamento, admissão",salario:"R$ 4.000",vaga:"Analista de RH",status:"Aprovado",data:"25/11/2026",docs:{"RG":1,"CPF":1,"CTPS":1},envGestor:"25/11/2026",gestorRetorno:{ok:true,texto:"Aprovado na entrevista.",data:"26/11/2026"},entrevista:{data:"02/12/2026",hora:"14:00"},loginOk:true,cadastroOk:true},
 {nome:"Rafael Duarte",email:"rafael.duarte@exemplo.com",fone:"(49) 97766-7788",cargo:"Analista Financeiro",area:"Financeiro",escolaridade:"Superior completo em Ciências Contábeis",experiencia:"3 anos em contas a pagar.",habilidades:"Contas a pagar",salario:"R$ 5.200",vaga:"Banco de talentos",status:"Reprovado",data:"10/11/2026"}],
  aniv:[
 {dia:"04/12",nome:"André Luiz",area:"Operações/Produção",nota:"🎉 Hoje!"},
@@ -2110,7 +2109,7 @@ if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades+" "+c.area+
 if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>c.status===status);
 el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button> <button class="acao" style="padding:8px 14px;font-size:13px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
-renderGestaoCandidatos();renderFunilCandidatos();
+cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();
 }
 function cvEtapas(c){
 const et=[["Ok do RH",!!c.envGestor],["Retorno do gestor",!!c.gestorRetorno],["Entrevista",!!c.entrevista],["Aprovado",c.status==="Aprovado"],["Primeiro login",!!c.loginOk],["Dados e documentos",!!c.cadastroOk],["Aceite do RH",!!c.aceite],["Contratos liberados",!!c.rhOk],["Assinou",!!c.assinou],["Integração",!!c.integracao],["Início",!!c.iniciou]];
@@ -2122,20 +2121,20 @@ let h="";
 if(c.status==="Reprovado")return '<p style="margin-top:10px">🚫 <b>Não aprovado</b>'+(c.motivoReprov?' — motivo: <b>'+c.motivoReprov+'</b> (ele vê esse motivo na ficha dele)':"")+' — ele fica no <b>banco de talentos</b>, guardado para as próximas vagas.</p>';
 if(c.status==="Banco de talentos")return '<p style="margin-top:10px">🗂️ Sem vaga no momento — fica no <b>banco de talentos</b>, pesquisável para vagas futuras.</p>';
 if(c.status==="Aprovado"){
-if(!c.loginOk)h+='<p style="margin-top:10px">🔓 <b>Login liberado na ficha de registro</b> — aguardando o primeiro login dele.</p>';
-else if(!c.cadastroOk)h+='<p style="margin-top:10px">🔑 Primeiro login feito ✔ — aguardando ele enviar os dados e os documentos.</p>';
+if(!c.loginOk)h+='<p style="margin-top:10px">🔓 <b>Login liberado na ficha de registro</b> — quando ele fizer o primeiro login no portal dele, marca sozinho aqui (automático).</p>';
+else if(!c.cadastroOk)h+='<p style="margin-top:10px">🔑 Primeiro login feito ✔ — aguardando ele enviar os dados e os documentos pelo portal dele (automático).</p>';
 else if(!c.aceite)h+='<p style="margin-top:10px">📝 Ele enviou os dados e os documentos ✔ — confere a documentação aqui embaixo e dá o <b>aceite</b> para concluir o cadastro.</p>';
 else if(!c.rhOk)h+='<p style="margin-top:10px">✔ Cadastro concluído — agora libera os <b>contratos e documentos</b> para ele assinar no portal dele.</p>';
-else if(!c.assinou)h+='<p style="margin-top:10px">📄 Contratos liberados — as pendências estão em <b>Assinaturas e Documentos</b>, aguardando ele assinar.</p>';
+else if(!c.assinou)h+='<p style="margin-top:10px">📄 Contratos liberados — aguardando ele assinar no portal dele; assinou, atualiza sozinho aqui (automático).</p>';
 else if(!c.integracao)h+='<p style="margin-top:10px">✍️ Assinado ✔ — libera a <b>integração e os treinamentos</b> para ele fazer no portal.</p>';
 else if(!c.inicio)h+='<p style="margin-top:10px">🎓 Integração liberada ✔ — agora agenda o <b>início</b> dele.</p>';
-else if(!c.iniciou)h+='<p style="margin-top:10px">📅 Início agendado para <b>'+c.inicio+'</b> — quando ele começar, marca que iniciou.</p>';
+else if(!c.iniciou)h+='<p style="margin-top:10px">📅 Início agendado para <b>'+c.inicio+'</b> — no dia, vira iniciado sozinho.</p>';
 else h+='<p style="margin-top:10px">🎉 <b>Ele iniciou!</b> Processo concluído — colaborador ativo ✔</p>';
 return h;
 }
 h+='<p style="margin-top:10px">💼 <b>Vaga deste currículo:</b> '+(c.vaga||"—")+' • 👔 <b>Gestor responsável ('+c.area+'):</b> '+cvGestorDe(c)+'</p>';
 h+='<p style="margin-top:6px;font-size:13px">🔒 Cada etapa só libera quando a anterior é feita.</p>';
-if(c.envGestor&&!c.gestorRetorno)h+='<p style="margin-top:6px">📨 Currículo com <b>'+(c.gestorNome||cvGestorDe(c))+'</b> desde '+c.envGestor+' — aguardando o retorno dele. Registra aqui o parecer:<br><input id="cvParecer" placeholder="Parecer do gestor (opcional)" style="width:100%;max-width:520px;margin-top:6px"></p>';
+if(c.envGestor&&!c.gestorRetorno){if(perfil==="gestor")h+='<p style="margin-top:6px">📨 Este currículo está com você desde '+c.envGestor+'. Dá o seu retorno:<br><input id="cvParecer" placeholder="Seu parecer (opcional)" style="width:100%;max-width:520px;margin-top:6px"></p>';else h+='<p style="margin-top:6px">📨 Currículo com <b>'+(c.gestorNome||cvGestorDe(c))+'</b> desde '+c.envGestor+' — ⏳ aguardando o retorno dele <b>no portal do gestor</b> (automático, você não registra).</p>';}
 if(c.gestorRetorno)h+='<p style="margin-top:6px">↩️ <b>Retorno do gestor</b> ('+c.gestorRetorno.data+'): '+(c.gestorRetorno.ok?"✔ aprovou o currículo":"✖ não aprovou o currículo")+(c.gestorRetorno.texto?' — "'+c.gestorRetorno.texto+'"':"")+'</p>';
 if(c.entrevista)h+='<p style="margin-top:6px">📅 Entrevista agendada: <b>'+c.entrevista.data+' às '+c.entrevista.hora+'</b> — já lançada na sua agenda, em Gestão de Solicitações.</p>';
 return h;
@@ -2145,18 +2144,18 @@ if(c.status==="Reprovado")return "";
 if(c.status==="Banco de talentos")return '<button class="acao" onclick="cvSeguirProcesso('+i+')">▶️ Chamar para um processo</button>';
 let h="";
 if(c.status==="Aprovado"){
-if(!c.loginOk)h+='<button class="acao" onclick="cvLoginOk('+i+')">🔑 Ele fez o primeiro login</button>';
-else if(!c.cadastroOk)h+='<button class="acao" onclick="cvCadastroOk('+i+')">📝 Ele enviou os dados e documentos</button>';
+if(!c.loginOk||!c.cadastroOk)h+='';
+
 else if(!c.aceite){const f=cvDocsFaltam(c);if(f.length)h+='<button class="acao" disabled style="opacity:.55;cursor:not-allowed" title="Faltam documentos: '+f.join(", ")+'">🔒 Aceitar documentação</button>';else h+='<button class="acao" onclick="cvAceitarDocs('+i+')">✔ Aceitar documentação e concluir o cadastro</button>';}
 else if(!c.rhOk)h+='<button class="acao" onclick="cvLiberarContratos('+i+')">🗂️ Liberar contratos e documentos</button>';
-else if(!c.assinou)h+='<button class="acao" onclick="cvAssinou('+i+')">✍️ Ele assinou</button>';
+else if(!c.assinou)h+='';
 else if(!c.integracao)h+='<button class="acao" onclick="cvIntegracao('+i+')">🎓 Liberar integração e treinamentos</button>';
 else if(!c.inicio)h+='<button class="acao" onclick="cvInicioToggle('+i+')">📅 Agendar início</button>';
-else if(!c.iniciou)h+='<button class="acao" onclick="cvIniciou('+i+')">🚀 Ele iniciou</button>';
+else if(!c.iniciou)h+='';
 return h;
 }
 if(!c.envGestor){h+='<button class="acao" onclick="cvEnviarGestor('+i+')">✔ Enviar ao gestor — '+cvGestorDe(c)+'</button>';}
-else if(!c.gestorRetorno){h+='<button class="acao" onclick="cvGestorRetorno('+i+',true)">✔ Gestor aprovou o currículo</button><button class="acao" onclick="cvGestorRetorno('+i+',false)">✖ Gestor não aprovou</button>';return h;}
+else if(!c.gestorRetorno){if(perfil==="gestor"){h+='<button class="acao" onclick="cvGestorRetorno('+i+',true)">✔ Aprovar o currículo</button><button class="acao" onclick="cvGestorRetorno('+i+',false)">✖ Não aprovar</button>';return h;}}
 else if(!c.gestorRetorno.ok){h+='<button class="acao" onclick="cvParaBanco('+i+')">🗂️ Vai para o banco</button>';}
 else if(!c.entrevista){h+='<button class="acao" onclick="cvAgendarToggle('+i+')">📅 Agendar entrevista</button>';}
 else{h+='<button class="acao" onclick="cvAprovar('+i+')">✔ Aprovar</button>';}
@@ -2190,41 +2189,82 @@ if(typeof NOVO!=="undefined"&&NOVO&&normNome(NOVO.nome)===normNome(c.nome)){NOVO
 function cvProximaAcao(c,i){
 if(c.status==="Novo")return '<button class="acao" onclick="cvSeguirProcesso('+i+')">▶️ Seguir no processo</button> <button class="acao" onclick="cvParaBanco('+i+')">🗂️ Banco</button>';
 if(c.status==="Aprovado"){
-if(!c.loginOk)return '<button class="acao" onclick="cvLoginOk('+i+')">🔑 Marcar 1º login</button>';
-if(!c.cadastroOk)return '<button class="acao" onclick="cvCadastroOk('+i+')">📝 Dados enviados</button>';
+if(!c.loginOk)return '⏳ Aguardando o 1º login dele (automático)';
+if(!c.cadastroOk)return '⏳ Aguardando ele enviar os dados (automático)';
 if(!c.aceite)return '<button class="acao" onclick="cvAceitarDocs('+i+')">✔ Aceitar documentação</button>';
 if(!c.rhOk)return '<button class="acao" onclick="cvLiberarContratos('+i+')">🗂️ Liberar contratos</button>';
-if(!c.assinou)return '<button class="acao" onclick="cvAssinou('+i+')">✍️ Ele assinou</button>';
+if(!c.assinou)return '⏳ Aguardando ele assinar (automático)';
 if(!c.integracao)return '<button class="acao" onclick="cvIntegracao('+i+')">🎓 Liberar integração</button>';
 if(!c.inicio)return '<button class="acao" onclick="cvInicioBoard('+i+')">📅 Agendar início</button>';
-if(!c.iniciou)return '<button class="acao" onclick="cvIniciou('+i+')">🚀 Ele iniciou</button>';
+if(!c.iniciou)return '📅 Início em '+c.inicio;
 return '✔ Concluído';
 }
 if(!c.envGestor)return '<button class="acao" onclick="cvEnviarGestor('+i+')">✔ Enviar ao gestor</button>';
-if(!c.gestorRetorno)return '<button class="acao" onclick="verCV('+i+')">📝 Registrar retorno do gestor</button>';
+if(!c.gestorRetorno)return perfil==="gestor"?'<button class="acao" onclick="verCV('+i+')">📝 Dar o seu retorno</button>':'⏳ Aguardando retorno do gestor';
 if(!c.gestorRetorno.ok)return '<button class="acao" onclick="cvParaBanco('+i+')">🗂️ Banco</button> <button class="acao" onclick="cvReprovarBoard('+i+')">✖ Reprovar</button>';
 if(!c.entrevista)return '<button class="acao" onclick="cvAgendarBoard('+i+')">📅 Agendar entrevista</button>';
 return '<button class="acao" onclick="cvAprovar('+i+')">✔ Aprovar</button> <button class="acao" onclick="cvReprovarBoard('+i+')">✖ Reprovar</button>';
 }
+function cvAutoSync(){
+CURRICULOS.forEach(function(c){
+if(typeof NOVO!=="undefined"&&NOVO&&normNome(NOVO.nome)===normNome(c.nome)){
+if(NOVO.loginCriado)c.loginOk=true;
+if(NOVO.status==="liberado"){c.loginOk=true;c.cadastroOk=true;}
+}
+if(c.rhOk&&!c.assinou){
+const E=EMP();
+const pend=E.assinPend.some(function(x){return x.quem===c.nome;});
+const oks=E.assinOk.filter(function(x){return x.quem===c.nome;}).length;
+if(!pend&&oks>=2)c.assinou=true;
+}
+if(c.inicio&&!c.iniciou&&asoParseData(c.inicio)<=asoParseData("09/12/2026"))c.iniciou=true;
+});
+}
+function renderGestorPanel(){
+const el=document.getElementById("cvGestorPanel");if(!el)return;
+if(perfil!=="gestor"){el.innerHTML="";return;}
+const lista=CURRICULOS.map(function(c,i){return {c:c,i:i};}).filter(function(x){return x.c.envGestor&&!x.c.gestorRetorno&&x.c.area===SETOR_GESTOR();});
+let h='<div class="painel"><h3>📨 Currículos para você analisar — '+SETOR_GESTOR()+'</h3>';
+if(!lista.length)h+='<p>✔ Nenhum currículo aguardando o seu retorno.</p>';
+h+=lista.map(function(x){const c=x.c,i=x.i;return '<div style="border-top:1px solid #ead9c2;padding:10px 0"><div style="display:flex;align-items:center;gap:10px">'+fotoHtml(c.nome,34)+'<div><b>'+c.nome+'</b><br><small>'+c.cargo+' • 💼 vaga: '+(c.vaga||"—")+'</small></div></div><input id="cvParecerG'+i+'" placeholder="Seu parecer (opcional)" style="width:100%;max-width:520px;margin-top:8px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="acao" onclick="cvGestorRetorno('+i+',true)">✔ Aprovar o currículo</button><button class="acao" onclick="cvGestorRetorno('+i+',false)">✖ Não aprovar</button><button class="acao" onclick="cvBaixarCurriculo('+i+')">⬇️ Baixar currículo</button></div></div>';}).join("");
+el.innerHTML=h+'</div>';
+}
+function cvColuna(c){
+if(c.iniciou)return 7;
+if(c.status!=="Aprovado"){
+if(c.gestorRetorno&&!c.gestorRetorno.ok)return 2;
+if(!c.envGestor)return 0;
+if(!c.gestorRetorno)return 1;
+return 2;
+}
+if(!c.cadastroOk)return 3;
+if(!c.rhOk)return 4;
+if(!c.assinou)return 5;
+return 6;
+}
+function cvDiasCard(c){if(!c.data)return "";const d=Math.round((asoParseData("09/12/2026")-asoParseData(c.data))/86400000);return d<=0?"hoje":(d===1?"há 1 dia":"há "+d+" dias");}
 function renderFunilCandidatos(){
 const el=document.getElementById("cvFunil");if(!el)return;
 if(["admin","rh","direcao","gestor"].indexOf(perfil)<0){el.innerHTML="";return;}
 let lista=CURRICULOS.filter(function(c){return c.status!=="Reprovado"&&c.status!=="Banco de talentos";});
 if(perfil==="gestor")lista=lista.filter(function(c){return c.area===SETOR_GESTOR();});
-let h='<div class="painel"><h3>🎯 Funil de Candidatos — dar sequência</h3>';
-if(!lista.length){h+='<p>Nenhum candidato em processo no momento.</p>';}
-else{
-h+='<table><thead><tr><th>Candidato</th><th>Etapa atual</th><th>Sinais</th><th>Próxima ação</th></tr></thead><tbody>';
-h+=lista.map(function(c){const i=CURRICULOS.indexOf(c);const sinais='<small>🔑 1º login: '+(c.loginOk?"✔ feito":"⏳ aguardando")+'<br>📝 Dados: '+(c.cadastroOk?"✔ enviados":"⏳ aguardando")+(c.status==="Aprovado"?'<br>📁 Docs: '+(cvDocsFaltam(c).length?"⏳ faltam "+cvDocsFaltam(c).length:"✔ completos"):"")+'</small>';return '<tr>'+celFoto(c.nome)+'<td><span class="tag '+statusTag(c.status)+'">'+c.status+'</span><br><small>💼 '+(c.vaga||"—")+' • 👔 '+cvGestorDe(c)+'</small>'+(c.entrevista?'<br><small>📅 '+c.entrevista.data+' às '+c.entrevista.hora+'</small>':"")+'</td><td>'+sinais+'</td><td>'+cvProximaAcao(c,i)+'</td></tr>';}).join("");
-h+='</tbody></table>';
-}
-el.innerHTML=h+'</div>';
+const cols=["📥 Triagem","👔 Com o gestor","🎤 Entrevista","✔ Aprovado","📁 Cadastro e documentos","✍️ Assinatura","🎓 Integração e início","🚀 Iniciou"];
+let h='<div class="painel"><h3>🎯 Funil de Candidatos — dar sequência</h3><p style="font-size:13px;margin:2px 0 10px">As pessoas andam de coluna sozinhas, conforme cada etapa é feita por quem tem que fazer (gestor no portal dele, candidato no dele).</p>';
+h+='<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">';
+cols.forEach(function(titulo,ci){
+const pessoas=lista.filter(function(c){return cvColuna(c)===ci;});
+h+='<div style="flex:1 0 218px;background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><b style="font-size:13.5px">'+titulo+'</b><span class="tag amarelo">'+pessoas.length+'</span></div>';
+if(!pessoas.length)h+='<p style="font-size:12.5px;color:#8a7a6a">—</p>';
+h+=pessoas.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="background:#fff;border:1px solid #ead9c2;border-radius:10px;padding:9px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px">'+fotoHtml(c.nome,36)+'<div><b style="font-size:13.5px">'+c.nome+'</b><br><small>'+c.cargo+'</small></div></div><small>💼 '+(c.vaga||"—")+' • 👔 '+cvGestorDe(c)+'</small>'+(c.entrevista?'<br><small>📅 entrevista '+c.entrevista.data+' às '+c.entrevista.hora+'</small>':"")+'<br><small>🕐 '+cvDiasCard(c)+' no processo</small><div style="margin-top:7px">'+cvProximaAcao(c,i)+'</div></div>';}).join("");
+h+='</div>';
+});
+el.innerHTML=h+'</div></div>';
 }
 let CV_AG_IDX=null;
 let CV_DETALHE_IDX=null;
 let CV_INI_IDX=null;
 function cvEnviarGestor(i){const c=CURRICULOS[i];if(!c)return;c.envGestor="09/12/2026";c.gestorNome=gerenteDoSetor(c.area);if(c.status==="Novo"||c.status==="Em análise")c.status="Com o gestor";cvRefresh(i);}
-function cvGestorRetorno(i,ok){const c=CURRICULOS[i];if(!c)return;const p=document.getElementById("cvParecer");c.gestorRetorno={ok:!!ok,texto:p?p.value.trim():"",data:"09/12/2026"};cvRefresh(i);}
+function cvGestorRetorno(i,ok){const c=CURRICULOS[i];if(!c)return;const p=document.getElementById("cvParecerG"+i)||document.getElementById("cvParecer");c.gestorRetorno={ok:!!ok,texto:p?p.value.trim():"",data:"09/12/2026"};cvRefresh(i);}
 function cvAgendarToggle(i){const c=CURRICULOS[i];if(!c)return;if(!c.gestorRetorno||!c.gestorRetorno.ok){alert("Antes da entrevista: envia o currículo ao gestor e registra o retorno dele aprovando o currículo.");return;}CV_AG_IDX=i;const f=document.getElementById("cvAgForm");if(!f)return;if(f.innerHTML){f.innerHTML="";return;}f.innerHTML='<div class="painel" style="margin-top:10px"><b>📅 Agendar a entrevista de '+c.nome+'</b><br><label>Data <input type="date" id="cvAgData" value="2026-12-11" onchange="cvAgHoras()"></label> <label>Horário <select id="cvAgHora"></select></label> <button class="acao" onclick="cvAgendarSalvar()">✔ Salvar — entra na minha agenda</button> <button class="acao" onclick="cvAgendarToggle('+i+')">Cancelar</button><p style="font-size:13px;margin-top:6px">Os horários ocupados da sua agenda (Gestão de Solicitações) ficam travados.</p></div>';cvAgHoras();}
 function cvAgHoras(){const d=document.getElementById("cvAgData"),s=document.getElementById("cvAgHora");if(!d||!s)return;const data=asoFmtInput(d.value);const oc={};(AGENDA_RH_DEMO[empresa]||[]).forEach(function(a){if(a.data===data)oc[a.hora]=1;});s.innerHTML=AG_HORAS.map(function(h){return '<option value="'+h+'"'+(oc[h]?" disabled":"")+'>'+h+(oc[h]?" — ocupado":"")+'</option>';}).join("");}
 function cvAgendarSalvar(){const c=CURRICULOS[CV_AG_IDX];if(!c)return;const d=document.getElementById("cvAgData"),s=document.getElementById("cvAgHora");if(!d||!s||!s.value){alert("Escolha um horário livre.");return;}const data=asoFmtInput(d.value);AGENDA_RH_DEMO[empresa].push({nome:c.nome,data:data,hora:s.value,assunto:"Entrevista — "+(c.cargo||""),status:"Confirmado"});c.entrevista={data:data,hora:s.value};if(c.status!=="Aprovado"&&c.status!=="Reprovado")c.status="Entrevista agendada";cvRefresh(CV_AG_IDX);}
