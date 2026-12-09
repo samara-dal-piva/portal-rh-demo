@@ -635,6 +635,13 @@ canvas{max-width:100%!important}
 <!-- CADASTRO DE CURRÍCULOS -->
 <section id="curriculos">
 <h2>📋 Gestão de Currículos e Vagas</h2><p class="sub" id="cvSub"></p>
+<div id="vagasBloco">
+<h3>📢 Solicitação e Aprovação de Abertura de Novas Vagas</h3><p class="sub">Fluxo: Gestor solicita → RH analisa → Direção aprova. Só depois a vaga vai para divulgação.</p>
+<div class="fluxo"><span class="ativo">1. Gestor solicita</span>→<span>2. RH analisa</span>→<span>3. Direção aprova</span>→<span>4. Vaga publicada</span></div>
+<div id="vagasTotais" style="background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px 12px;margin:10px 0"></div>
+<table><thead><tr><th>Vaga</th><th>Área</th><th>Qtd.</th><th>Faixa salarial</th><th>Justificativa</th><th>Aberta em</th><th>Dias em aberto</th><th>Fechou em</th><th>Status</th></tr></thead><tbody id="tabVagas"></tbody></table>
+</div>
+<div id="cvGestao"></div>
 <div id="cvConteudo">
 <div class="painel"><h3>🔎 Buscar no Banco de Currículos</h3>
 <input id="cvBusca" placeholder="Buscar por nome, cargo ou habilidade..." oninput="renderCV()">
@@ -645,15 +652,6 @@ canvas{max-width:100%!important}
 <div id="cvDetalhe"></div>
 <table><thead><tr><th>Candidato</th><th>Cargo / Área</th><th>Resumo do currículo</th><th>Vaga vinculada</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabCV"></tbody></table>
 <p style="margin-top:12px">💡 Dica: um currículo do banco pode ser vinculado a uma vaga aberta em <b>Abertura de Vagas</b> — o candidato entra no processo de Recrutamento e Seleção.</p>
-</div>
-<div id="vagasBloco">
-<h3>📢 Solicitação e Aprovação de Abertura de Novas Vagas</h3><p class="sub">Fluxo: Gestor solicita → RH analisa → Direção aprova. Só depois a vaga vai para divulgação.</p>
-<div class="fluxo"><span class="ativo">1. Gestor solicita</span>→<span>2. RH analisa</span>→<span>3. Direção aprova</span>→<span>4. Vaga publicada</span></div>
-<div class="painel"><h3>Nova Solicitação de Vaga (Demo)</h3>
-<input placeholder="Cargo da vaga"><input placeholder="Área"><input placeholder="Quantidade de vagas" type="number" min="1" value="1"><input placeholder="Faixa salarial (R$)"><textarea rows="2" placeholder="Justificativa: por que abrir esta vaga?"></textarea>
-<select><option>Urgência: Normal</option><option>Urgência: Alta</option><option>Urgência: Imediata</option></select>
-<button class="acao" onclick="alert('Demo: solicitação de vaga enviada ao RH. Próximo passo: análise do RH e aprovação da Direção.')">Enviar solicitação de vaga</button></div>
-<table><thead><tr><th>Vaga</th><th>Área</th><th>Qtd.</th><th>Faixa salarial</th><th>Justificativa</th><th>Aberta em</th><th>Dias em aberto</th><th>Fechou em</th><th>Status</th></tr></thead><tbody id="tabVagas"></tbody></table>
 </div>
 <div class="painel"><h3>➕ Cadastrar Currículo (Demo)</h3>
 <input id="cvNome" placeholder="Nome completo">
@@ -669,6 +667,10 @@ canvas{max-width:100%!important}
 <label>Anexar currículo (demo — o arquivo não sai do seu navegador)</label><input id="cvArquivo" type="file" accept=".pdf,.doc,.docx">
 <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="cvLgpd" style="width:auto;margin-top:4px"> Concordo com o uso dos meus dados para processos seletivos, conforme a LGPD. Os dados ficam guardados no banco de talentos e podem ser excluídos quando eu pedir.</label>
 <button class="acao" onclick="adicionarCV()">Cadastrar currículo</button></div>
+<div class="painel"><h3>Nova Solicitação de Vaga (Demo)</h3>
+<input placeholder="Cargo da vaga"><input placeholder="Área"><input placeholder="Quantidade de vagas" type="number" min="1" value="1"><input placeholder="Faixa salarial (R$)"><textarea rows="2" placeholder="Justificativa: por que abrir esta vaga?"></textarea>
+<select><option>Urgência: Normal</option><option>Urgência: Alta</option><option>Urgência: Imediata</option></select>
+<button class="acao" onclick="alert('Demo: solicitação de vaga enviada ao RH. Próximo passo: análise do RH e aprovação da Direção.')">Enviar solicitação de vaga</button></div>
 </section>
 
 <!-- FOLHA -->
@@ -2001,6 +2003,31 @@ const porMes={};CURRICULOS.forEach(c=>{const k=(c.data||"").slice(3);if(k)porMes
 const mesLinhas=Object.keys(porMes).sort((a,b)=>{const pa=a.split("/"),pb=b.split("/");return (pb[1]+pb[0]).localeCompare(pa[1]+pa[0]);}).map(k=>'<div style="margin-top:2px">📅 '+meses[k.slice(0,2)]+': <b>'+porMes[k]+'</b></div>').join("");
 return '<div style="background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px 12px;margin-bottom:10px"><b>📊 Resumo dos currículos</b><div style="margin-top:6px">📅 Hoje (09/12): <b>'+nH+'</b> entraram</div><div style="margin-top:2px">📅 Ontem (08/12): <b>'+nO+'</b></div>'+mesLinhas+'<div style="margin-top:2px">🗂️ Total no banco: <b>'+CURRICULOS.length+'</b></div></div>';
 }
+function vagasTotaisHtml(){
+const ab=VAGAS.filter(function(v){return !/fechad|encerrad/i.test(v.status);});
+const pos=ab.reduce(function(a,v){return a+(v.qtd||1);},0);
+const dias=ab.map(function(v){return parseInt(vagaDiasAbertos(v),10);}).filter(function(n){return !isNaN(n);});
+const media=dias.length?Math.round(dias.reduce(function(a,b){return a+b;},0)/dias.length):0;
+const porSetor={};ab.forEach(function(v){porSetor[v.area]=(porSetor[v.area]||0)+(v.qtd||1);});
+const linhas=Object.keys(porSetor).sort().map(function(a){return '<div style="margin-top:2px">🏢 '+a+': <b>'+porSetor[a]+'</b></div>';}).join("");
+return '<b>📊 Totais das vagas</b><div style="margin-top:6px">🔓 Vagas em aberto: <b>'+ab.length+'</b> ('+pos+' posições)</div>'+linhas+'<div style="margin-top:2px">⏱️ Média de dias em aberto: <b>'+media+' dias</b></div>';
+}
+function renderGestaoCandidatos(){
+const el=document.getElementById("cvGestao");if(!el)return;
+if(["admin","rh","direcao","gestor"].indexOf(perfil)<0){el.innerHTML="";return;}
+let novos=CURRICULOS.filter(function(c){return c.status==="Novo";});
+if(perfil==="gestor")novos=novos.filter(function(c){return c.area===SETOR_GESTOR();});
+let h='<div class="painel"><h3>🧑‍💼 Gestão de Candidatos</h3>';
+if(!novos.length){h+='<p>✔ Ninguém aguardando análise. Quem entra pela ficha de interesse aparece aqui pra você analisar.</p>';}
+else{
+h+='<p class="sub">Aguardando a sua análise: <b>'+novos.length+'</b> — baixe o currículo que a pessoa cadastrou na ficha de interesse e decida: vai para o banco de talentos ou segue no processo.</p>';
+h+=novos.map(function(c){const i=CURRICULOS.indexOf(c);return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ead9c2;padding:8px 0"><div style="display:flex;align-items:center;gap:10px;min-width:220px">'+fotoHtml(c.nome,34)+'<span><b>'+c.nome+'</b><br><small>'+c.cargo+' • '+c.area+' • entrou em '+(c.data||"—")+'</small></span></div><span style="flex:1"></span><button class="acao" onclick="cvBaixarCurriculo('+i+')">⬇️ Baixar currículo</button><button class="acao" onclick="cvParaBanco('+i+')">🗂️ Vai para o banco</button><button class="acao" onclick="cvSeguirProcesso('+i+')">▶️ Seguir no processo</button></div>';}).join("");
+}
+el.innerHTML=h+'</div>';
+}
+function cvParaBanco(i){const c=CURRICULOS[i];if(!c)return;c.status="Banco de talentos";renderCV();}
+function cvSeguirProcesso(i){const c=CURRICULOS[i];if(!c)return;c.status="Em análise";renderCV();}
+function cvBaixarCurriculo(i){const c=CURRICULOS[i];if(!c)return;const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Currículo — '+c.nome+'</title></head><body style="font-family:Arial,sans-serif;color:#333;max-width:720px;margin:24px auto;padding:0 16px"><h1 style="margin-bottom:2px">'+c.nome+'</h1><p style="color:#666;margin-top:0">'+c.cargo+' • '+c.area+'</p><p><b>E-mail:</b> '+c.email+'<br><b>Telefone/WhatsApp:</b> '+c.fone+'</p><h3>Escolaridade</h3><p>'+c.escolaridade+'</p><h3>Experiência</h3><p>'+c.experiencia+'</p><h3>Habilidades</h3><p>'+c.habilidades+'</p><p><b>Pretensão salarial:</b> '+c.salario+'<br><b>Vaga de interesse:</b> '+c.vaga+'<br><b>Cadastrado em:</b> '+(c.data||"—")+' (ficha de interesse do portal)</p></body></html>';const b=new Blob([html],{type:"text/html"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Curriculo-"+c.nome.replace(/\s+/g,"-")+".html";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -2078,10 +2105,11 @@ if(perfil==="gestor")lista=lista.filter(c=>c.area===SETOR_GESTOR());
 const busca=(document.getElementById("cvBusca").value||"").toLowerCase();
 const area=document.getElementById("cvFiltroArea").value;
 const status=document.getElementById("cvFiltroStatus").value;
-if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades).toLowerCase().includes(busca));
+if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades+" "+c.area+" "+c.escolaridade+" "+c.vaga).toLowerCase().includes(busca));
 if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>c.status===status);
-el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
+el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span></td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button> <button class="acao" style="padding:8px 14px;font-size:13px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
+renderGestaoCandidatos();
 }
 function cvEtapas(c){
 const et=[["Ok do RH",!!c.envGestor||c.status==="Aprovado"],["Com o gestor",!!c.envGestor],["Entrevista",!!c.entrevista],["Aprovado",c.status==="Aprovado"],["Cadastro dele",!!c.cadastroOk],["Contratos e documentos",!!c.rhOk],["Assinou",!!c.assinou],["Integração",!!c.integracao]];
@@ -2116,7 +2144,7 @@ function cvCadastroOk(i){const c=CURRICULOS[i];if(!c)return;c.cadastroOk=true;ve
 function cvLiberarContratos(i){const c=CURRICULOS[i];if(!c)return;c.rhOk=true;if(!c.virouColab){c.virouColab=true;const E=EMP();const salN=parseInt(String(c.salario||"").replace(/\D/g,""),10);FUNC.push({nome:c.nome,area:c.area,cargo:c.cargo,adm:"09/12/2026",sal:isNaN(salN)||!salN?3000:salN,equipe:"—"});E.aso.push({func:c.nome,area:c.area,tipo:"Admissional",exame:"—",validade:"—",medico:"—",status:"Pendente"});E.assinPend.push({quem:c.nome,doc:"Contrato de trabalho",dias:0});E.assinPend.push({quem:c.nome,doc:"Termo de confidencialidade",dias:0});}render();mostrar('curriculos');renderCV();verCV(i);}
 function cvAssinou(i){const c=CURRICULOS[i];if(!c)return;c.assinou=true;const E=EMP();const meus=E.assinPend.filter(function(x){return x.quem===c.nome;});E.assinPend=E.assinPend.filter(function(x){return x.quem!==c.nome;});meus.forEach(function(x){E.assinOk.unshift({quem:x.quem,doc:x.doc,data:"09/12/2026",meio:"Gov.br"});});render();mostrar('curriculos');renderCV();verCV(i);}
 function cvIntegracao(i){const c=CURRICULOS[i];if(!c)return;c.integracao=true;verCV(i);}
-function verCV(i){const c=CURRICULOS[i];if(!c)return;document.getElementById("cvDetalhe").innerHTML=`<div class="painel"><h3>👤 ${c.nome} — ${c.cargo}</h3><ul><li><b>E-mail:</b> ${c.email}</li><li><b>Telefone:</b> ${c.fone}</li><li><b>Área:</b> ${c.area}</li><li><b>Escolaridade:</b> ${c.escolaridade}</li><li><b>Experiência:</b> ${c.experiencia}</li><li><b>Habilidades:</b> ${c.habilidades}</li><li><b>Pretensão salarial:</b> ${c.salario}</li><li><b>Vaga vinculada:</b> ${c.vaga}</li><li><b>Status:</b> <span class="tag ${statusTag(c.status)}">${c.status}</span></li></ul><h4 style="margin:14px 0 6px">🧭 Andamento do processo</h4>${cvEtapas(c)}<div>${cvAcoes(c,i)}</div><div id="cvAgForm"></div><p style="margin-top:12px"><button class="acao" onclick="ir('vagas')">Ver vaga vinculada</button></p></div>`;document.getElementById("cvDetalhe").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function verCV(i){const c=CURRICULOS[i];if(!c)return;document.getElementById("cvDetalhe").innerHTML=`<div class="painel"><h3>👤 ${c.nome} — ${c.cargo}</h3><ul><li><b>E-mail:</b> ${c.email}</li><li><b>Telefone:</b> ${c.fone}</li><li><b>Área:</b> ${c.area}</li><li><b>Escolaridade:</b> ${c.escolaridade}</li><li><b>Experiência:</b> ${c.experiencia}</li><li><b>Habilidades:</b> ${c.habilidades}</li><li><b>Pretensão salarial:</b> ${c.salario}</li><li><b>Vaga vinculada:</b> ${c.vaga}</li><li><b>Status:</b> <span class="tag ${statusTag(c.status)}">${c.status}</span></li></ul><h4 style="margin:14px 0 6px">🧭 Andamento do processo</h4>${cvEtapas(c)}<div>${cvAcoes(c,i)}</div><div id="cvAgForm"></div><p style="margin-top:12px"><button class="acao" onclick="cvBaixarCurriculo(${i})">⬇️ Baixar currículo</button> <button class="acao" onclick="ir('vagas')">Ver vaga vinculada</button></p></div>`;document.getElementById("cvDetalhe").scrollIntoView({behavior:"smooth",block:"nearest"});}
 function adicionarCV(){
 const nome=document.getElementById("cvNome").value.trim();
 if(!nome){alert("Demo: preencha ao menos o nome do candidato.");return;}
@@ -2391,6 +2419,7 @@ const discPorEtapa={"Entrevista final":"Dominância + Influência","Entrevista":
 document.getElementById("tabAdm").innerHTML=CURRICULOS.slice(0,3).map(c=>`<tr><td>${c.nome}</td><td>${c.cargo}</td><td><span class="tag ${c.status.includes("final")?"verde":c.status.includes("Entrevista")?"amarelo":"roxo"}">${c.status}</span></td><td>${discPorEtapa[c.status]||"—"}</td></tr>`).join("");
 // vagas
 document.getElementById("tabVagas").innerHTML=(ehGestor?VAGAS.filter(v=>v.area===SETOR_GESTOR()):VAGAS).map(v=>`<tr><td>${v.vaga}</td><td>${v.area}</td><td>${v.qtd}</td><td>${v.sal}</td><td>${v.just}</td><td>${v.aberta||"—"}</td><td>${vagaDiasAbertos(v)}</td><td>${v.fechou||"—"}</td><td><span class="tag ${vagaTagStatus(v.status)}">${v.status}</span></td></tr>`).join("");
+const vt174=document.getElementById("vagasTotais");if(vt174)vt174.innerHTML=vagasTotaisHtml();
 // cadastro de currículos — banco de talentos, só RH/Admin veem tudo
 const podeCV=perfil==="admin"||perfil==="rh"||perfil==="gestor"||perfil==="direcao";
 document.getElementById("cvSub").textContent=perfil==="funcionario"?"🔒 O banco de currículos é sigiloso. Só RH, Admin, Direção e gestores veem estes dados.":perfil==="gestor"?"Currículos da sua área (Operações) e banco de talentos — RH, Admin e Direção veem todos.":"Banco de talentos e candidatos (demo). Os currículos podem ser vinculados a uma vaga aberta.";
