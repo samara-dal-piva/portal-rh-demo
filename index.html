@@ -1074,6 +1074,7 @@ canvas{max-width:100%!important}
 <div class="painel" style="background:#fef3c7" id="epiAlerta"></div> <div id="epiFichasGeradas"></div>
 <div id="epiGestao"></div>
 <div class="painel" id="epiBuscaFicha"><h3>🔎 Pesquisar funcionário — ver ou baixar a ficha</h3><input id="epiBuscaNome" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiBuscaAcoes()"><button class="acao" onclick="epiBaixarFicha()">⬇️ Baixar ficha</button> <button class="acao" onclick="epiVerDaBusca()">👁️ Ver ficha</button><div id="epiBuscaAcoes" style="margin-top:8px"></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><select id="epiFiltroSituacao" onchange="render()" style="min-width:220px"><option value="">Ativos e inativos</option><option value="ativos">Só ativos</option><option value="inativos">Só inativos (já saíram)</option></select></div>
 <table><thead><tr><th>Funcionário</th><th>EPI</th><th>CA</th><th>Tamanho</th><th>Entrega</th><th>Devolução / Troca</th><th>Assinatura</th></tr></thead><tbody id="tabEpi"></tbody></table>
 <div class="painel" id="epiEntrega"><h3>📦 Nova entrega de EPI — Almoxarifado</h3><p class="sub">Quem recebe assina com o rosto, na câmera do celular do almoxarifado — igual ao sistema atual de vocês.</p>
 <input id="epiFunc" placeholder="Digite o nome do funcionário..." list="epiFuncLista" autocomplete="off" oninput="epiSugestoes()"><datalist id="epiFuncLista"></datalist>
@@ -1294,7 +1295,11 @@ admRecentes:[
 {func:"Carlos Silva",area:"Operações/Produção",epi:"Luva de segurança",ca:"CA 23456",tam:"G",entrega:"05/03/2026",troca:"—",ass:"✅ Assinado"},
 {func:"João Pedro",area:"Logística",epi:"Bota de segurança",ca:"CA 34567",tam:"42",entrega:"15/05/2026",troca:"Troca por desgaste ⚠️",ass:"✅ Assinado"},
 {func:"João Pedro",area:"Logística",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"15/05/2026",troca:"—",ass:"✅ Assinado"},
-{func:"Marcos Vieira",area:"Operações/Produção",epi:"Óculos de proteção",ca:"CA 56789",tam:"Único",entrega:"02/02/2026",troca:"—",ass:"⏳ Aguardando assinatura"}],
+{func:"Marcos Vieira",area:"Operações/Produção",epi:"Óculos de proteção",ca:"CA 56789",tam:"Único",entrega:"02/02/2026",troca:"—",ass:"⏳ Aguardando assinatura"},
+{func:"Ricardo Almeida",area:"Logística",epi:"Bota de segurança",ca:"CA 34567",tam:"42",entrega:"20/05/2024",troca:"Devolvido no desligamento",ass:"✅ Assinado"},
+{func:"Ricardo Almeida",area:"Logística",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"20/05/2024",troca:"Devolvido no desligamento",ass:"✅ Assinado"},
+{func:"Carla Menezes",area:"Operações/Produção",epi:"Protetor auricular",ca:"CA 12345",tam:"Único",entrega:"10/03/2025",troca:"Devolvido no desligamento",ass:"✅ Assinado"},
+{func:"Carla Menezes",area:"Operações/Produção",epi:"Luva de segurança",ca:"CA 23456",tam:"M",entrega:"10/03/2025",troca:"Devolvido no desligamento",ass:"✅ Assinado"}],
  pcmso:{ultima:"01/02/2026",proxima:"01/02/2027",status:"Concluída"},aso:[
 {func:"Ana Souza",area:"Operações/Produção",tipo:"Periódico",exame:"15/03/2026",validade:"15/03/2027",medico:"Dra. Helena Costa",status:"Em dia"},
 {func:"Rafaela Nunes",area:"Financeiro",tipo:"Periódico",exame:"20/10/2026",validade:"20/10/2027",medico:"Dra. Helena Costa",status:"Em dia"},
@@ -1420,7 +1425,10 @@ admRecentes:[
 {func:"André Luiz",area:"Operações/Produção",epi:"Óculos de proteção",ca:"CA 56789",tam:"Único",entrega:"03/03/2026",troca:"—",ass:"✅ Assinado"},
 {func:"Bruno Alves",area:"Logística",epi:"Bota de segurança",ca:"CA 34567",tam:"41",entrega:"17/09/2026",troca:"Troca por desgaste ⚠️",ass:"✅ Assinado"},
 {func:"Diego Farias",area:"Qualidade",epi:"Luva de segurança",ca:"CA 23456",tam:"M",entrega:"20/05/2026",troca:"—",ass:"✅ Assinado"},
-{func:"Ricardo Nunes",area:"Comercial/Vendas",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"22/08/2026",troca:"—",ass:"✅ Assinado"}],
+{func:"Ricardo Nunes",area:"Comercial/Vendas",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"22/08/2026",troca:"—",ass:"✅ Assinado"},
+{func:"Otávio Reis",area:"Logística",epi:"Bota de segurança",ca:"CA 34567",tam:"43",entrega:"02/02/2024",troca:"Devolvido no desligamento",ass:"✅ Assinado"},
+{func:"Otávio Reis",area:"Logística",epi:"Capacete",ca:"CA 45678",tam:"Único",entrega:"02/02/2024",troca:"Devolvido no desligamento",ass:"✅ Assinado"},
+{func:"Marina Lopes",area:"Comercial/Vendas",epi:"Protetor auricular",ca:"CA 12345",tam:"Único",entrega:"12/06/2024",troca:"Devolvido no desligamento",ass:"✅ Assinado"}],
  pcmso:{ultima:"15/05/2026",proxima:"15/05/2027",status:"Concluída"},aso:[
 {func:"Juliana Prado",area:"Operações/Produção",tipo:"Periódico",exame:"14/02/2026",validade:"14/02/2027",medico:"Dra. Helena Costa",status:"Em dia"},
 {func:"André Luiz",area:"Operações/Produção",tipo:"Periódico",exame:"03/03/2025",validade:"03/03/2026",medico:"Dr. Paulo Mendes",status:"Vencido"},
@@ -1785,8 +1793,7 @@ function epiConfirmarFacial(){
  if(m.modo==="termo")epiAbrirFicha(m.func);
  else document.getElementById("epiGestao").innerHTML='<div class="painel" style="background:#e8f5e3">✔ Entrega registrada e assinada com o rosto por <b>'+m.func+'</b> — já está na ficha de EPI dela, com data, hora e código de validação.</div>';
 }
-function epiDadosFunc(func){const E=EMP();const f=FUNC.find(function(y){return y.nome===func;});const ehEu=f&&E.eu&&f.nome===E.eu.nome;return {empresa:E.nome,nome:func,cargo:f?f.cargo:"—",matricula:ehEu?E.eu.matricula:((f&&f.matricula)?f.matricula:("10"+(30+(func.length*7)%60))),adm:f?f.adm:"—"};}
-function epiFichaHtml(func,modo){
+function epiDadosFunc(func){const E=EMP();const f=FUNC.find(function(y){return y.nome===func;});const d=f?null:(DESL||[]).find(function(y){return y.nome===func;});const base=f||d;const ehEu=f&&E.eu&&f.nome===E.eu.nome;return {empresa:E.nome,nome:func,cargo:base?base.cargo:"—",matricula:ehEu?E.eu.matricula:((f&&f.matricula)?f.matricula:("10"+(30+(func.length*7)%60))),adm:base?base.adm:"—",desligado:d?{data:d.data,tipo:d.tipo}:null};} function epiFichaHtml(func,modo){
  const d=epiDadosFunc(func);const termo=EPI_TERMO[func];
  const linhas=EPI.filter(function(x){return x.func===func;});
  const assCel=function(x){return epiCarimboFoto(epiFacialDe(x),x.func);};
@@ -1904,14 +1911,7 @@ function epiRetirar(nome,epi){
 }
 
 let EPI_CADASTRO=[];
-function epiBuscaAcoes(){
- const div=document.getElementById("epiBuscaAcoes");if(!div)return;
- const nome=document.getElementById("epiBuscaNome").value.trim();const f=FUNC.find(function(y){return y.nome===nome;});
- if(!f){div.innerHTML="";return;}
- const p=epiPendentes(nome);
- div.innerHTML='👤 <b>'+f.nome+'</b> — '+f.area+' • '+f.cargo+(p.length?' • ⏳ '+p.length+' EPI(s) obrigatório(s) aguardando entrega':'')+'';
-}
-function epiLancarPara(nome){
+function epiBuscaAcoes(){  const div=document.getElementById("epiBuscaAcoes");if(!div)return;  const nome=document.getElementById("epiBuscaNome").value.trim();const f=FUNC.find(function(y){return y.nome===nome;});const d=f?null:(DESL||[]).find(function(y){return y.nome===nome;});  if(!f&&!d){div.innerHTML=EPI.some(function(x){return x.func===nome;})?'👤 <b>'+nome+'</b>':"";return;}  const base=f||d;const p=f?epiPendentes(nome):[];  div.innerHTML='👤 <b>'+base.nome+'</b> — '+base.area+' • '+base.cargo+(d?' • <span class="tag rosa">Desligado</span> em '+d.data+' ('+d.tipo+')':'')+(p.length?' • ⏳ '+p.length+' EPI(s) obrigatório(s) aguardando entrega':''); } function epiLancarPara(nome){
  const inp=document.getElementById("epiFunc");if(inp)inp.value=nome;const cc=document.getElementById("epiFormCampos");if(cc)cc.style.display="";epiSugestoes();
  const p=document.getElementById("epiEntrega");if(p)p.scrollIntoView({behavior:"smooth",block:"center"});
 }
@@ -3335,10 +3335,10 @@ document.getElementById("tempoBanner").textContent="🏅 "+tempoLista[0].nome+" 
 // EPI - filtrado por perfil
 let epiLista=EPI;
 if(perfil==="funcionario")epiLista=EPI.filter(e=>e.func===EU());
-if(perfil==="gestor")epiLista=EPI.filter(e=>e.area===SETOR_GESTOR());
+if(perfil==="gestor")epiLista=EPI.filter(e=>e.area===SETOR_GESTOR()); const epiSit=(document.getElementById("epiFiltroSituacao")||{}).value||""; if(epiSit==="ativos")epiLista=epiLista.filter(e=>!(DESL||[]).some(function(d){return d.nome===e.func;})); if(epiSit==="inativos")epiLista=epiLista.filter(e=>(DESL||[]).some(function(d){return d.nome===e.func;}));
 document.getElementById("epiSub").textContent=perfil==="funcionario"?"Sua ficha de EPI — só você vê os seus EPIs.":perfil==="gestor"?"EPIs da sua equipe (Operações).":"Fichas de EPI de todos os funcionários (demo). RH, Admin e Direção veem tudo.";
-document.getElementById("tabEpi").innerHTML=epiLista.map(e=>`<tr><td>${e.func}</td><td>${e.epi}</td><td>${e.ca}</td><td>${e.tam}</td><td>${e.entrega}</td><td>${e.troca}</td><td>${epiCarimbo(epiFacialDe(e))}</td></tr>`).join("");
-const dlEpi=document.getElementById("epiFuncLista");if(dlEpi)dlEpi.innerHTML=FUNC.map(function(f){return '<option value="'+f.nome+'">';}).join("");
+document.getElementById("tabEpi").innerHTML=epiLista.map(e=>`<tr><td>${e.func}${(DESL||[]).some(function(d){return d.nome===e.func;})?' <span class="tag rosa">Inativo</span>':''}</td><td>${e.epi}</td><td>${e.ca}</td><td>${e.tam}</td><td>${e.entrega}</td><td>${e.troca}</td><td>${epiCarimbo(epiFacialDe(e))}</td></tr>`).join("");
+const dlEpi=document.getElementById("epiFuncLista");if(dlEpi)dlEpi.innerHTML=FUNC.concat(DESL||[]).map(function(f){return '<option value="'+f.nome+'">';}).join("");
 if(document.getElementById("epiCatalogoLista"))epiSugestoes();
 document.getElementById("epiAlerta").innerHTML=epiAlertasHtml();
 // ASO — filtrado por perfil, com filtros de tipo/status/área
