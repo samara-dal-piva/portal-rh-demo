@@ -681,7 +681,7 @@ canvas{max-width:100%!important}
 </div>
 <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="acao" onclick="cvVerTodos()">📋 Ver todos os currículos</button><span id="cvTotalTxt" style="font-size:13px;color:#8a7364"></span></div></div>
 <div id="cvDetalhe"></div>
-<table><thead><tr><th>Candidato</th><th>Cargo / Área</th><th>Resumo do currículo</th><th>Vaga vinculada</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabCV"></tbody></table>
+<div id="tabCV"></div>
 <p style="margin-top:12px">💡 Dica: um currículo do banco pode ser vinculado a uma vaga aberta em <b>Abertura de Vagas</b> — o candidato entra no processo de Recrutamento e Seleção.</p>
 </div>
 <div class="painel"><h3>➕ Cadastrar Currículo (Demo)</h3>
@@ -2505,7 +2505,7 @@ if(busca)lista=lista.filter(c=>(c.nome+" "+c.cargo+" "+c.habilidades+" "+c.area+
 if(area)lista=lista.filter(c=>c.area===area);
 if(status)lista=lista.filter(c=>status==="Banco de talentos"?(c.status==="Banco de talentos"||c.status==="Reprovado"):c.status===status);
 const tt=document.getElementById("cvTotalTxt");if(tt)tt.textContent="— mostrando "+lista.length+" de "+CURRICULOS.length+" currículos";
-el.innerHTML=lista.length?lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}">${c.status}</span>${c.status==="Reprovado"?`<br><small>🗂️ no banco de talentos — reprovado antes: ${c.motivoReprov||"sem motivo registrado"}</small>`:""}</td><td><button class="acao" style="padding:8px 14px;font-size:13px" onclick="verCV(${idx})">Ver</button> <button class="acao" style="padding:8px 14px;font-size:13px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></td></tr>`;}).join(""):`<tr><td colspan="6">Nenhum currículo encontrado com esses filtros (demo).</td></tr>`;
+el.innerHTML=lista.length?tabJusta(["Candidato","Cargo / Área","Resumo do currículo","Vaga vinculada","Status","Ações"],lista.map((c,i)=>{const idx=CURRICULOS.indexOf(c);return `<tr>${celFoto(c.nome)}<td>${c.cargo}<br><small>${c.area}</small></td><td><small>🎓 ${c.escolaridade}<br>💼 ${(c.experiencia||"").length>110?(c.experiencia||"").slice(0,110).trim()+"…":(c.experiencia||"")}<br>🛠️ ${c.habilidades}</small></td><td>${c.vaga}</td><td><span class="tag ${statusTag(c.status)}" style="white-space:nowrap">${c.status}</span>${c.status==="Reprovado"?`<br><small>🗂️ no banco de talentos — reprovado antes: ${c.motivoReprov||"sem motivo registrado"}</small>`:""}</td><td><div style="display:flex;gap:6px;flex-wrap:nowrap"><button class="acao" style="padding:6px 10px;font-size:12.5px" onclick="verCV(${idx})">Ver</button><button class="acao" style="padding:6px 10px;font-size:12.5px" onclick="cvBaixarCurriculo(${idx})">⬇️ CV</button></div></td></tr>`;}).join(""),["17%","14%","31%","13%","14%","11%"]):`<p style="margin-top:10px">Nenhum currículo encontrado com esses filtros (demo).</p>`;
 cvAutoSync();renderGestaoCandidatos();renderFunilCandidatos();renderGestorPanel();renderAdmissoes();renderSeguroConta();renderTreinGestao();renderHorasIndicador();
 }
 function cvEtapas(c){
