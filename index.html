@@ -4268,7 +4268,7 @@ if(teste==="funcionario"){PA_LOGADO=true;paAplicarNovo();}
 }
 if(ir){try{mostrar(ir);}catch(e){}}
 if(adm!==null&&adm!==""){try{mostrar("curriculos");cvAbrirAdmissao(+adm);}catch(e){}}
-const vai=q.get("vai");if(vai){[500,1100,1800].forEach(function(t){setTimeout(function(){const e=document.getElementById(vai);if(e)e.scrollIntoView({block:"start"});},t);});}
+const vai=q.get("vai");if(vai){[500,1100,1800].forEach(function(t){setTimeout(function(){const e=document.getElementById(vai);if(!e)return;const mapaSS={ssAso:"aso",ssLaudos:"laudos",ssEpi:"epi",ssCipa:"cipa",ssBrigada:"brigada",ssCat:"cat"};for(const idp in mapaSS){if(e.closest("#"+idp)){try{ssAba(mapaSS[idp]);}catch(_){}break;}}const e2=document.getElementById(vai);if(e2)e2.scrollIntoView({block:"start"});},t);});}
 })();
 </script>
 </body>
