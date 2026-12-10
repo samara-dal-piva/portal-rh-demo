@@ -675,7 +675,7 @@ canvas{max-width:100%!important}
 
 <!-- CADASTRO DE CURRÍCULOS -->
 <section id="curriculos">
-<h2>📋 Gestão de Currículos e Vagas</h2><p class="sub" id="cvSub"></p>
+<h2>📋 Gestão de Currículos e Vagas</h2><p class="sub" id="cvSub"></p><div id="cvAbas" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:2px 0 16px"></div>
 <div id="vagasBloco">
 <div id="vagasTotais" style="background:#fbf3e8;border:1px solid #ead9c2;border-radius:12px;padding:10px 12px;margin:10px 0"></div>
 <table><thead><tr><th>Vaga</th><th>Área</th><th>Qtd.</th><th>Faixa salarial</th><th>Justificativa</th><th>Aberta em</th><th>Dias em aberto</th><th>Fechou em</th><th>Status</th></tr></thead><tbody id="tabVagas"></tbody></table>
@@ -2162,6 +2162,7 @@ const sec=document.getElementById("curriculos");
 sec.querySelectorAll(":scope > *").forEach(function(ch){ch.style.display="";});
 const el=document.getElementById("cvAdmissao");if(el)el.innerHTML="";
 renderCV();
+cvAplicarAba();
 }
 const CV_SINDICATOS=["Sindicato dos Trabalhadores nas Indústrias","Sindicato dos Empregados no Comércio","Sindicato dos Trabalhadores em Transportes Rodoviários","Sindicato dos Empregados em Empresas de Serviços","Outro sindicato"];
 function cvSindicatoSugestao(area){if(!area)return CV_SINDICATOS[0];if(area.indexOf("Comercial")>=0)return CV_SINDICATOS[1];if(area.indexOf("Logística")>=0)return CV_SINDICATOS[2];if(area.indexOf("Administrativo")>=0||area.indexOf("Financeiro")>=0)return CV_SINDICATOS[3];return CV_SINDICATOS[0];}
@@ -3069,6 +3070,11 @@ function irDocumentos(btn){mostrar("assinaturas",btn);}
 function trocarPerfil(){perfil=document.getElementById("perfil").value;render();}
 function statusTag(s){return s==="Entrevista"||s==="Entrevista agendada"||s==="Aprovado"?"verde":s==="Novo"||s==="Em análise"||s==="Com o gestor"?"amarelo":s==="Reprovado"?"rosa":"roxo";}
 function cvVerTodos(){const b=document.getElementById("cvBusca");if(b)b.value="";const a=document.getElementById("cvFiltroArea");if(a)a.value="";const s=document.getElementById("cvFiltroStatus");if(s)s.value="";renderCV();const t=document.getElementById("tabCV");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}
+let CV_ABA="vagas";
+const CV_GRUPOS={vagas:["vagasBloco"],gestao:["cvGestao","cvFunil","cvGestorPanel"],banco:["cvConteudo"],admissoes:["cvAdmissoes","cvAdmissao"]};
+function cvAba(k){CV_ABA=k;cvAplicarAba();}
+function cvAplicarAba(){const ab=document.getElementById("cvAbas");if(ab){if(perfil==="funcionario"){ab.style.display="none";}else{ab.style.display="grid";const abertas=(typeof VAGAS!=="undefined"?VAGAS.filter(function(v){return !v.fechou;}).length:0);const defs=[["vagas","💼","Vagas",abertas+" em aberto"],["gestao","📋","Gestão de Candidatos","Funil e aprovações"],["banco","🔎","Banco de Currículos",(typeof CURRICULOS!=="undefined"?CURRICULOS.length:0)+" currículos"],["admissoes","📝","Admissões","Em andamento"]];ab.innerHTML=abaCardsHtml(defs,CV_ABA,"cvAba");}}
+Object.keys(CV_GRUPOS).forEach(function(g){const on=g===CV_ABA;CV_GRUPOS[g].forEach(function(id){const el=document.getElementById(id);if(el)el.style.display=on?"":"none";});});}
 function renderCV(){
 const el=document.getElementById("tabCV");if(!el)return;
 let lista=CURRICULOS;
@@ -3642,11 +3648,11 @@ const discPorEtapa={"Entrevista final":"Dominância + Influência","Entrevista":
 document.getElementById("tabAdm").innerHTML=CURRICULOS.slice(0,3).map(c=>`<tr><td>${c.nome}</td><td>${c.cargo}</td><td><span class="tag ${c.status.includes("final")?"verde":c.status.includes("Entrevista")?"amarelo":"roxo"}">${c.status}</span></td><td>${discPorEtapa[c.status]||"—"}</td></tr>`).join("");
 // vagas
 document.getElementById("tabVagas").innerHTML=(ehGestor?VAGAS.filter(v=>v.area===SETOR_GESTOR()):VAGAS).map(v=>`<tr><td>${v.vaga}</td><td>${v.area}</td><td>${v.qtd}</td><td>${v.sal}</td><td>${v.just}</td><td>${v.aberta||"—"}</td><td>${vagaDiasAbertos(v)}</td><td>${v.fechou||"—"}</td><td><span class="tag ${vagaTagStatus(v.status)}">${v.status}</span></td></tr>`).join("");
-const vt174=document.getElementById("vagasTotais");if(vt174)vt174.innerHTML=vagasTotaisHtml();
+const vt174=document.getElementById("vagasTotais");if(vt174)vt174.innerHTML=vagasTotaisHtml();cvAplicarAba();
 // cadastro de currículos — banco de talentos, só RH/Admin veem tudo
 const podeCV=perfil==="admin"||perfil==="rh"||perfil==="gestor"||perfil==="direcao";
 document.getElementById("cvSub").textContent=perfil==="funcionario"?"🔒 O banco de currículos é sigiloso. Só RH, Admin, Direção e gestores veem estes dados.":perfil==="gestor"?"Currículos da sua área (Operações) e banco de talentos — RH, Admin e Direção veem todos.":"Banco de talentos e candidatos (demo). Os currículos podem ser vinculados a uma vaga aberta.";
-document.getElementById("cvConteudo").style.display=podeCV?"block":"none";
+document.getElementById("cvConteudo").style.display=(podeCV&&CV_ABA==="banco")?"block":"none";
 if(!podeCV){document.getElementById("cvSub").textContent+=" Troque o perfil no topo para RH, Admin ou Gestor para ver o banco (demo).";}
 renderCV();
 // aniversariantes
