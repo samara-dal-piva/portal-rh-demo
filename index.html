@@ -721,6 +721,7 @@ canvas{max-width:100%!important}
 <section id="folha">
 <h2>💰 Holerite</h2><p class="sub" id="folhaSub"></p>
 <div id="folhaAnexos"></div>
+<div id="folhaResumo"></div>
 <div id="folhaConteudo"></div>
 </section>
 
@@ -2919,6 +2920,22 @@ c.innerHTML="<div class=\"painel\"><h3>🔎 Consultar por Funcionário</h3><div 
 +"</div><div id=\"folhaBuscaResult\"></div></div>"
 +"<p style=\"margin-top:12px\">Lançamentos e conexão com a contabilidade: na versão real, a folha é classificada e liberada aqui, por perfil.</p>";
 folhaBuscaRender();}
+let RESUMO_ANO=2026;
+function folhaResumoSetAno(a){RESUMO_ANO=parseInt(a,10)||2026;folhaResumoHtml();}
+function pjTotalMes(){return (EMP().contratos||[]).reduce(function(a,c){const v=parseFloat(String(c.valor||"").replace(/[^\d,]/g,"").replace(",","."));return a+(isNaN(v)?0:v);},0);}
+function folhaResumoHtml(){const box=document.getElementById("folhaResumo");if(!box)return;if(!verSalario()){box.innerHTML="";return;}
+const E=EMP();const f=ANO_FATOR[RESUMO_ANO]||1;const R=function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR");};
+const meses=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const pj=pjTotalMes()*f;const tot=[0,0,0,0,0,0,0,0,0,0];
+const linhas=meses.map(function(nome,i){const base=(E.folhaMes[i]||0)*1000*f;
+const v=[base*.055,base*.09,base*.08,base*.03,base*.02,base*.051,base*.008,base*.005,base,pj];
+v.forEach(function(x,j){tot[j]+=x;});const tg=base+pj;
+return "<tr><td><b>"+nome+"</b></td>"+v.map(function(x){return "<td>"+R(x)+"</td>";}).join("")+"<td><b>"+R(tg)+"</b></td></tr>";}).join("");
+const totalGeral=tot[8]+tot[9];
+const rodape="<tr style=\"background:#fbf3e8\"><td><b>Total do ano</b></td>"+tot.map(function(x){return "<td><b>"+R(x)+"</b></td>";}).join("")+"<td><b>"+R(totalGeral)+"</b></td></tr>";
+box.innerHTML="<div class=\"painel\"><h3>📊 Resumo da Folha — Mês a Mês</h3><p class=\"sub\" style=\"margin:2px 0 10px\">Imposto, INSS, FGTS, descontos, prêmios, horas extras, faltas e atestados do mês — visível na hora, sem precisar baixar. Os contratos PJ entram somados à parte e o total geral fecha a linha.</p>"
++"<div style=\"margin-bottom:10px\"><b>Ano:</b> <select onchange=\"folhaResumoSetAno(this.value)\" style=\"height:36px;width:110px;padding:4px 8px;border:1.5px solid #e5cfa8;border-radius:10px;background:#fff;font-family:inherit;font-size:13px;margin:0;box-sizing:border-box\"><option value=\"2026\""+(RESUMO_ANO===2026?" selected":"")+">2026</option><option value=\"2025\""+(RESUMO_ANO===2025?" selected":"")+">2025</option><option value=\"2024\""+(RESUMO_ANO===2024?" selected":"")+">2024</option></select></div>"
++"<div style=\"overflow-x:auto\"><table style=\"font-size:12.5px;white-space:nowrap\"><thead><tr><th>Mês</th><th>Imposto</th><th>INSS</th><th>FGTS</th><th>Descontos</th><th>Prêmios</th><th>Horas Extras</th><th>Faltas</th><th>Atestado</th><th>Folha CLT</th><th>PJ</th><th>Total</th></tr></thead><tbody>"+linhas+rodape+"</tbody></table></div></div>";}
 let DESL=EMPRESAS.sol.desl;
 let SOLIC_RH=EMPRESAS.sol.solicRh;
 let VAGAS=EMPRESAS.sol.vagas;
@@ -3536,7 +3553,7 @@ document.getElementById("tabFunc").innerHTML=lista.map(f=>`<tr><td><a href="#" o
 // folha
 document.getElementById("folhaSub").textContent=verSalario()?"Visível só para Admin, RH e Direção.":"🔒 A folha é sigilosa. Só Admin, RH e Direção veem estes dados.";
 document.getElementById("folhaConteudo").innerHTML=verSalario()?`<table><thead><tr><th>Funcionário</th><th>Holerite</th><th>Férias</th><th>IR</th></tr></thead><tbody>${lista.map(f=>`<tr><td>${f.nome}</td><td><a href="#" onclick="alert('Demo: holerite de ${f.nome} (fictício).');return false">Baixar holerite</a></td><td>30 dias • saldo 12 dias</td><td>Declaração 2026</td></tr>`).join("")}</tbody></table><p style="margin-top:12px">Lançamentos e conexão com a contabilidade: na versão real, a folha é classificada e liberada aqui, por perfil.</p>`:(perfil==="funcionario"?`<div class="painel"><h3>Seus Documentos</h3><ul><li>Holerite de novembro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a></li><li>Férias: ${EMP().eu.ferias}</li><li>Declaração de IR 2026</li><li>Suas horas extras: ${EMP().eu.he} • saldo: ${EMP().eu.saldo}</li><li>Suas horas falta: ${EMP().eu.falta} em novembro/2026 (justificadas)</li><li>Seus holerites: novembro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a> • outubro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a> • setembro/2026 — <a href="#" onclick="alert('Demo');return false">baixar</a></li><li>Sua declaração de Imposto de Renda 2026 — <a href="#" onclick="alert('Demo');return false">baixar</a></li><li>Seus benefícios: ${EMP().eu.beneficios}</li></ul></div>`:`<div class="painel"><h3>Indicadores (Sem Detalhe por Pessoa)</h3><ul><li>Folha total: 🔒 sigilosa</li><li>Absenteísmo da sua equipe: 3,1%</li><li>Rotatividade da sua equipe: 1,2%</li><li>Contratos assinados: 3</li></ul></div>`);
-folhaAnexosHtml();folhaBuscaInit();
+folhaAnexosHtml();folhaResumoHtml();folhaBuscaInit();
 // desligamentos
 document.getElementById("tabDesl").innerHTML=(ehGestor?DESL.filter(d=>d.area===SETOR_GESTOR()):ehFunc?DESL.filter(d=>d.nome===EU()):DESL).map(d=>`<tr><td>${d.nome}</td><td>${d.area}</td><td>${d.tipo}</td><td>${d.data}</td><td><span class="tag ${d.status==="Concluído"?"verde":d.status==="Em andamento"?"amarelo":"rosa"}">${d.status}</span></td></tr>`).join("");
 // entrevista de desligamento - só RH/Admin
