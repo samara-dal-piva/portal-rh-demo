@@ -2707,18 +2707,49 @@ function ssDdsAdd(){const dv=document.getElementById("ssDdsData").value;const te
 function ssDdsAnexar(i,inp){if(!inp.files||!inp.files[0])return;SS_DDS[empresa][i].arquivo=inp.files[0].name;renderSS();}
 function ssDdsBaixar(i){const d=(SS_DDS[empresa]||[])[i];if(!d||!d.arquivo)return;baixarPdf(d.arquivo,"DDS — "+d.tema,["Data: "+d.data,"Tema: "+d.tema,"Ministrado por: "+d.ministrante,"Setor: "+d.setor,"Participantes ("+ssDdsCount(d)+"): "+(Array.isArray(d.participantes)?d.participantes.join(", "):"—"),"Duração: "+d.duracao+" min","Lista de presença: "+d.arquivo]);}
 function ssOsContagem(){const E=EMP();const ok=(E.assinOk||[]).filter(function(x){return x.doc==="Ordem de Serviço";}).length;const pend=(E.assinPend||[]).filter(function(x){return x.doc==="Ordem de Serviço";}).length;return ok+" assinadas • "+pend+" pendentes";}
+let SS_OS_BUSCA="";
 function ssOsHtml(){
   const ed=ssPodeEditar();const E=EMP();const ok=(E.assinOk||[]).filter(function(x){return x.doc==="Ordem de Serviço";});const pend=(E.assinPend||[]).filter(function(x){return x.doc==="Ordem de Serviço";});
   const m=DOC_MODELOS["Ordem de Serviço"]||{};
-  let h='<div class="card"><h3>📝 Ordens de Serviço</h3><p class="sub">Aqui fica só o <b>modelo padrão</b> da Ordem de Serviço e o acompanhamento das assinaturas. A OS de cada pessoa é gerada na admissão dela (Gestão de Currículos e Vagas), junto com os contratos, e vai pra ela assinar digital no portal dela.</p>';
+  let h='<div class="card"><h3>📝 Ordens de Serviço</h3><p class="sub">Aqui fica o <b>modelo padrão</b> da Ordem de Serviço e o acompanhamento das assinaturas. A OS de cada pessoa é gerada na admissão dela (Gestão de Currículos e Vagas), junto com os contratos, e vai pra ela assinar digital no portal dela.</p>';
   if(perfil==="funcionario"){const meu=(E.eu?E.eu.nome:"");const meuOk=ok.find(function(x){return x.quem===meu;});const meuPend=pend.find(function(x){return x.quem===meu;});
     h+='<div style="border:1px solid #eee0d2;border-radius:12px;padding:14px"><b>📝 Minha Ordem de Serviço</b><div style="margin-top:8px">'+(meuOk?'<span class="tag verde">✔ Assinada</span> <small style="color:#8a7364">assinada em '+meuOk.data+' • '+meuOk.meio+'</small>':meuPend?'<span class="tag amarelo">⏳ Aguardando a sua assinatura</span><br><small style="color:#8a7364">Ela está em <b>Meus Documentos</b>, junto com os outros documentos pra assinar.</small>':'<small style="color:#8a7364">Sua Ordem de Serviço ainda não foi enviada pelo RH.</small>')+'</div></div></div>';return h;}
   h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px">';
   h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">✔ Assinadas</small><br><b style="font-size:22px">'+ok.length+'</b></div>';
   h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:12px;padding:12px;text-align:center"><small style="color:#8a7364">⏳ Faltam Assinar</small><br><b style="font-size:22px">'+pend.length+'</b></div></div>';
-  if(pend.length)h+='<p style="color:#8a7364;margin:0 0 12px">Falta assinar: <b>'+pend.map(function(x){return x.quem;}).join(", ")+'</b> — a cobrança fica em Assinaturas e Documentos.</p>';
   h+='<div id="osModelo" style="border:1px dashed #d9c3ae;border-radius:12px;padding:12px"><b>📎 Modelo Padrão da Ordem de Serviço</b><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">'+(m.arquivo?'<span class="tag verde">📎 '+m.arquivo+' — versão '+m.v+'</span>':'<span class="tag rosa">nenhum arquivo anexado</span>')+'<small style="color:#8a7364">atualizado em '+(m.atualizado||"—")+'</small>'+(m.arquivo?'<button class="acao" onclick="ssOsBaixarModelo()">⬇️ Baixar</button>':'')+(ed?'<label class="acao" style="cursor:pointer;margin:0">📎 '+(m.arquivo?'Anexar novo modelo':'Anexar modelo')+'<input type="file" style="display:none" onchange="ssOsAnexarModelo(this)"></label>':'')+'</div><small style="color:#8a7364;display:block;margin-top:6px">Anexar um arquivo novo cria uma versão nova do modelo — é o mesmo modelo usado na admissão, no painel de modelos dos documentos.</small></div>';
+  h+='<h4 style="margin:16px 0 8px">🔎 Consultar Ordens de Serviço</h4><input placeholder="Pesquisar pessoa..." value="'+SS_OS_BUSCA.replace(/"/g,"&quot;")+'" oninput="ssOsBuscar(this.value)" style="width:100%;max-width:340px;height:40px;box-sizing:border-box;margin:0 0 10px"><div id="ssOsLista">'+ssOsListaHtml()+'</div>';
+  if(ed){h+='<div id="osForm" style="border:1px dashed #d9c3ae;border-radius:12px;padding:12px;margin-top:16px"><b>➕ Registrar Ordem de Serviço (manual)</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:flex-end"><label style="display:flex;flex-direction:column;gap:4px">Funcionário <select id="ssOsFunc" style="height:44px;box-sizing:border-box;margin:0">'+ssOptsFunc("")+'</select></label><label style="display:flex;flex-direction:column;gap:4px">Data de emissão <input type="date" id="ssOsData" style="height:44px;box-sizing:border-box;margin:0"></label><label style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px">📎 Arquivo da OS assinada <input type="file" id="ssOsArq" style="height:44px;box-sizing:border-box;margin:0"></label><button class="acao" onclick="ssOsRegistrar()" style="height:44px;box-sizing:border-box;margin:0">✔ Registrar</button></div><small style="color:#8a7364;display:block;margin-top:6px">Pra lançar uma OS na mão quando precisar: ela entra como <b>assinada</b> e a pessoa sai da lista de pendentes.</small></div>';}
   h+='</div>';return h;
+}
+function ssOsListaHtml(){
+  const E=EMP();const q=SS_OS_BUSCA.trim().toLowerCase();
+  const ok=(E.assinOk||[]).filter(function(x){return x.doc==="Ordem de Serviço";}).map(function(x){return {quem:x.quem,ok:true,data:x.data,meio:x.meio,arquivo:x.arquivo};});
+  const pend=(E.assinPend||[]).filter(function(x){return x.doc==="Ordem de Serviço";}).map(function(x){return {quem:x.quem,ok:false,dias:x.dias};});
+  let lista=pend.concat(ok).filter(function(r){return !q||r.quem.toLowerCase().indexOf(q)>=0;});
+  lista.sort(function(a,b){if(a.ok!==b.ok)return a.ok?1:-1;return a.quem.localeCompare(b.quem);});
+  if(!lista.length)return '<p style="color:#8a7364">Nenhuma Ordem de Serviço encontrada.</p>';
+  return lista.map(function(r){const f=FUNC.find(function(x){return x.nome===r.quem;});
+    return '<div style="border:1px solid #eee0d2;border-radius:12px;padding:12px 14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>'+r.quem+'</b>'+(r.ok?'<span class="tag verde">✔ Assinada</span>':'<span class="tag amarelo">⏳ Aguardando assinatura</span>')+'</div><small style="color:#8a7364">'+(f?f.cargo+' • '+f.area+' • ':'')+(r.ok?('assinada em '+r.data+' • '+r.meio+(r.arquivo?' • 📎 '+r.arquivo:'')):('aguardando há '+r.dias+' dia(s)'))+'</small>'+(r.ok?'<div style="margin-top:8px"><button class="acao" onclick="ssOsBaixarAssinada(\''+r.quem.replace(/'/g,"\\'")+'\')">⬇️ Baixar a OS assinada</button></div>':'')+'</div>';}).join("");
+}
+function ssOsBuscar(v){SS_OS_BUSCA=v;const el=document.getElementById("ssOsLista");if(el)el.innerHTML=ssOsListaHtml();}
+function ssOsRegistrar(){
+  const nome=document.getElementById("ssOsFunc").value;const dv=document.getElementById("ssOsData").value;const arq=document.getElementById("ssOsArq");
+  const data=dv?dv.split("-").reverse().join("/"):"09/12/2026";const E=EMP();
+  const pi=(E.assinPend||[]).findIndex(function(x){return x.quem===nome&&x.doc==="Ordem de Serviço";});if(pi>=0)E.assinPend.splice(pi,1);
+  const arquivo=(arq&&arq.files&&arq.files[0])?arq.files[0].name:null;
+  const ex=(E.assinOk||[]).find(function(x){return x.quem===nome&&x.doc==="Ordem de Serviço";});
+  if(ex){ex.data=data;ex.meio="Registro manual do RH";if(arquivo)ex.arquivo=arquivo;}
+  else{E.assinOk=E.assinOk||[];const novo={quem:nome,doc:"Ordem de Serviço",data:data,meio:"Registro manual do RH"};if(arquivo)novo.arquivo=arquivo;E.assinOk.push(novo);}
+  renderSS();
+}
+function ssOsBaixarAssinada(quem){
+  const E=EMP();const x=(E.assinOk||[]).find(function(y){return y.quem===quem&&y.doc==="Ordem de Serviço";});if(!x)return;
+  const f=FUNC.find(function(y){return y.nome===quem;});const m=DOC_MODELOS["Ordem de Serviço"]||{texto:""};
+  let txt=m.texto||"";const empNome=(empresa==="sol"?"Sol & Cia":"Grupo Horizonte");
+  txt=txt.split("{{nome}}").join(quem).split("{{cargo}}").join(f?f.cargo:"—").split("{{setor}}").join(f?f.area:"—").split("{{empresa}}").join(empNome).split("{{inicio}}").join(f?f.adm:"—").split("{{matricula}}").join((f&&f.matricula)||"—");
+  const linhas=txt.split("\n").concat(["","Assinada em "+x.data+" • "+x.meio]);
+  baixarPdf(x.arquivo||("ordem-de-servico-"+quem.replace(/\s+/g,"-").toLowerCase()+".pdf"),"Ordem de Serviço — "+quem,linhas);
 }
 function ssOsAnexarModelo(inp){if(!inp.files||!inp.files[0])return;const m=DOC_MODELOS["Ordem de Serviço"]||(DOC_MODELOS["Ordem de Serviço"]={v:0,texto:""});m.arquivo=inp.files[0].name;m.v=(m.v||0)+1;m.atualizado="09/12/2026";renderSS();}
 function ssOsBaixarModelo(){const m=DOC_MODELOS["Ordem de Serviço"];if(!m)return;baixarPdf(m.arquivo||"ordem-de-servico-modelo.pdf","Ordem de Serviço — modelo padrão (versão "+m.v+")",(m.texto||"").split("\n"));}
