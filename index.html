@@ -2667,7 +2667,7 @@ function ssCatHtml(){
       h+='<div style="background:#fdf8f2;border:1px solid #eee0d2;border-radius:10px;padding:10px"><b style="font-size:13px">'+dt.nome+'</b><br>'+(d?'<span class="tag verde">✔ Anexado</span><br><small style="color:#8a7364">'+d.arquivo+' • '+d.data+'</small>':'<span class="tag amarelo">Pendente</span>');
       h+='<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">';
       if(d)h+='<button class="acao" onclick="ssCatBaixar('+i+',\''+dt.k+'\')">⬇️ Baixar</button>';
-      if(ed)h+='<label class="acao" style="cursor:pointer;margin:0">'+(d?'🔄 Trocar':'📎 Anexar')+'<input type="file" style="display:none" onchange="ssCatAnexar('+i+',\''+dt.k+'\',this)"></label>';
+      if(ed&&!d)h+='<label class="acao" style="cursor:pointer;margin:0">📎 Anexar<input type="file" style="display:none" onchange="ssCatAnexar('+i+',\''+dt.k+'\',this)"></label>';
       h+='</div></div>';});
     h+='</div></div>';});
   h+='</div>';return h;
