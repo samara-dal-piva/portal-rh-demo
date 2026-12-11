@@ -4363,7 +4363,7 @@ el.innerHTML=cab+bannerResultado("aprovado",FICHA.nome)+'<p style="margin-top:10
 }else if(FICHA.status==="reprovado"){
 el.innerHTML=cab+bannerResultado("reprovado",FICHA.nome);
 }else{
-el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p>'+codigoAprovacaoBox("fi")+(MODO_CANDIDATO?'<p>⏳ Aguarde: o RH vai analisar a sua ficha. Quando for aprovado, volte aqui com o seu CPF para ver o resultado — ou, se o RH já mandou o código de aprovação, digite o código acima.</p>':'<p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH</button>');
+el.innerHTML=cab+bannerResultado("aguardando",FICHA.nome)+'<p>Enquanto você não for aprovado, não precisa fazer mais nada — quando for aprovado, você volta aqui com o seu <b>CPF</b> e faz o cadastro completo no primeiro acesso.</p>'+codigoAprovacaoBox("fi")+(MODO_CANDIDATO?'<p>⏳ Aguarde: o RH vai analisar a sua ficha. Quando for aprovado, volte aqui com o seu CPF para ver o resultado — ou, se o RH já mandou o código de aprovação, digite o código acima.</p><p style="margin-top:10px"><button class="acao" onclick="fiAceiteIrParaPA()">✅ O RH aceitou minha ficha — ir para o Primeiro Acesso</button></p>':'<p><b>Depois de aguardar, o RH decide:</b></p><button class="acao" onclick="fiSimularAprovacao()">✅ Simular aprovação do RH</button><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8;margin-left:8px" onclick="fiSimularReprovacao()">🙏 Simular reprovação do RH</button>');
 }
 el.innerHTML+='<p style="margin-top:12px"><button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarAcompanhamento()">🔎 Consultar com outro CPF</button> <button class="acao" style="background:#fff;color:#8a6d5c;border:2px solid #d9c9b8" onclick="fiMostrarFormulario()">✏️ Corrigir / fazer uma nova ficha</button></p>';
 }
@@ -4407,6 +4407,13 @@ if(!FICHA)return;FICHA.status="aprovado";paSalvarFichaInteresse(FICHA);
 NOVO={nome:FICHA.nome,fone:FICHA.fone,email:FICHA.email,cpf:FICHA.cpf||"",status:"aprovado",empresa:empresa,foto:FICHA.foto||"",disc:FICHA.disc||null};
 fiMostrarStatus();atualizarFluxo();
 alert("o RH aprovou "+FICHA.nome+" para a vaga "+FICHA.vaga+". Agora ele faz o cadastro completo no primeiro acesso.");
+}
+function fiAceiteIrParaPA(){
+if(!FICHA)return;FICHA.status="aprovado";paSalvarFichaInteresse(FICHA);
+NOVO={nome:FICHA.nome,fone:FICHA.fone,email:FICHA.email,cpf:FICHA.cpf||"",status:"aprovado",empresa:empresa,foto:FICHA.foto||"",disc:FICHA.disc||null};
+try{paSalvar();}catch(e){}
+fiMostrarStatus();atualizarFluxo();
+mostrar("primeiroAcesso");paMostrarLogin();
 }
 function fiSimularReprovacao(){
 if(!FICHA)return;FICHA.status="reprovado";paSalvarFichaInteresse(FICHA);fiMostrarStatus();atualizarFluxo();
