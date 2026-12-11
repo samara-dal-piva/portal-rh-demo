@@ -267,7 +267,7 @@ canvas{max-width:100%!important}
 <div id="barraCandidato"><div><b>👋 Portal do Candidato</b><span> — 1 Ficha de interesse → 2 Status → 3 Login e senha → 4 Primeiro acesso → 5 Área do colaborador</span></div><button class="acao btn-voltar" onclick="sairModoCandidato()">Voltar ao Admin</button></div>
 <div class="layout">
 <aside>
-<div class="logo"><div class="icone-logo">👥</div><h1 id="logoNome">🌈 Sol &amp; Cia</h1><p>Gestão de Pessoas</p></div>
+<div class="logo"><div class="icone-logo">👥</div><h1 id="logoNome">🌈 Grupo A2X</h1><p>Gestão de Pessoas</p></div>
 <nav id="menu">
 <div class="menu-grupo">Início</div>
 <button class="ativo" onclick="mostrar('painel',this)">🏠 Início</button>
@@ -333,7 +333,7 @@ canvas{max-width:100%!important}
 </select>
 <label for="empresa" style="margin-top:10px">🏢 Empresa:</label>
 <select id="empresa" onchange="trocarEmpresa()">
-<option value="sol">Sol &amp; Cia</option>
+<option value="sol">Grupo A2X</option>
 <option value="horizonte">Grupo Horizonte</option>
 </select>
 <div style="margin-top:8px;font-size:13px">🔒 Uma empresa não vê os dados da outra — cada empresa só vê os seus dados.</div>
@@ -341,7 +341,7 @@ canvas{max-width:100%!important}
 </div>
 <main>
 <div class="pa-cta" id="paCta"><div style="font-size:34px">🌱</div><div style="flex:1;min-width:220px"><b>Primeiro acesso — Novo colaborador</b><p id="paCtaTxt">Acabou de ser contratado? Faça o cadastro do zero: dados, foto, DISC e envio para o RH — em 4 passos.</p></div><button id="paCtaBtn" onclick="abrirPrimeiroAcesso()">🌱 Começar meu cadastro</button></div>
-<span class="badge" id="badgeEmpresa">✨ Sol &amp; Cia • 87 Funcionários</span>
+<span class="badge" id="badgeEmpresa">✨ Grupo A2X • 87 Funcionários</span>
 <!-- PAINEL GERAL -->
 <section id="painel" class="ativa">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">🏠 Painel Geral</h2><span style="display:flex;align-items:center;gap:10px"><span style="font-size:12.5px;font-weight:600;color:#8a7364">Ano:</span><select id="indAnoSel" onchange="indSetAno(this.value)" style="height:38px;padding:4px 8px;border:1.5px solid #e5cfa8;border-radius:10px;background:#fff;font-family:inherit;font-size:13px;margin:0;box-sizing:border-box"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option></select><button class="acao" style="height:38px;box-sizing:border-box;margin:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center" onclick="ir('comparativo')">📈 Painel Comparativo</button></span></div>
@@ -1202,7 +1202,7 @@ canvas{max-width:100%!important}
 const SETORES=["Administrativo","RH","Financeiro","Operações/Produção","Comercial/Vendas","Marketing","Logística","Qualidade"];
 const EMPRESAS={
 sol:{
- nome:"Sol & Cia",emoji:"🌈",total:87,folha:412000,beneficios:52400,contrat:12,direcao:{nome:"Helena Prado",cargo:"Diretora Geral (CEO)"},deslTotal:4,
+ nome:"Grupo A2X",emoji:"🌈",total:87,folha:412000,beneficios:52400,contrat:12,direcao:{nome:"Helena Prado",cargo:"Diretora Geral (CEO)"},deslTotal:4,
  custos:[{setor:"Operações/Produção",pct:36,valor:148,cor:"#a98a7d"},{setor:"Comercial/Vendas",pct:23,valor:96,cor:"#8fa98a"},{setor:"Administrativo",pct:18,valor:74,cor:"#c99a86"},{setor:"Logística",pct:15,valor:61,cor:"#d9a679"},{setor:"RH",pct:8,valor:33,cor:"#e0a98f"}],
  horas:[{setor:"Operações/Produção",he:142,abs:3.1},{setor:"Comercial/Vendas",he:88,abs:2.4},{setor:"Logística",he:97,abs:4.2},{setor:"Administrativo",he:46,abs:1.8},{setor:"Financeiro",he:37,abs:1.2}],
  rot:[2.4,2.1,1.9,1.8],folhaMes:[372,378,385,381,390,394,398,402,405,409,412,415],sexo:[38,49],idadeRot:["18–24","25–34","35–44","45–54","55+"],idade:[14,31,24,13,5],escolRot:["Fundamental","Médio","Técnico","Superior","Pós-graduação"],escol:[12,41,14,16,4],funil:[120,64,28,9,5],clima:[72,19,9],
@@ -2191,7 +2191,7 @@ const m=DOC_MODELOS[doc];if(!m)return "";
 const r=c.cadastroRH||{};const f=FUNC.find(function(x){return x.nome===c.nome;});
 const dd=f?demoDadosColab(f):{};
 const filhosTxt=(dd.filhos&&dd.filhos.length)?dd.filhos.map(function(x){return x.nome+" ("+x.idade+" anos)";}).join(", "):"nenhum";
-const map={empresa:(empresa==="sol"?"Sol & Cia":"Grupo Horizonte"),nome:c.nome,cargo:c.cargo,setor:c.area,salario:(r.salario||(f?f.sal:"")||""),horario:(r.horario||(f?dd.horario:"")||""),inicio:(c.inicio||(f?f.adm:"")||""),matricula:(r.matricula||(f&&f.matricula)||""),sindicato:(r.sindicato||""),nascimento:(dd.nasc||""),naturalidade:(dd.cidadeNasc?dd.cidadeNasc+(dd.estadoNasc?"/"+dd.estadoNasc:""):""),nacionalidade:(dd.nacio||""),mae:(dd.mae||""),pai:(dd.pai||""),estado_civil:(dd.estCivil||""),sexo:(dd.sexo||""),endereco:(dd.endereco||""),telefone:(c.fone||dd.tel||""),email:(c.email||dd.email||""),cpf:(dd.cpf||""),rg:(dd.rg||""),titulo_eleitor:(dd.titulo||""),cnh:(dd.cnh||""),escolaridade:(c.escolaridade||dd.escol||""),filhos:(f?filhosTxt:""),cbo:(dd.cbo||""),numero_folha:(r.folha||""),adicionais:(r.adicionais||"nenhum"),banco:(r.banco||""),agencia:(r.agencia||""),conta:(r.conta||""),tipo_contrato:(r.tipoContrato||""),categoria_contrato:(r.categoriaContrato||""),categoria_esocial:(r.categoriaEsocial||""),local_contabil:(r.localContabil||""),experiencia:(r.expDias?(r.expDias+" dias"+(r.expProrrogacao?" + "+r.expProrrogacao+" dias de prorrogação":"")):""),primeiro_emprego:(f?(f.primeiroEmprego||""):""),pcd:(f?(f.pcd||""):""),modalidade:(r.modalidade||"CLT"),cnpj:(r.pjCnpj||""),servico:(r.pjServico||""),valor_contrato:(r.pjValor||""),renovacao:(r.pjRenovacao||"")};
+const map={empresa:(empresa==="sol"?"Grupo A2X":"Grupo Horizonte"),nome:c.nome,cargo:c.cargo,setor:c.area,salario:(r.salario||(f?f.sal:"")||""),horario:(r.horario||(f?dd.horario:"")||""),inicio:(c.inicio||(f?f.adm:"")||""),matricula:(r.matricula||(f&&f.matricula)||""),sindicato:(r.sindicato||""),nascimento:(dd.nasc||""),naturalidade:(dd.cidadeNasc?dd.cidadeNasc+(dd.estadoNasc?"/"+dd.estadoNasc:""):""),nacionalidade:(dd.nacio||""),mae:(dd.mae||""),pai:(dd.pai||""),estado_civil:(dd.estCivil||""),sexo:(dd.sexo||""),endereco:(dd.endereco||""),telefone:(c.fone||dd.tel||""),email:(c.email||dd.email||""),cpf:(dd.cpf||""),rg:(dd.rg||""),titulo_eleitor:(dd.titulo||""),cnh:(dd.cnh||""),escolaridade:(c.escolaridade||dd.escol||""),filhos:(f?filhosTxt:""),cbo:(dd.cbo||""),numero_folha:(r.folha||""),adicionais:(r.adicionais||"nenhum"),banco:(r.banco||""),agencia:(r.agencia||""),conta:(r.conta||""),tipo_contrato:(r.tipoContrato||""),categoria_contrato:(r.categoriaContrato||""),categoria_esocial:(r.categoriaEsocial||""),local_contabil:(r.localContabil||""),experiencia:(r.expDias?(r.expDias+" dias"+(r.expProrrogacao?" + "+r.expProrrogacao+" dias de prorrogação":"")):""),primeiro_emprego:(f?(f.primeiroEmprego||""):""),pcd:(f?(f.pcd||""):""),modalidade:(r.modalidade||"CLT"),cnpj:(r.pjCnpj||""),servico:(r.pjServico||""),valor_contrato:(r.pjValor||""),renovacao:(r.pjRenovacao||"")};
 return m.texto.replace(/\{\{(\w+)\}\}/g,function(_,k){return (map[k]!==undefined&&map[k]!=="")?map[k]:"—";});
 }
 function cvBaixarDocPreenchido(doc){
@@ -2780,7 +2780,7 @@ function ssOsRegistrar(){
 function ssOsBaixarAssinada(quem){
   const E=EMP();const x=(E.assinOk||[]).find(function(y){return y.quem===quem&&y.doc==="Ordem de Serviço";});if(!x)return;
   const f=FUNC.find(function(y){return y.nome===quem;});const m=DOC_MODELOS["Ordem de Serviço"]||{texto:""};
-  let txt=m.texto||"";const empNome=(empresa==="sol"?"Sol & Cia":"Grupo Horizonte");
+  let txt=m.texto||"";const empNome=(empresa==="sol"?"Grupo A2X":"Grupo Horizonte");
   txt=txt.split("{{nome}}").join(quem).split("{{cargo}}").join(f?f.cargo:"—").split("{{setor}}").join(f?f.area:"—").split("{{empresa}}").join(empNome).split("{{inicio}}").join(f?f.adm:"—").split("{{matricula}}").join((f&&f.matricula)||"—");
   const linhas=txt.split("\n").concat(["","Assinada em "+x.data+" • "+x.meio]);
   baixarPdf(x.arquivo||("ordem-de-servico-"+quem.replace(/\s+/g,"-").toLowerCase()+".pdf"),"Ordem de Serviço — "+quem,linhas);
