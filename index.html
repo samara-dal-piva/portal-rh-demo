@@ -4165,11 +4165,11 @@ mostrar("primeiroAcesso");paPreencherForm();paMostrarPasso(1);atualizarFluxo();
 // como fallback, quando ele entrou direto sem ter feito o DISC na ficha.
 function paAtualizarPassoDisc(){
 const tem=!!(NOVO&&NOVO.disc);
-const q=document.getElementById("paDiscPerguntas");if(q)q.style.display=tem?"none":"block";
-const r=document.getElementById("paDiscResultado");if(r)r.innerHTML=tem?paFichaDiscHtml(NOVO.disc):"";
-const bc=document.getElementById("paBtnDiscCont");if(bc)bc.style.display=tem?"":"none";
-const bv=document.querySelector('#paPasso3 button[onclick="paCalcularDisc()"]');if(bv)bv.style.display=tem?"none":"";
-const intro=document.getElementById("paDiscIntro");if(intro)intro.textContent=tem?"Aqui aparece o resultado do seu DISC, feito no final da ficha de interesse. Ele já vem junto com o seu cadastro — é só conferir.":"Você ainda não fez o DISC na ficha de interesse — responda o questionário abaixo para ver o seu resultado.";
+const q=document.getElementById("paDiscPerguntas");if(q){q.innerHTML="";q.style.display="none";}
+const r=document.getElementById("paDiscResultado");if(r)r.innerHTML=tem?paFichaDiscHtml(NOVO.disc):'<div style="background:#fbf3e8;border-radius:10px;padding:10px 12px">🎯 O resultado do seu DISC é feito na <b>ficha de interesse</b> e aparece aqui automaticamente, junto com o seu cadastro. Se você ainda não preencheu a ficha, volte e faça a ficha primeiro. 🙂</div>';
+const bc=document.getElementById("paBtnDiscCont");if(bc)bc.style.display="";
+const bv=document.querySelector('#paPasso3 button[onclick="paCalcularDisc()"]');if(bv)bv.style.display="none";
+const intro=document.getElementById("paDiscIntro");if(intro)intro.textContent=tem?"Aqui aparece o resultado do seu DISC, feito no final da ficha de interesse. Ele já vem junto com o seu cadastro — é só conferir.":"O DISC é feito na ficha de interesse — aqui a gente só puxa o resultado, sem responder de novo.";
 }
 // Depois do login e da senha, a caixa de CPF e o banner de resultado não
 // aparecem mais em nenhum passo do Primeiro Acesso — nem no Passo 2 (foto),
@@ -4243,9 +4243,8 @@ r.onload=function(){if(!NOVO)NOVO={status:"rascunho",empresa:empresa};NOVO.foto=
 r.readAsDataURL(f);
 }
 function paRenderDisc(){
-const el=document.getElementById("paDiscPerguntas");if(!el)return;
-el.innerHTML=DISC_PERGUNTAS.map((q,qi)=>'<div class="pa-q"><p class="pa-pergunta">'+(qi+1)+". "+q.t+"</p>"+q.o.map(op=>'<label class="pa-opcao"><input type="radio" name="paDiscQ'+qi+'" value="'+op[0]+'"> '+op[1]+"</label>").join("")+"</div>").join("");
-el.addEventListener("change",function(e){const l=e.target.closest("label");if(!l)return;const q=l.closest(".pa-q");if(!q)return;q.querySelectorAll(".pa-opcao").forEach(x=>x.classList.remove("sel"));l.classList.add("sel");});
+const el=document.getElementById("paDiscPerguntas");if(el){el.innerHTML="";el.style.display="none";}
+paAtualizarPassoDisc();
 }
 function paFichaDiscHtml(d){
 const p=DISC_PERFIS[d.letra];
