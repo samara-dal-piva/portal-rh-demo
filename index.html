@@ -178,6 +178,9 @@ body.modo-candidato .main{max-width:880px;margin:0 auto}
 body.modo-candidato:not(.pa-liberado) #primeiroAcesso{display:none!important}
 #primeiroAcesso.pa-so-login>h2,#primeiroAcesso.pa-so-login>.fluxo,#primeiroAcesso.pa-so-login>p.sub,#primeiroAcesso.pa-so-login #paProgressoPainel{display:none!important}
 body.modo-candidato #barraCandidato{display:flex}
+body.modo-pa aside,body.modo-pa .perfil,body.modo-pa #paCta,body.modo-pa .topo-direita{display:none!important}
+body.modo-pa .layout{display:block}
+body.modo-pa .main{max-width:880px;margin:0 auto}
 body.modo-candidato .topo-direita{display:none}
 .pa-cta{background:linear-gradient(135deg,#a98a7d,#c99a86,#d9a679);color:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 16px rgba(160,110,80,.35);margin:14px 0 4px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .pa-cta b{font-size:17px}
@@ -474,7 +477,7 @@ canvas{max-width:100%!important}
 <span data-passo="3">3 • Resultado do DISC</span>
 <span data-passo="4">4 • Revisão e envio</span>
 </div>
-<p style="font-size:13px;color:#666">🔒 Seus dados ficam só neste navegador e vão para o RH analisar. Você só entra no portal depois que o RH liberar o seu acesso.</p>
+<p style="font-size:13px;color:#666">🔒 Seus dados vão para o RH analisar. Você só entra no portal depois que o RH liberar o seu acesso.</p>
 </div>
 
 <!-- PASSO 1 — CADASTRO -->
@@ -3080,7 +3083,7 @@ const b=document.createElement("button");b.className="acao btn-voltar";b.textCon
 sec.insertBefore(b,sec.firstChild);
 }
 function voltarPagina(){const _cs=document.getElementById("curriculos");if(typeof CV_ADM_IDX!=="undefined"&&CV_ADM_IDX!==null&&_cs&&getComputedStyle(_cs).display!=="none"){cvFecharAdmissao();return;}const ant=HIST_PAG.pop();VOLTANDO=true;mostrar(ant||(perfil==="funcionario"?"meuPainel":perfil==="pj"?"meuPainelPJ":"painel"));VOLTANDO=false;}
-function mostrar(id,btn){const _epi152=(id==="epi");if(_epi152){id="aso";SS_ABA="epi";}const _vag165=(id==="vagas");if(_vag165)id="curriculos";if(id==="solic-rh")id="solicitacoes";if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
+function mostrar(id,btn){if(id!=="primeiroAcesso")document.body.classList.remove("modo-pa");const _epi152=(id==="epi");if(_epi152){id="aso";SS_ABA="epi";}const _vag165=(id==="vagas");if(_vag165)id="curriculos";if(id==="solic-rh")id="solicitacoes";if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&!(typeof AREA_LIBERADA!=="undefined"&&AREA_LIBERADA)){if(id==="painel")id=(NOVO&&NOVO.status==="liberado")?"meuPainel":"fichaInteresse";if(CANDIDATO_PERMITIDO.indexOf(id)<0){alert("🔒 No modo candidato você só vê o fluxo do candidato: ficha, status, login, primeiro acesso e área do colaborador.");return;}}if(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO&&id==="primeiroAcesso"&&!CANDIDATO_PA_LIBERADO&&!(typeof paLogado==="function"&&paLogado())){id="fichaInteresse";}
 if(perfil==="funcionario"&&id==="painel")id="meuPainel";if(perfil==="pj"&&id==="painel")id="meuPainelPJ";if(id==="meuPainel"&&perfil!=="funcionario"&&!(typeof MODO_CANDIDATO!=="undefined"&&MODO_CANDIDATO))id="painel";if(id==="meuPainelPJ"&&perfil!=="pj")id="painel";if(bloqueado(id)){alert("🔒 Acesso restrito para o seu perfil.");return;}
 document.querySelectorAll("section").forEach(s=>s.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));if(btn)btn.classList.add("ativo");window.scrollTo({top:0,behavior:"smooth"});if(typeof paLogado==="function"&&paLogado())paEsconderStatusAposLogin();const _cta=document.getElementById("paCta");if(_cta)_cta.style.display=(id==="fichaInteresse"||perfil==="funcionario"||perfil==="pj"||perfil==="rh"||(typeof paLogado==="function"&&paLogado()))?"none":"";if(_epi152){const _eb=document.getElementById("epiBloco");if(_eb)setTimeout(function(){_eb.scrollIntoView({behavior:"smooth",block:"start"});},60);}if(_vag165){const _vb=document.getElementById("vagasBloco");if(_vb)setTimeout(function(){_vb.scrollIntoView({behavior:"smooth",block:"start"});},60);}try{voltarHook(id);}catch(e){}}
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ");}
@@ -3986,6 +3989,7 @@ function paSalvar(){try{if(typeof TAM_EPI!=="undefined"&&NOVO&&NOVO.nome&&(NOVO.
 function paLimparStorage(){try{localStorage.removeItem(PA_CHAVE);}catch(e){}}
 function paCarregar(){try{const s=localStorage.getItem(PA_CHAVE);if(!s)return;const d=JSON.parse(s);if(d&&d.nome){NOVO=d;/* Não entra sozinho ao voltar depois: a sessão caiu, então ele entra com o login e a senha que criou (tela de login). */}}catch(e){NOVO=null;}}
 function abrirPrimeiroAcesso(btn){
+if(perfil==="funcionario"&&!document.body.classList.contains("modo-candidato")){document.body.classList.add("modo-pa");const _sa=document.getElementById("saudacao");if(_sa)_sa.textContent="🌱 Primeiro Acesso";const _sub=document.querySelector(".topbar .sub");if(_sub)_sub.textContent="Envie seus dados e documentos — o RH recebe, confere e libera o seu acesso ao portal.";}
 if(paLogado()){mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);return;}
 if(NOVO&&NOVO.status==="aguardando"){mostrar("primeiroAcesso",btn||null);paMostrarAguardando();return;}
 if(NOVO&&NOVO.status==="liberado"){liberarPAcandidato();mostrar("primeiroAcesso",btn||null);paMostrarLogin();return;}
