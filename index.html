@@ -4024,7 +4024,18 @@ const DISC_PERGUNTAS=[
 function paSalvar(){try{if(typeof TAM_EPI!=="undefined"&&NOVO&&NOVO.nome&&(NOVO.calcado||NOVO.camiseta))TAM_EPI[NOVO.nome]={calcado:NOVO.calcado||"",camiseta:NOVO.camiseta||""};localStorage.setItem(PA_CHAVE,JSON.stringify(NOVO));}catch(e){try{const c=Object.assign({},NOVO);c.foto="";localStorage.setItem(PA_CHAVE,JSON.stringify(c));}catch(e2){}}}
 function paLimparStorage(){try{localStorage.removeItem(PA_CHAVE);}catch(e){}}
 function paCarregar(){try{const s=localStorage.getItem(PA_CHAVE);if(!s)return;const d=JSON.parse(s);if(d&&d.nome){NOVO=d;/* Não entra sozinho ao voltar depois: a sessão caiu, então ele entra com o login e a senha que criou (tela de login). */}}catch(e){NOVO=null;}}
+function paSemearDemoSePreciso(){
+if(perfil!=="funcionario")return;
+if(document.body.classList.contains("modo-candidato"))return;
+if(NOVO||FICHA)return;
+const disc={letra:"S",predominante:"S — Estabilidade",tracos:DISC_PERFIS.S.tracos,comunica:DISC_PERFIS.S.comunica,trabalhaMelhor:DISC_PERFIS.S.trabalhaMelhor,atencao:DISC_PERFIS.S.atencao,pontos:{D:1,I:2,S:5,C:2}};
+FICHA={nome:"Maria Teste",cpf:"11144477735",fone:"(49) 99999-0000",email:"maria.teste@exemplo.com",cargo:"Auxiliar de Produção",vaga:"Auxiliar de Produção",escolaridade:"Ensino Médio completo",experiencia:"2 anos em produção",habilidades:"Trabalho em equipe e atenção a detalhes",salario:"2800",disc:disc,foto:"https://i.pravatar.cc/150?img=47",status:"aprovado",enviadoEm:"04/12/2026"};
+try{paSalvarFichaInteresse(FICHA);}catch(e){}
+NOVO={nome:"Maria Teste",cpf:"11144477735",fone:FICHA.fone,email:FICHA.email,cargo:"Auxiliar de Produção",setor:"Operações/Produção",empresa:"sol",status:"aprovado",loginCriado:false,disc:disc,foto:FICHA.foto,nasc:"1995-06-15",endereco:"Rua das Flores, 123 — Centro, São Miguel do Oeste/SC",transporte:"Não",pcd:"Não",pcdTipo:"",primeiroEmprego:"Não",mae:"Maria da Silva",localNasc:"São Miguel do Oeste/SC",esco:"Ensino médio completo",escolaridade:"Ensino médio completo",nacionalidade:"Brasileira",emergNome:"João Teste",emergFone:"(49) 98888-0000",calcado:"38",camiseta:"M"};
+try{paSalvar();}catch(e){}
+}
 function abrirPrimeiroAcesso(btn){
+paSemearDemoSePreciso();
 if(perfil==="funcionario"&&!document.body.classList.contains("modo-candidato")){document.body.classList.add("modo-pa");const _sa=document.getElementById("saudacao");if(_sa)_sa.textContent="🌱 Primeiro Acesso";const _sub=document.querySelector(".topbar .sub");if(_sub)_sub.textContent="Envie seus dados e documentos — o RH recebe, confere e libera o seu acesso ao portal.";}
 if(paLogado()){mostrar("primeiroAcesso",btn||null);paPreencherForm();paMostrarPasso(1);return;}
 if(NOVO&&NOVO.status==="aguardando"){mostrar("primeiroAcesso",btn||null);paMostrarAguardando();return;}
