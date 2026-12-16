@@ -286,7 +286,6 @@ canvas{max-width:100%!important}
 <button onclick="mostrar('solicitacoes',this)">📋 Minhas Solicitações</button>
 <div class="menu-grupo">Gestão</div>
 <button onclick="mostrar('organograma',this)">🌳 Gestão de Organograma</button>
-<button onclick="mostrar('relatorios',this)">📑 Relatórios</button>
 <button onclick="mostrar('treinamentos',this)">🎓 Meus Treinamentos</button>
 <button onclick="mostrar('feedback',this)">✅ Avaliações</button>
 <div class="menu-grupo">RH</div>
@@ -294,6 +293,7 @@ canvas{max-width:100%!important}
 <button onclick="mostrar('curriculos',this)">📋 Gestão de Currículos e Vagas</button>
 <button onclick="mostrar('disc',this)">🎯 DISC</button>
 <button onclick="mostrar('desenvolvimento',this)">🚀 Desenvolvimento</button>
+<button onclick="mostrar('relatorios',this)">📑 Gestão de Relatórios</button>
 <button onclick="mostrar('controle-acesso',this)">🔐 Controle de Acesso</button>
 <button onclick="mostrar('configuracoes',this)">⚙️ Configurações</button>
 <div class="menu-grupo">Módulos</div>
@@ -3500,7 +3500,7 @@ const btnDocs=[...document.querySelectorAll("nav button")].find(b=>(b.getAttribu
 const ehRH=perfil==="rh";
 const grupoPortal=[...document.querySelectorAll("nav .menu-grupo")].find(g=>g.textContent.trim()==="Meu Portal"||g.textContent.trim()==="Gestão de Pessoas");
 if(grupoPortal)grupoPortal.textContent=ehRH?"Gestão de Pessoas":"Meu Portal";
-const rotulosRH={"ponto":"⏰ Ponto","folha":"💰 Gestão Folhas de Pagamento","beneficios":"💙 Gestão de Benefícios","solicitacoes":"📋 Gestão de Solicitações","treinamentos":"🎓 Treinamentos","atestados":"🩺 Gestão de Atestados"};
+const rotulosRH={"ponto":"⏰ Ponto","folha":"💰 Gestão Folhas de Pagamento","beneficios":"💙 Gestão de Benefícios","solicitacoes":"📋 Gestão de Solicitações","treinamentos":"🎓 Gestão de Treinamentos","atestados":"🩺 Gestão de Atestados"};
 const rotulosPadrao={"ponto":"⏰ Meu Ponto","folha":"💰 Holerite","beneficios":"💙 Meus Benefícios","solicitacoes":"📋 Minhas Solicitações","treinamentos":"🎓 Meus Treinamentos","atestados":"🩺 Atestados"};
 document.querySelectorAll("nav button").forEach(b=>{const mm=(b.getAttribute("onclick")||"").match(/mostrar\('([^']+)'/);if(!mm)return;const alvo=mm[1];if(rotulosRH[alvo])b.textContent=ehRH?rotulosRH[alvo]:rotulosPadrao[alvo];});
 if(btnPerfil)btnPerfil.textContent=ehFunc?"👤 Meu Perfil / Meus Documentos":ehRH?"👥 Colaboradores":"👤 Meu Perfil";
